@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01 · Arithmetic &amp; Algebraic Technique — 3D Graphics Math Graph</title>
+  <title>01 · Arithmetic &amp; Algebraic Technique — Math</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -24,16 +24,16 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="../index.html">← 3D Math Graph</a>
+      <a class="brand" href="../index.html">← Math</a>
       <h2>01 · Arithmetic &amp; Algebraic Technique</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#division-zero">1. Division by Zero</a></li>
-        <li><a href="#fractions">2. Fractions &amp; Rational Ops</a></li>
+        <li><a href="#fractions">2. Fractions &amp; Equivalence</a></li>
         <li><a href="#distributive">3. Distributive Law</a></li>
         <li><a href="#division-poly">4. Remainder &amp; Long Division</a></li>
         <li><a href="#identities">5. Algebraic Identities</a></li>
-        <li><a href="#number-sets">6. Number Sets &amp; √2 Proof</a></li>
+        <li><a href="#number-sets">6. Number Sets &amp; √2</a></li>
         <li><a href="#abs-intervals">7. Absolute Value &amp; Intervals</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
@@ -47,61 +47,38 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Tier 0 · Foundations</span>
-            <span class="badge badge-ok">Ch. 01 / 14</span>
+            <span class="badge">Foundations · Ch. 01 / 14</span>
             <span class="badge badge-muted">Technion 320062</span>
           </div>
           <h1>Arithmetic &amp; Algebraic Technique</h1>
-          <p class="subtitle">Field axioms, rational manipulation, polynomial division, identities, number sets, $|x|$, and intervals — compressed to glance-card form.</p>
+          <p class="subtitle">Pure math — every rule with the intuition and visual proof that makes it stick.</p>
         </header>
-
-        <div class="glance">
-          <div class="glance-title">Glance Card · Core Invariants</div>
-          <div class="glance-grid">
-            <div class="glance-item"><strong>No ÷ 0:</strong> $a/0$ undefined; $0/0$ indeterminate</div>
-            <div class="glance-item"><strong>Distributive:</strong> $a(b+c)=ab+ac$ (basis of linearity)</div>
-            <div class="glance-item"><strong>Euclidean div:</strong> $a = bq + r,\; 0 \le r &lt; |b|$</div>
-            <div class="glance-item"><strong>Sets:</strong> $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$</div>
-            <div class="glance-item"><strong>Triangle ineq.:</strong> $|a+b| \le |a|+|b|$</div>
-            <div class="glance-item"><strong>Ball interval:</strong> $|x-c| &lt; r \iff x \in (c-r,\, c+r)$</div>
-          </div>
-        </div>
-
-        <div class="note-box">
-          <strong>Videos 1–4 compressed:</strong> Every rule below follows from <em>why</em> (consistency of field axioms), not memorization. Always check domain restrictions before canceling or dividing.
-        </div>
 
         <!-- 1. Division by Zero -->
         <section class="topic" id="division-zero">
-          <h2 class="topic-title"><span class="num">01</span> Division by Zero <span class="vid-ref">Vid 7</span></h2>
+          <h2 class="topic-title"><span class="num">01</span> Why Division by Zero Is Undefined <span class="vid-ref">Vid 7</span></h2>
           <div class="block">
-            <div class="block-label">Definition</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>$a / b = x \iff b \cdot x = a$. Division is multiplication by the unique multiplicative inverse $b^{-1}$.</p>
+              <p>Asking for $a / b$ means asking: <em>“what number $x$, multiplied by $b$, gives $a$?”</em></p>
+              <p>Alternatively: how many groups of size $b$ fit inside $a$? With $b = 0$, adding zeros never moves you past zero.</p>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Failure Mode</div>
+            <div class="block-label">Proof</div>
             <div class="block-body">
-              <div class="fail-pill">
-                <strong>$b = 0$ destroys uniqueness:</strong> If $a \ne 0$, $0 \cdot x = a$ has <strong>no solution</strong> ($\pm\infty$ in IEEE 754 floats). If $a = 0$, $0 \cdot x = 0$ holds for <strong>all $x$</strong> (<code>NaN</code> in floats).
-              </div>
+              <p>By definition, $a / b = x \iff b \cdot x = a$. Set $b = 0$:</p>
+              <ul>
+                <li><strong>$a \ne 0$:</strong> $0 \cdot x = a$ is impossible — <em>no solution</em> exists.</li>
+                <li><strong>$a = 0$:</strong> $0 \cdot x = 0$ holds for <em>every</em> $x$ — no unique value exists.</li>
+              </ul>
+              <p>Since division must produce one unique answer, $a / 0$ is left undefined in both cases. Allowing it breaks arithmetic: from $0 \cdot 1 = 0 \cdot 2$, canceling $0$ would give $1 = 2$.</p>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Code / Guard</div>
-            <div class="block-body">
-              <pre class="code">float safeDiv(float a, float b, float eps = 1e-6f) {
-  return (fabsf(b) &lt; eps) ? 0.0f : a / b; // guard normals, barycentrics, ray-plane
-}</pre>
-              <p>In ray tracers, check <code>dot(ray.dir, normal)</code> before dividing; in shaders, a single <code>NaN</code> propagates across bloom/post-process passes.</p>
-            </div>
-          </div>
-          <div class="block">
-            <div class="block-label">Graph Links</div>
+            <div class="block-label">Links</div>
             <div class="block-body meta-links">
-              <span><strong>Prereqs:</strong> —</span>
-              <span><strong>Used by:</strong> normalization, perspective divide ($x/w$), ray-plane intersection, barycentric area ratio</span>
+              <span><strong>Used by:</strong> rational functions, asymptotes, limits ($0/0$ indeterminate form), slopes</span>
             </div>
           </div>
         </section>
@@ -110,23 +87,41 @@
         <section class="topic" id="fractions">
           <h2 class="topic-title"><span class="num">02</span> Fractions, Expansion &amp; Reduction <span class="vid-ref">Vid 8, 10</span></h2>
           <div class="block">
-            <div class="block-label">Core Rules</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              $$\frac{a}{b} = \frac{a \cdot k}{b \cdot k} \quad (b,k \ne 0) \qquad \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \qquad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd} \qquad \frac{a/b}{c/d} = \frac{ad}{bc}$$
+              <p>A fraction $\frac{a}{b}$ splits one whole into $b$ equal pieces and keeps $a$ of them.</p>
+              <p>If you slice <em>every</em> piece into $k$ smaller equal parts, you have $k$ times as many pieces total ($bk$) and $k$ times as many shaded ($ak$). The amount didn't change — only the granularity did.</p>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Failure Mode</div>
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-frac" viewBox="0 0 540 128" aria-label="Fraction expansion visual proof"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="fr-a" min="1" max="5" step="1" value="2" /><span class="readout" id="fr-a-val">2</span></label>
+                  <label><strong>b =</strong> <input type="range" id="fr-b" min="2" max="6" step="1" value="3" /><span class="readout" id="fr-b-val">3</span></label>
+                  <label><strong>k =</strong> <input type="range" id="fr-k" min="1" max="4" step="1" value="2" /><span class="readout" id="fr-k-val">2</span></label>
+                  <span class="readout" id="fr-eq">2/3 = 4/6</span>
+                </div>
+                <figcaption>Subdividing each piece into $k$ equal slices preserves the exact shaded length: $\frac{a}{b} = \frac{ak}{bk}$.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Operations</div>
+            <div class="block-body">
+              <p><strong>Addition requires matching slice sizes:</strong> rewrite both over a common denominator $bd$ so the pieces match before counting: $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$.</p>
+              <p><strong>Multiplication takes a fraction of a fraction:</strong> $\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}$.</p>
+              <p><strong>Division flips and multiplies:</strong> $\frac{a/b}{c/d} = \frac{a}{b} \cdot \frac{d}{c} = \frac{ad}{bc}$, because multiplying both top and bottom by $\frac{d}{c}$ turns the denominator into $1$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Trap</div>
             <div class="block-body">
               <div class="fail-pill">
-                <strong>Domain loss on cancellation:</strong> $\frac{x^2 - 1}{x - 1} = x + 1$ holds <strong>only for $x \ne 1$</strong>. Never cancel an expression that can evaluate to $0$ without recording the restriction.
+                <strong>Domain loss when canceling:</strong> $\frac{x^2 - 1}{x - 1} = x + 1$ holds <em>only when $x \ne 1$</em>. Canceling $(x-1)$ hides the hole at $x=1$ where the original fraction was $0/0$.
               </div>
-            </div>
-          </div>
-          <div class="block">
-            <div class="block-label">Graphics Tie</div>
-            <div class="block-body">
-              <p><strong>Rational expressions</strong> power perspective-correct interpolation ($u/w$ divided by $1/w$), NURBS weights, and Cook-Torrance BRDF denominators ($4(\mathbf{n}\cdot\mathbf{v})(\mathbf{n}\cdot\mathbf{l})$).</p>
             </div>
           </div>
         </section>
@@ -135,104 +130,150 @@
         <section class="topic" id="distributive">
           <h2 class="topic-title"><span class="num">03</span> Distributive Law <span class="vid-ref">Vid 9</span></h2>
           <div class="block">
-            <div class="block-label">Identity</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              $$a(b + c) = ab + ac \qquad (a+b)(c+d) = ac + ad + bc + bd$$
-              <p>Connects the additive and multiplicative structures of a field — the exact axiom that makes factoring, expanding, dot products, and matrix multiplication valid.</p>
+              <p>Area doesn't change when you cut a rectangle vertically. A rectangle of height $a$ and width $(b+c)$ splits cleanly into two rectangles of areas $ab$ and $ac$.</p>
+              $$a(b + c) = ab + ac$$
+              <p>Reading left-to-right is <em>expanding</em>. Reading right-to-left ($ab + ac = a(b+c)$) is <em>factoring</em> — finding the shared height.</p>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Graphics Tie</div>
+            <div class="block-label">Interactive</div>
             <div class="block-body">
-              <p><strong>Linearity:</strong> $M(u + v) = Mu + Mv$ and $u \cdot (v + w) = u \cdot v + u \cdot w$. Factoring expressions reduces shader ALU instructions (e.g. Horner's method for polynomials).</p>
+              <figure class="diagram">
+                <svg id="svg-dist" viewBox="0 0 540 185" aria-label="Distributive law area model"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="d-a" min="1" max="5" step="1" value="3" /><span class="readout" id="d-a-val">3</span></label>
+                  <label><strong>b =</strong> <input type="range" id="d-b" min="1" max="6" step="1" value="4" /><span class="readout" id="d-b-val">4</span></label>
+                  <label><strong>c =</strong> <input type="range" id="d-c" min="1" max="6" step="1" value="2" /><span class="readout" id="d-c-val">2</span></label>
+                  <span class="readout" id="d-eq">3(4 + 2) = 12 + 6 = 18</span>
+                </div>
+                <figcaption>Total area equals the sum of the two sub-rectangles for all $a, b, c$.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Extension</div>
+            <div class="block-body">
+              <p>Applying the rule twice gives $(a+b)(c+d) = a(c+d) + b(c+d) = ac + ad + bc + bd$ — a $2\times 2$ grid of sub-rectangles.</p>
             </div>
           </div>
         </section>
 
-        <!-- 4. Division with Remainder & Long Division -->
+        <!-- 4. Remainder & Long Division -->
         <section class="topic" id="division-poly">
           <h2 class="topic-title"><span class="num">04</span> Division with Remainder &amp; Long Division <span class="vid-ref">Vid 11–13</span></h2>
           <div class="block">
-            <div class="block-label">Integers</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>For any $a \in \mathbb{Z},\; b \in \mathbb{Z} \setminus \{0\}$, unique $q, r \in \mathbb{Z}$ exist such that:</p>
+              <p>When $a$ doesn't split evenly into groups of $b$, pull out as many full groups ($q$) as possible. What's left over is the remainder $r$ — strictly smaller than one group, otherwise you could take one more.</p>
               $$a = bq + r, \qquad 0 \le r &lt; |b|$$
-              <p><strong>Divisibility by 3 &amp; 9:</strong> $10^k \equiv 1 \pmod{9} \implies n \equiv \sum d_i \pmod{9}$ (same mod $3$). An integer is divisible by $3$ (or $9$) iff its digit sum is.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Why 3 &amp; 9 Work</div>
+            <div class="block-body">
+              <p>Every power of $10$ is $1$ more than a multiple of $9$: $10 = 9+1$, $100 = 99+1$, $1000 = 999+1$. For example:</p>
+              $$472 = 4(99+1) + 7(9+1) + 2 = \underbrace{9(44 + 7)}_{\text{divisible by } 9 \text{ (and } 3\text{)}} + \underbrace{(4 + 7 + 2)}_{\text{digit sum}}$$
+              <p>So a number shares the exact same remainder mod $9$ (and mod $3$) as the sum of its digits.</p>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Polynomials</div>
             <div class="block-body">
-              <p>For $P(x), D(x) \in \mathbb{R}[x],\; D \not\equiv 0$, unique $Q(x), R(x)$ exist with:</p>
-              $$P(x) = D(x)Q(x) + R(x), \qquad \deg(R) &lt; \deg(D) \text{ (or } R \equiv 0\text{)}$$
-              <p><strong>Remainder Theorem:</strong> $P(x) \div (x - c)$ leaves remainder $R = P(c)$. Thus $P(c) = 0 \iff (x - c) \mid P(x)$.</p>
-            </div>
-          </div>
-          <div class="block">
-            <div class="block-label">Failure Mode</div>
-            <div class="block-body">
-              <div class="fail-pill">
-                <strong>C/GLSL modulo trap:</strong> <code>%</code> in C/C++ truncates toward zero, so <code>-1 % 4 == -1</code> instead of <code>3</code>. Always use Euclidean wrap <code>((a % b) + b) % b</code> for texture tiling / ring buffers.
-              </div>
+              <p>Long division on polynomials follows the identical greedy loop: match the leading term, subtract, repeat until the remainder has strictly smaller degree than the divisor:</p>
+              $$P(x) = D(x)Q(x) + R(x), \qquad \deg(R) &lt; \deg(D)$$
+              <p><strong>Why the Remainder Theorem works:</strong> divide by $(x - c)$. The remainder $R$ has degree $&lt; 1$, so it is a constant. Plug in $x = c$:</p>
+              $$P(c) = \underbrace{(c - c)}_{0} Q(c) + R = R$$
+              <p>Therefore $P(c) = 0 \iff (x - c)$ divides $P(x)$ evenly — every root gives a linear factor.</p>
             </div>
           </div>
         </section>
 
         <!-- 5. Algebraic Identities -->
         <section class="topic" id="identities">
-          <h2 class="topic-title"><span class="num">05</span> Core Algebraic Identities <span class="vid-ref">Vid 14</span></h2>
+          <h2 class="topic-title"><span class="num">05</span> Algebraic Identities (Why They Work) <span class="vid-ref">Vid 14</span></h2>
+
           <div class="block">
-            <div class="block-label">Cheat Table</div>
+            <div class="block-label">$(a + b)^2$</div>
             <div class="block-body">
-              <table class="ref">
-                <thead><tr><th>Identity</th><th>Formula</th><th>Graphics / Sim Use</th></tr></thead>
-                <tbody>
-                  <tr><td>Square of sum/diff</td><td>$(a \pm b)^2 = a^2 \pm 2ab + b^2$</td><td>Quadratic Bézier $(1-t)^2 + 2t(1-t) + t^2 = 1$; completing square</td></tr>
-                  <tr><td>Diff. of squares</td><td>$a^2 - b^2 = (a-b)(a+b)$</td><td>Conjugates, rationalizing $\sqrt{a}-\sqrt{b}$ (avoid cancellation)</td></tr>
-                  <tr><td>Cube of sum/diff</td><td>$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$</td><td>Cubic Bézier Bernstein basis</td></tr>
-                  <tr><td>Sum/diff of cubes</td><td>$a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)$</td><td>Factoring cubic roots (intersections, splines)</td></tr>
-                </tbody>
-              </table>
+              <p>Split the side of a square into $a$ and $b$. The area breaks into four pieces: one big square ($a^2$), one small square ($b^2$), and <em>two</em> identical rectangles ($ab$ each).</p>
+              $$(a + b)^2 = a^2 + 2ab + b^2$$
+              <p>For $(a - b)^2$, replace $b$ with $-b$: the $-b$ squares back to $+b^2$, flipping only the cross term to $-2ab$.</p>
+              <figure class="diagram">
+                <svg id="svg-sq" viewBox="0 0 540 245" aria-label="Area model for (a+b)^2"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="sq-a" min="1" max="6" step="0.5" value="4" /><span class="readout" id="sq-a-val">4</span></label>
+                  <label><strong>b =</strong> <input type="range" id="sq-b" min="0.5" max="4" step="0.5" value="2" /><span class="readout" id="sq-b-val">2</span></label>
+                  <span class="readout" id="sq-eq">(4 + 2)² = 16 + 2(8) + 4 = 36</span>
+                </div>
+                <figcaption>Notice the common mistake $(a+b)^2 = a^2 + b^2$ is literally missing the two green $ab$ rectangles.</figcaption>
+              </figure>
             </div>
           </div>
+
           <div class="block">
-            <div class="block-label">Float Tip</div>
+            <div class="block-label">$a^2 - b^2$</div>
             <div class="block-body">
-              <p>When $a \approx b$, computing $a^2 - b^2$ directly suffers catastrophic cancellation. Use $(a - b)(a + b)$ instead.</p>
+              <p>Start with an $a \times a$ square and cut a $b \times b$ corner out. What remains is an L-shape of area $a^2 - b^2$.</p>
+              <p>Slice off the bottom strip ($b \times (a-b)$), rotate it, and snap it onto the right edge. It forms a single rectangle of height $(a - b)$ and width $(a + b)$.</p>
+              $$a^2 - b^2 = (a - b)(a + b)$$
+              <figure class="diagram">
+                <svg id="svg-diff" viewBox="0 0 540 190" aria-label="Geometric proof of difference of squares"></svg>
+                <div class="controls">
+                  <button class="toggle" id="diff-toggle" type="button">Rearrange L-shape → Rectangle</button>
+                </div>
+                <figcaption>Toggle to see the bottom strip swing into place, proving $a^2 - b^2 = (a - b)(a + b)$ without a line of algebra.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-label">Cubes</div>
+            <div class="block-body">
+              <p><strong>$(a \pm b)^3$:</strong> think of a cube of side $(a+b)$. Slicing each axis into $(a, b)$ creates $2^3 = 8$ sub-blocks: $1$ of size $a^3$, $3$ flat slabs of $a^2b$, $3$ bars of $ab^2$, and $1$ small cube of $b^3$:</p>
+              $$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$$
+              <p><strong>$a^3 - b^3$ &amp; $a^3 + b^3$:</strong> by the Remainder Theorem, plugging $a = b$ makes $a^3 - b^3 = 0$, so $(a - b)$ must be a factor. Dividing out $(a - b)$ leaves the quadratic (and substituting $b \mapsto -b$ gives the sum):</p>
+              $$a^3 - b^3 = (a - b)(a^2 + ab + b^2) \qquad a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
             </div>
           </div>
         </section>
 
-        <!-- 6. Number Sets & √2 -->
+        <!-- 6. Number Sets & sqrt(2) -->
         <section class="topic" id="number-sets">
-          <h2 class="topic-title"><span class="num">06</span> Number Sets &amp; Irrationality of $\sqrt{2}$ <span class="vid-ref">Vid 15–18</span></h2>
+          <h2 class="topic-title"><span class="num">06</span> Number Sets &amp; Why $\sqrt{2}$ Is Irrational <span class="vid-ref">Vid 15–18</span></h2>
           <div class="block">
-            <div class="block-label">Hierarchy</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              <table class="ref">
-                <thead><tr><th>Set</th><th>Definition</th><th>Closed Under</th><th>Graphics Type</th></tr></thead>
-                <tbody>
-                  <tr><td>$\mathbb{N}$</td><td>$\{1, 2, 3, \dots\}$ (or incl. $0$)</td><td>$+, \times$</td><td>Indices, counts (<code>uint</code>)</td></tr>
-                  <tr><td>$\mathbb{Z}$</td><td>$\{\dots,-1,0,1,\dots\}$</td><td>$+, -, \times$</td><td>Pixel coords, grid cells (<code>int</code>)</td></tr>
-                  <tr><td>$\mathbb{Q}$</td><td>$\{p/q : p \in \mathbb{Z},\, q \in \mathbb{N}\}$</td><td>$+, -, \times, \div_{\ne 0}$</td><td>Exact ratios, rational Bézier</td></tr>
-                  <tr><td>$\mathbb{R}$</td><td>$\mathbb{Q} \cup \text{irrationals}$ (complete)</td><td>Field + limits / $\sup$</td><td><code>float</code>/<code>double</code> (approx.)</td></tr>
-                  <tr><td>$\mathbb{C}$</td><td>$\{a+bi : i^2=-1\}$</td><td>All polynomial roots</td><td>2D rot, FFT oceans (Ch. 11)</td></tr>
-                </tbody>
-              </table>
+              <p>Each new number set was invented to solve an equation the previous set <em>couldn't</em>:</p>
+              <ul>
+                <li>$\mathbb{N}$ (naturals: $1,2,3,\dots$): counting. Can't solve $x + 3 = 1$.</li>
+                <li>$\mathbb{Z}$ (integers): adds $0$ and negatives. Can't solve $2x = 1$.</li>
+                <li>$\mathbb{Q}$ (rationals: $p/q$): adds fractions. Can't solve $x^2 = 2$.</li>
+                <li>$\mathbb{R}$ (reals): fills every gap on the number line (like $\sqrt{2}, \pi$). Can't solve $x^2 = -1$.</li>
+                <li>$\mathbb{C}$ (complex): adds $i = \sqrt{-1}$, closing all polynomial equations.</li>
+              </ul>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">$\sqrt{2} \notin \mathbb{Q}$</div>
+            <div class="block-label">Visual</div>
             <div class="block-body">
-              <p>Assume $\sqrt{2} = p/q$ in lowest terms ($\gcd(p,q)=1$). Then $p^2 = 2q^2 \implies 2 \mid p^2 \implies 2 \mid p$. Write $p = 2k \implies 4k^2 = 2q^2 \implies q^2 = 2k^2 \implies 2 \mid q$. Contradicts $\gcd(p,q)=1$. Diagonal of the unit square requires $\mathbb{R}$, not $\mathbb{Q}$.</p>
+              <figure class="diagram">
+                <svg id="svg-sqrt2" viewBox="0 0 540 205" aria-label="Unit square diagonal compass arc showing sqrt(2) on number line"></svg>
+                <figcaption>A $1 \times 1$ square has diagonal $d = \sqrt{1^2 + 1^2} = \sqrt{2}$ (Pythagoras). Swinging it onto the number line proves $\sqrt{2}$ is a real length — yet no fraction $p/q$ lands on it.</figcaption>
+              </figure>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Failure Mode</div>
+            <div class="block-label">Proof $\sqrt{2} \notin \mathbb{Q}$</div>
             <div class="block-body">
-              <div class="fail-pill">
-                <strong>$\mathbb{R} \ne$ IEEE 754 floats:</strong> Floats are a finite subset of $\mathbb{Q}$ (dyadic rationals $m \cdot 2^e$). Associativity fails: <code>(a + b) + c != a + (b + c)</code>. Expect precision drift far from the origin.
-              </div>
+              <p>Suppose $\sqrt{2} = p/q$ reduced to lowest terms ($\gcd(p, q) = 1$ — no shared factors).</p>
+              <ol>
+                <li>Square both sides: $p^2 = 2q^2$, so $p^2$ is even.</li>
+                <li>Odd $\times$ odd is always odd, so $p$ itself must be even: write $p = 2k$.</li>
+                <li>Substitute: $(2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2$, so $q$ is also even.</li>
+              </ol>
+              <p>Both $p$ and $q$ are divisible by $2$, contradicting lowest terms. Therefore $\mathbb{Q}$ has holes — we need $\mathbb{R}$.</p>
             </div>
           </div>
         </section>
@@ -241,24 +282,12 @@
         <section class="topic" id="abs-intervals">
           <h2 class="topic-title"><span class="num">07</span> Absolute Value &amp; Intervals <span class="vid-ref">Vid 19–20</span></h2>
           <div class="block">
-            <div class="block-label">Definition</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              $$|x| = \begin{cases} x & x \ge 0 \\ -x & x &lt; 0 \end{cases} \qquad |x - c| = \text{distance from } x \text{ to } c$$
-              <p><strong>Key identities:</strong> $|ab| = |a||b|$, $\;|a/b| = |a|/|b|$, $\;|x|^2 = x^2$, $\;\sqrt{x^2} = |x|$ (not $x$), and <strong>triangle inequality</strong> $|a+b| \le |a|+|b|$.</p>
-            </div>
-          </div>
-          <div class="block">
-            <div class="block-label">Intervals</div>
-            <div class="block-body">
-              <table class="ref">
-                <thead><tr><th>Notation</th><th>Set Builder</th><th>$|x - c|$ Form</th></tr></thead>
-                <tbody>
-                  <tr><td>$(a, b)$ open</td><td>$\{x : a &lt; x &lt; b\}$</td><td>$|x - c| &lt; r$</td></tr>
-                  <tr><td>$[a, b]$ closed</td><td>$\{x : a \le x \le b\}$</td><td>$|x - c| \le r$</td></tr>
-                  <tr><td>$[a, b)$ / $(a, b]$</td><td>half-open (e.g. raster pixel rules)</td><td>$c = \frac{a+b}{2},\; r = \frac{b-a}{2}$</td></tr>
-                  <tr><td>$[a, \infty),\; (-\infty, b)$</td><td>unbounded rays</td><td>—</td></tr>
-                </tbody>
-              </table>
+              <p>$|x|$ strips the sign and keeps only <strong>distance from $0$</strong>. More generally, $|x - c|$ is the distance between $x$ and $c$ — regardless of which side of $c$ you stand on.</p>
+              $$|x| = \begin{cases} x & x \ge 0 \\ -x & x &lt; 0 \end{cases}$$
+              <p>Because distance never goes negative, squaring and taking the principal square root always returns distance: $\sqrt{x^2} = |x|$, <strong>not</strong> $x$.</p>
+              <p><strong>Triangle inequality ($|a+b| \le |a|+|b|$):</strong> walking $a$ then $b$ lands at $a+b$; turning around only cancels progress, never increases total displacement beyond $|a|+|b|$.</p>
             </div>
           </div>
           <div class="block">
@@ -272,23 +301,21 @@
                   <button class="toggle" id="iv-mode" type="button">&lt; (open)</button>
                   <span class="readout" id="iv-expr">|x - 1| &lt; 2 ⇔ (-1, 3)</span>
                 </div>
-                <figcaption>One-line proof: $|x - c|$ is a 1D SDF ball centered at $c$ with radius $r$. Open endpoints exclude the boundary; closed include it.</figcaption>
+                <figcaption>Reading $|x - c| &lt; r$ as “all points within distance $r$ of $c$” turns algebraic absolute-value inequalities into one visual interval $(c-r,\; c+r)$.</figcaption>
               </figure>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Failure Mode</div>
+            <div class="block-label">Notation</div>
             <div class="block-body">
-              <div class="fail-pill">
-                <strong>$\sqrt{x^2} \ne x$:</strong> Writing <code>x</code> instead of <code>|x|</code> silently breaks negative coordinates, distance checks, and absolute errors. In rasterization, use half-open intervals <code>[a, b)</code> so shared edges don't double-shade pixels.
-              </div>
+              <p>Parentheses <code>( )</code> exclude endpoints (open); brackets <code>[ ]</code> include them (closed). Infinity $\pm\infty$ is not a number, so it always takes a parenthesis: $[a, \infty)$ or $(-\infty, b)$.</p>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Graph Links</div>
+            <div class="block-label">Links</div>
             <div class="block-body meta-links">
               <span><strong>Prereqs:</strong> <a href="#number-sets">Number Sets</a></span>
-              <span><strong>Used by:</strong> <a href="../lectures/01-vector-spaces-affine.html">Vector norms / Affine</a>, AABB slab clipping, 1D/3D SDFs, epsilon tests, $\varepsilon$-$\delta$ limits (Ch. 12)</span>
+              <span><strong>Used by:</strong> inequalities (Ch. 03), $\varepsilon$-$\delta$ limits (Ch. 12), vector norms &amp; metric spaces</span>
             </div>
           </div>
         </section>
@@ -299,14 +326,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJoSyPMyJN5WFz-S8zmcYES" target="_blank" rel="noopener">Technion 320062 — Ch. 1 Playlist (18 videos)</a>
-            </div>
-          </div>
-          <div class="block">
-            <div class="block-label">Open Refs</div>
-            <div class="block-body meta-links">
-              <a href="https://gamemath.com/" target="_blank" rel="noopener">3D Math Primer (gamemath.com)</a>
-              <a href="https://iquilezles.org/articles/" target="_blank" rel="noopener">Inigo Quilez (SDFs)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJoSyPMyJN5WFz-S8zmcYES" target="_blank" rel="noopener">Technion 320062 — Ch. 1: Arithmetic &amp; Algebraic Technique (18 videos)</a>
             </div>
           </div>
         </section>
@@ -321,84 +341,243 @@
 
   <script src="../assets/app.js"></script>
   <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(parent, tag, attrs = {}) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+    function svgText(parent, x, y, text, opts = {}) {
+      const t = svgEl(parent, 'text', {
+        x, y,
+        fill: opts.color || 'var(--heading)',
+        'font-size': opts.size || 12,
+        'font-weight': opts.weight || 500,
+        'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+        'text-anchor': opts.anchor || 'middle'
+      });
+      t.textContent = text;
+      return t;
+    }
+    function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+
+    // 1. Fraction expansion visual
     (function () {
-      const NS = 'http://www.w3.org/2000/svg';
-      const svg = document.getElementById('svg-interval');
-      const cIn = document.getElementById('iv-c');
-      const rIn = document.getElementById('iv-r');
-      const modeBtn = document.getElementById('iv-mode');
-      const cVal = document.getElementById('iv-c-val');
-      const rVal = document.getElementById('iv-r-val');
-      const expr = document.getElementById('iv-expr');
-      let closed = false;
-
-      const minX = -7, maxX = 7;
-      const toX = x => 30 + ((x - minX) / (maxX - minX)) * 480;
-      const yLine = 64;
-
-      function el(tag, attrs = {}) {
-        const n = document.createElementNS(NS, tag);
-        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-        svg.appendChild(n);
-        return n;
-      }
-      function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
-
+      const svg = document.getElementById('svg-frac');
+      const aIn = document.getElementById('fr-a'), bIn = document.getElementById('fr-b'), kIn = document.getElementById('fr-k');
+      const aV = document.getElementById('fr-a-val'), bV = document.getElementById('fr-b-val'), kV = document.getElementById('fr-k-val');
+      const eq = document.getElementById('fr-eq');
       function render() {
-        const c = parseFloat(cIn.value);
-        const r = parseFloat(rIn.value);
-        const lo = c - r, hi = c + r;
+        const b = parseInt(bIn.value, 10);
+        const a = Math.min(parseInt(aIn.value, 10), b);
+        aIn.max = b; aIn.value = a;
+        const k = parseInt(kIn.value, 10);
         svg.innerHTML = '';
+        const x0 = 90, w = 420, h = 36;
+        // Top bar: a/b
+        svgText(svg, 46, 39, `${a}/${b}`, { mono: true, weight: 700, color: 'var(--c1)' });
+        for (let i = 0; i < b; i++) {
+          svgEl(svg, 'rect', {
+            x: x0 + (i * w) / b, y: 16, width: w / b, height: h,
+            fill: i < a ? 'var(--c1)' : 'var(--surface-alt)',
+            'fill-opacity': i < a ? 0.28 : 1,
+            stroke: 'var(--c1)', 'stroke-width': 1.5
+          });
+        }
+        // Bottom bar: ak/bk
+        const bk = b * k, ak = a * k;
+        svgText(svg, 46, 97, `${ak}/${bk}`, { mono: true, weight: 700, color: 'var(--c3)' });
+        for (let i = 0; i < bk; i++) {
+          svgEl(svg, 'rect', {
+            x: x0 + (i * w) / bk, y: 74, width: w / bk, height: h,
+            fill: i < ak ? 'var(--c3)' : 'var(--surface-alt)',
+            'fill-opacity': i < ak ? 0.28 : 1,
+            stroke: 'var(--c3)', 'stroke-width': 1.1
+          });
+        }
+        // Vertical dashed divider showing identical shaded edge
+        const edge = x0 + (a * w) / b;
+        svgEl(svg, 'line', { x1: edge, y1: 10, x2: edge, y2: 118, stroke: 'var(--c2)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+        aV.textContent = a; bV.textContent = b; kV.textContent = k;
+        eq.textContent = `${a}/${b} = ${ak}/${bk}`;
+      }
+      [aIn, bIn, kIn].forEach(i => i.addEventListener('input', render));
+      render();
+    })();
 
-        // Main number line
-        el('line', { x1: toX(minX), y1: yLine, x2: toX(maxX), y2: yLine, stroke: 'var(--axis)', 'stroke-width': 2 });
+    // 2. Distributive Law rectangle
+    (function () {
+      const svg = document.getElementById('svg-dist');
+      const aIn = document.getElementById('d-a'), bIn = document.getElementById('d-b'), cIn = document.getElementById('d-c');
+      const aV = document.getElementById('d-a-val'), bV = document.getElementById('d-b-val'), cV = document.getElementById('d-c-val');
+      const eq = document.getElementById('d-eq');
+      function render() {
+        const a = parseInt(aIn.value, 10), b = parseInt(bIn.value, 10), c = parseInt(cIn.value, 10);
+        svg.innerHTML = '';
+        const maxW = 410, maxH = 115;
+        const unit = Math.min(maxW / (b + c), maxH / a, 32);
+        const w1 = b * unit, w2 = c * unit, h = a * unit;
+        const x0 = 270 - (w1 + w2) / 2, y0 = 96 - h / 2;
 
-        // Ticks
-        for (let i = minX; i <= maxX; i++) {
-          el('line', { x1: toX(i), y1: yLine - 5, x2: toX(i), y2: yLine + 5, stroke: 'var(--axis)', 'stroke-width': 1 });
-          if (i % 2 === 0 || i === 0) {
-            const t = el('text', {
-              x: toX(i), y: yLine + 24, 'text-anchor': 'middle',
-              fill: 'var(--text-muted)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace'
-            });
-            t.textContent = i;
-          }
+        svgEl(svg, 'rect', { x: x0, y: y0, width: w1, height: h, fill: 'var(--c1)', 'fill-opacity': 0.2, stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgEl(svg, 'rect', { x: x0 + w1, y: y0, width: w2, height: h, fill: 'var(--c3)', 'fill-opacity': 0.2, stroke: 'var(--c3)', 'stroke-width': 2 });
+
+        svgText(svg, x0 - 16, y0 + h / 2 + 4, `a=${a}`, { anchor: 'end', mono: true, weight: 600 });
+        svgText(svg, x0 + w1 / 2, y0 - 10, `b=${b}`, { mono: true, color: 'var(--c1)', weight: 600 });
+        svgText(svg, x0 + w1 + w2 / 2, y0 - 10, `c=${c}`, { mono: true, color: 'var(--c3)', weight: 600 });
+        svgText(svg, x0 + w1 / 2, y0 + h / 2 + 5, `ab = ${a * b}`, { mono: true, weight: 700, color: 'var(--c1)', size: 12.5 });
+        svgText(svg, x0 + w1 + w2 / 2, y0 + h / 2 + 5, `ac = ${a * c}`, { mono: true, weight: 700, color: 'var(--c3)', size: 12.5 });
+        svgText(svg, x0 + (w1 + w2) / 2, y0 + h + 22, `width = b + c = ${b + c}`, { mono: true, size: 11, color: 'var(--text-muted)' });
+
+        aV.textContent = a; bV.textContent = b; cV.textContent = c;
+        eq.textContent = `${a}(${b} + ${c}) = ${a * b} + ${a * c} = ${a * (b + c)}`;
+      }
+      [aIn, bIn, cIn].forEach(i => i.addEventListener('input', render));
+      render();
+    })();
+
+    // 3. Area Model for (a+b)^2
+    (function () {
+      const svg = document.getElementById('svg-sq');
+      const aIn = document.getElementById('sq-a'), bIn = document.getElementById('sq-b');
+      const aV = document.getElementById('sq-a-val'), bV = document.getElementById('sq-b-val'), eq = document.getElementById('sq-eq');
+      function render() {
+        const a = parseFloat(aIn.value), b = parseFloat(bIn.value);
+        svg.innerHTML = '';
+        const size = 180, unit = size / (a + b);
+        const sa = a * unit, sb = b * unit;
+        const x0 = 180, y0 = 34;
+
+        // a^2
+        svgEl(svg, 'rect', { x: x0, y: y0, width: sa, height: sa, fill: 'var(--c1)', 'fill-opacity': 0.22, stroke: 'var(--c1)', 'stroke-width': 2 });
+        // ab (top right)
+        svgEl(svg, 'rect', { x: x0 + sa, y: y0, width: sb, height: sa, fill: 'var(--c3)', 'fill-opacity': 0.22, stroke: 'var(--c3)', 'stroke-width': 2 });
+        // ab (bottom left)
+        svgEl(svg, 'rect', { x: x0, y: y0 + sa, width: sa, height: sb, fill: 'var(--c3)', 'fill-opacity': 0.22, stroke: 'var(--c3)', 'stroke-width': 2 });
+        // b^2
+        svgEl(svg, 'rect', { x: x0 + sa, y: y0 + sa, width: sb, height: sb, fill: 'var(--c2)', 'fill-opacity': 0.22, stroke: 'var(--c2)', 'stroke-width': 2 });
+
+        svgText(svg, x0 + sa / 2, y0 - 10, `a = ${fmt(a)}`, { mono: true, color: 'var(--c1)', size: 11.5, weight: 600 });
+        svgText(svg, x0 + sa + sb / 2, y0 - 10, `b = ${fmt(b)}`, { mono: true, color: 'var(--c2)', size: 11.5, weight: 600 });
+        svgText(svg, x0 - 12, y0 + sa / 2 + 4, `a`, { anchor: 'end', mono: true, color: 'var(--c1)', weight: 600 });
+        svgText(svg, x0 - 12, y0 + sa + sb / 2 + 4, `b`, { anchor: 'end', mono: true, color: 'var(--c2)', weight: 600 });
+
+        svgText(svg, x0 + sa / 2, y0 + sa / 2 + 5, 'a²', { mono: true, weight: 700, color: 'var(--c1)', size: 14 });
+        if (sb > 22) {
+          svgText(svg, x0 + sa + sb / 2, y0 + sa / 2 + 5, 'ab', { mono: true, weight: 700, color: 'var(--c3)', size: 12 });
+          svgText(svg, x0 + sa / 2, y0 + sa + sb / 2 + 4, 'ab', { mono: true, weight: 700, color: 'var(--c3)', size: 12 });
+          svgText(svg, x0 + sa + sb / 2, y0 + sa + sb / 2 + 4, 'b²', { mono: true, weight: 700, color: 'var(--c2)', size: 11 });
         }
 
-        // Radius braces above
-        el('line', { x1: toX(lo), y1: yLine - 28, x2: toX(hi), y2: yLine - 28, stroke: 'var(--c1)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
-        const rl = el('text', { x: toX(c - r / 2), y: yLine - 34, 'text-anchor': 'middle', fill: 'var(--c1)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
-        rl.textContent = `r=${fmt(r)}`;
-        const rr = el('text', { x: toX(c + r / 2), y: yLine - 34, 'text-anchor': 'middle', fill: 'var(--c1)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
-        rr.textContent = `r=${fmt(r)}`;
+        aV.textContent = fmt(a); bV.textContent = fmt(b);
+        const a2 = a * a, ab = a * b, b2 = b * b, tot = (a + b) ** 2;
+        eq.textContent = `(${fmt(a)}+${fmt(b)})² = ${fmt(a2)} + 2(${fmt(ab)}) + ${fmt(b2)} = ${fmt(tot)}`;
+      }
+      aIn.addEventListener('input', render);
+      bIn.addEventListener('input', render);
+      render();
+    })();
 
-        // Active interval segment
-        el('line', { x1: toX(lo), y1: yLine, x2: toX(hi), y2: yLine, stroke: 'var(--c1)', 'stroke-width': 5 });
+    // 4. Difference of squares toggle proof
+    (function () {
+      const svg = document.getElementById('svg-diff');
+      const btn = document.getElementById('diff-toggle');
+      let rearranged = false;
+      function render() {
+        svg.innerHTML = '';
+        const a = 120, b = 45, ab = a - b; // a=120, b=45, a-b=75
+        const x0 = rearranged ? 185 : 210, y0 = 32;
+        // Main top-left block: (a-b) x a
+        svgEl(svg, 'rect', { x: x0, y: y0, width: a, height: ab, fill: 'var(--c1)', 'fill-opacity': 0.24, stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgText(svg, x0 + a / 2, y0 + ab / 2 + 5, 'a × (a − b)', { mono: true, weight: 600, color: 'var(--c1)', size: 12 });
 
-        // Center point
-        el('circle', { cx: toX(c), cy: yLine, r: 4, fill: 'var(--c2)' });
-        const ct = el('text', { x: toX(c), y: yLine - 12, 'text-anchor': 'middle', fill: 'var(--c2)', 'font-size': 11, 'font-weight': 600, 'font-family': 'JetBrains Mono, monospace' });
-        ct.textContent = `c=${fmt(c)}`;
+        if (!rearranged) {
+          // Cut-out b x b corner
+          svgEl(svg, 'rect', { x: x0 + ab, y: y0 + ab, width: b, height: b, fill: 'var(--surface-alt)', stroke: 'var(--c2)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+          svgText(svg, x0 + ab + b / 2, y0 + ab + b / 2 + 4, '−b²', { mono: true, color: 'var(--c2)', weight: 600, size: 11.5 });
+          // Bottom-left strip: (a-b) x b
+          svgEl(svg, 'rect', { x: x0, y: y0 + ab, width: ab, height: b, fill: 'var(--c3)', 'fill-opacity': 0.26, stroke: 'var(--c3)', 'stroke-width': 2 });
+          svgText(svg, x0 + ab / 2, y0 + ab + b / 2 + 4, '(a−b)×b', { mono: true, color: 'var(--c3)', weight: 600, size: 11 });
+          svgText(svg, x0 - 12, y0 + a / 2, 'a', { anchor: 'end', mono: true, weight: 600 });
+          svgText(svg, x0 + a / 2, y0 - 10, 'a', { mono: true, weight: 600 });
+          svgText(svg, x0 + a / 2, y0 + a + 22, 'L-shape area = a² − b²', { mono: true, size: 12, color: 'var(--text-muted)' });
+        } else {
+          // Strip rotated onto right edge: b x (a-b)
+          svgEl(svg, 'rect', { x: x0 + a, y: y0, width: b, height: ab, fill: 'var(--c3)', 'fill-opacity': 0.26, stroke: 'var(--c3)', 'stroke-width': 2 });
+          svgText(svg, x0 + a + b / 2, y0 + ab / 2 + 5, 'b', { mono: true, color: 'var(--c3)', weight: 600, size: 12 });
+          svgText(svg, x0 - 12, y0 + ab / 2 + 4, 'a − b', { anchor: 'end', mono: true, weight: 600 });
+          svgText(svg, x0 + (a + b) / 2, y0 - 10, 'a + b', { mono: true, weight: 700 });
+          svgText(svg, x0 + (a + b) / 2, y0 + ab + 28, 'Rectangle area = (a − b)(a + b)', { mono: true, size: 12.5, color: 'var(--heading)', weight: 600 });
+        }
+      }
+      btn.addEventListener('click', () => {
+        rearranged = !rearranged;
+        btn.textContent = rearranged ? '← Back to L-shape' : 'Rearrange L-shape → Rectangle';
+        render();
+      });
+      render();
+    })();
 
-        // Endpoints
+    // 5. Unit square diagonal -> sqrt(2) on number line
+    (function () {
+      const svg = document.getElementById('svg-sqrt2');
+      const ox = 150, oy = 158, u = 110;
+      // Number line
+      svgEl(svg, 'line', { x1: 60, y1: oy, x2: 470, y2: oy, stroke: 'var(--axis)', 'stroke-width': 2 });
+      [0, 1, 2].forEach(n => {
+        svgEl(svg, 'line', { x1: ox + n * u, y1: oy - 5, x2: ox + n * u, y2: oy + 5, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        svgText(svg, ox + n * u, oy + 22, String(n), { mono: true, size: 11.5, color: 'var(--text-muted)' });
+      });
+      // Unit square
+      svgEl(svg, 'rect', { x: ox, y: oy - u, width: u, height: u, fill: 'var(--c1)', 'fill-opacity': 0.14, stroke: 'var(--c1)', 'stroke-width': 2 });
+      // Diagonal
+      svgEl(svg, 'line', { x1: ox, y1: oy, x2: ox + u, y2: oy - u, stroke: 'var(--c2)', 'stroke-width': 2.6 });
+      // Compass arc down to sqrt(2)
+      const r = u * Math.SQRT2;
+      svgEl(svg, 'path', {
+        d: `M ${ox + u} ${oy - u} A ${r} ${r} 0 0 1 ${ox + r} ${oy}`,
+        fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.8, 'stroke-dasharray': '5 4'
+      });
+      svgEl(svg, 'circle', { cx: ox + r, cy: oy, r: 5.5, fill: 'var(--c2)', stroke: 'var(--surface)', 'stroke-width': 1.8 });
+      svgText(svg, ox - 14, oy - u / 2 + 4, '1', { mono: true, color: 'var(--c1)', weight: 600 });
+      svgText(svg, ox + u / 2, oy + 20, '1', { mono: true, color: 'var(--c1)', weight: 600 });
+      svgText(svg, ox + u / 2 - 14, oy - u / 2 - 6, '√2', { mono: true, color: 'var(--c2)', weight: 700, size: 13 });
+      svgText(svg, ox + r, oy + 26, '√2 ≈ 1.414…', { mono: true, color: 'var(--c2)', weight: 700, size: 12 });
+    })();
+
+    // 6. Interactive |x - c| < r interval explorer
+    (function () {
+      const svg = document.getElementById('svg-interval');
+      const cIn = document.getElementById('iv-c'), rIn = document.getElementById('iv-r'), modeBtn = document.getElementById('iv-mode');
+      const cVal = document.getElementById('iv-c-val'), rVal = document.getElementById('iv-r-val'), expr = document.getElementById('iv-expr');
+      let closed = false;
+      const minX = -7, maxX = 7, toX = x => 30 + ((x - minX) / (maxX - minX)) * 480, yLine = 64;
+
+      function render() {
+        const c = parseFloat(cIn.value), r = parseFloat(rIn.value);
+        const lo = c - r, hi = c + r;
+        svg.innerHTML = '';
+        svgEl(svg, 'line', { x1: toX(minX), y1: yLine, x2: toX(maxX), y2: yLine, stroke: 'var(--axis)', 'stroke-width': 2 });
+        for (let i = minX; i <= maxX; i++) {
+          svgEl(svg, 'line', { x1: toX(i), y1: yLine - 5, x2: toX(i), y2: yLine + 5, stroke: 'var(--axis)', 'stroke-width': 1 });
+          if (i % 2 === 0 || i === 0) svgText(svg, toX(i), yLine + 24, String(i), { mono: true, size: 11, color: 'var(--text-muted)' });
+        }
+        svgEl(svg, 'line', { x1: toX(lo), y1: yLine - 28, x2: toX(hi), y2: yLine - 28, stroke: 'var(--c1)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+        svgText(svg, toX(c - r / 2), yLine - 34, `r=${fmt(r)}`, { mono: true, size: 11, color: 'var(--c1)' });
+        svgText(svg, toX(c + r / 2), yLine - 34, `r=${fmt(r)}`, { mono: true, size: 11, color: 'var(--c1)' });
+        svgEl(svg, 'line', { x1: toX(lo), y1: yLine, x2: toX(hi), y2: yLine, stroke: 'var(--c1)', 'stroke-width': 5 });
+        svgEl(svg, 'circle', { cx: toX(c), cy: yLine, r: 4, fill: 'var(--c2)' });
+        svgText(svg, toX(c), yLine - 12, `c=${fmt(c)}`, { mono: true, size: 11, weight: 600, color: 'var(--c2)' });
         [lo, hi].forEach(p => {
-          el('circle', {
-            cx: toX(p), cy: yLine, r: 6,
-            fill: closed ? 'var(--c1)' : 'var(--surface)',
-            stroke: 'var(--c1)', 'stroke-width': 2.4
-          });
+          svgEl(svg, 'circle', { cx: toX(p), cy: yLine, r: 6, fill: closed ? 'var(--c1)' : 'var(--surface)', stroke: 'var(--c1)', 'stroke-width': 2.4 });
         });
-
-        cVal.textContent = c.toFixed(1);
-        rVal.textContent = r.toFixed(1);
-        const op = closed ? '≤' : '<';
-        const lB = closed ? '[' : '(', rB = closed ? ']' : ')';
+        cVal.textContent = c.toFixed(1); rVal.textContent = r.toFixed(1);
+        const op = closed ? '≤' : '<', lB = closed ? '[' : '(', rB = closed ? ']' : ')';
         const cStr = c === 0 ? 'x' : (c > 0 ? `x - ${fmt(c)}` : `x + ${fmt(-c)}`);
         expr.textContent = `|${cStr}| ${op} ${fmt(r)} ⇔ ${lB}${fmt(lo)}, ${fmt(hi)}${rB}`;
       }
-
-      cIn.addEventListener('input', render);
-      rIn.addEventListener('input', render);
+      cIn.addEventListener('input', render); rIn.addEventListener('input', render);
       modeBtn.addEventListener('click', () => {
         closed = !closed;
         modeBtn.textContent = closed ? '≤ (closed)' : '< (open)';
