@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Arithmetic &amp; Algebraic Technique — 3D Graphics Math Graph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">01 · Arithmetic &amp; Algebra</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← 3D Math Graph</a>
+      <h2>01 · Arithmetic &amp; Algebraic Technique</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#division-zero">1. Division by Zero</a></li>
+        <li><a href="#fractions">2. Fractions &amp; Rational Ops</a></li>
+        <li><a href="#distributive">3. Distributive Law</a></li>
+        <li><a href="#division-poly">4. Remainder &amp; Long Division</a></li>
+        <li><a href="#identities">5. Algebraic Identities</a></li>
+        <li><a href="#number-sets">6. Number Sets &amp; √2 Proof</a></li>
+        <li><a href="#abs-intervals">7. Absolute Value &amp; Intervals</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Tier 0 · Foundations</span>
+            <span class="badge badge-ok">Ch. 01 / 14</span>
+            <span class="badge badge-muted">Technion 320062</span>
+          </div>
+          <h1>Arithmetic &amp; Algebraic Technique</h1>
+          <p class="subtitle">Field axioms, rational manipulation, polynomial division, identities, number sets, $|x|$, and intervals — compressed to glance-card form.</p>
+        </header>
+
+        <div class="glance">
+          <div class="glance-title">Glance Card · Core Invariants</div>
+          <div class="glance-grid">
+            <div class="glance-item"><strong>No ÷ 0:</strong> $a/0$ undefined; $0/0$ indeterminate</div>
+            <div class="glance-item"><strong>Distributive:</strong> $a(b+c)=ab+ac$ (basis of linearity)</div>
+            <div class="glance-item"><strong>Euclidean div:</strong> $a = bq + r,\; 0 \le r &lt; |b|$</div>
+            <div class="glance-item"><strong>Sets:</strong> $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$</div>
+            <div class="glance-item"><strong>Triangle ineq.:</strong> $|a+b| \le |a|+|b|$</div>
+            <div class="glance-item"><strong>Ball interval:</strong> $|x-c| &lt; r \iff x \in (c-r,\, c+r)$</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Videos 1–4 compressed:</strong> Every rule below follows from <em>why</em> (consistency of field axioms), not memorization. Always check domain restrictions before canceling or dividing.
+        </div>
+
+        <!-- 1. Division by Zero -->
+        <section class="topic" id="division-zero">
+          <h2 class="topic-title"><span class="num">01</span> Division by Zero <span class="vid-ref">Vid 7</span></h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$a / b = x \iff b \cdot x = a$. Division is multiplication by the unique multiplicative inverse $b^{-1}$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Failure Mode</div>
+            <div class="block-body">
+              <div class="fail-pill">
+                <strong>$b = 0$ destroys uniqueness:</strong> If $a \ne 0$, $0 \cdot x = a$ has <strong>no solution</strong> ($\pm\infty$ in IEEE 754 floats). If $a = 0$, $0 \cdot x = 0$ holds for <strong>all $x$</strong> (<code>NaN</code> in floats).
+              </div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Code / Guard</div>
+            <div class="block-body">
+              <pre class="code">float safeDiv(float a, float b, float eps = 1e-6f) {
+  return (fabsf(b) &lt; eps) ? 0.0f : a / b; // guard normals, barycentrics, ray-plane
+}</pre>
+              <p>In ray tracers, check <code>dot(ray.dir, normal)</code> before dividing; in shaders, a single <code>NaN</code> propagates across bloom/post-process passes.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Graph Links</div>
+            <div class="block-body meta-links">
+              <span><strong>Prereqs:</strong> —</span>
+              <span><strong>Used by:</strong> normalization, perspective divide ($x/w$), ray-plane intersection, barycentric area ratio</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Fractions -->
+        <section class="topic" id="fractions">
+          <h2 class="topic-title"><span class="num">02</span> Fractions, Expansion &amp; Reduction <span class="vid-ref">Vid 8, 10</span></h2>
+          <div class="block">
+            <div class="block-label">Core Rules</div>
+            <div class="block-body">
+              $$\frac{a}{b} = \frac{a \cdot k}{b \cdot k} \quad (b,k \ne 0) \qquad \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \qquad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd} \qquad \frac{a/b}{c/d} = \frac{ad}{bc}$$
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Failure Mode</div>
+            <div class="block-body">
+              <div class="fail-pill">
+                <strong>Domain loss on cancellation:</strong> $\frac{x^2 - 1}{x - 1} = x + 1$ holds <strong>only for $x \ne 1$</strong>. Never cancel an expression that can evaluate to $0$ without recording the restriction.
+              </div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Graphics Tie</div>
+            <div class="block-body">
+              <p><strong>Rational expressions</strong> power perspective-correct interpolation ($u/w$ divided by $1/w$), NURBS weights, and Cook-Torrance BRDF denominators ($4(\mathbf{n}\cdot\mathbf{v})(\mathbf{n}\cdot\mathbf{l})$).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Distributive Law -->
+        <section class="topic" id="distributive">
+          <h2 class="topic-title"><span class="num">03</span> Distributive Law <span class="vid-ref">Vid 9</span></h2>
+          <div class="block">
+            <div class="block-label">Identity</div>
+            <div class="block-body">
+              $$a(b + c) = ab + ac \qquad (a+b)(c+d) = ac + ad + bc + bd$$
+              <p>Connects the additive and multiplicative structures of a field — the exact axiom that makes factoring, expanding, dot products, and matrix multiplication valid.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Graphics Tie</div>
+            <div class="block-body">
+              <p><strong>Linearity:</strong> $M(u + v) = Mu + Mv$ and $u \cdot (v + w) = u \cdot v + u \cdot w$. Factoring expressions reduces shader ALU instructions (e.g. Horner's method for polynomials).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Division with Remainder & Long Division -->
+        <section class="topic" id="division-poly">
+          <h2 class="topic-title"><span class="num">04</span> Division with Remainder &amp; Long Division <span class="vid-ref">Vid 11–13</span></h2>
+          <div class="block">
+            <div class="block-label">Integers</div>
+            <div class="block-body">
+              <p>For any $a \in \mathbb{Z},\; b \in \mathbb{Z} \setminus \{0\}$, unique $q, r \in \mathbb{Z}$ exist such that:</p>
+              $$a = bq + r, \qquad 0 \le r &lt; |b|$$
+              <p><strong>Divisibility by 3 &amp; 9:</strong> $10^k \equiv 1 \pmod{9} \implies n \equiv \sum d_i \pmod{9}$ (same mod $3$). An integer is divisible by $3$ (or $9$) iff its digit sum is.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Polynomials</div>
+            <div class="block-body">
+              <p>For $P(x), D(x) \in \mathbb{R}[x],\; D \not\equiv 0$, unique $Q(x), R(x)$ exist with:</p>
+              $$P(x) = D(x)Q(x) + R(x), \qquad \deg(R) &lt; \deg(D) \text{ (or } R \equiv 0\text{)}$$
+              <p><strong>Remainder Theorem:</strong> $P(x) \div (x - c)$ leaves remainder $R = P(c)$. Thus $P(c) = 0 \iff (x - c) \mid P(x)$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Failure Mode</div>
+            <div class="block-body">
+              <div class="fail-pill">
+                <strong>C/GLSL modulo trap:</strong> <code>%</code> in C/C++ truncates toward zero, so <code>-1 % 4 == -1</code> instead of <code>3</code>. Always use Euclidean wrap <code>((a % b) + b) % b</code> for texture tiling / ring buffers.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Algebraic Identities -->
+        <section class="topic" id="identities">
+          <h2 class="topic-title"><span class="num">05</span> Core Algebraic Identities <span class="vid-ref">Vid 14</span></h2>
+          <div class="block">
+            <div class="block-label">Cheat Table</div>
+            <div class="block-body">
+              <table class="ref">
+                <thead><tr><th>Identity</th><th>Formula</th><th>Graphics / Sim Use</th></tr></thead>
+                <tbody>
+                  <tr><td>Square of sum/diff</td><td>$(a \pm b)^2 = a^2 \pm 2ab + b^2$</td><td>Quadratic Bézier $(1-t)^2 + 2t(1-t) + t^2 = 1$; completing square</td></tr>
+                  <tr><td>Diff. of squares</td><td>$a^2 - b^2 = (a-b)(a+b)$</td><td>Conjugates, rationalizing $\sqrt{a}-\sqrt{b}$ (avoid cancellation)</td></tr>
+                  <tr><td>Cube of sum/diff</td><td>$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$</td><td>Cubic Bézier Bernstein basis</td></tr>
+                  <tr><td>Sum/diff of cubes</td><td>$a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)$</td><td>Factoring cubic roots (intersections, splines)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Float Tip</div>
+            <div class="block-body">
+              <p>When $a \approx b$, computing $a^2 - b^2$ directly suffers catastrophic cancellation. Use $(a - b)(a + b)$ instead.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Number Sets & √2 -->
+        <section class="topic" id="number-sets">
+          <h2 class="topic-title"><span class="num">06</span> Number Sets &amp; Irrationality of $\sqrt{2}$ <span class="vid-ref">Vid 15–18</span></h2>
+          <div class="block">
+            <div class="block-label">Hierarchy</div>
+            <div class="block-body">
+              <table class="ref">
+                <thead><tr><th>Set</th><th>Definition</th><th>Closed Under</th><th>Graphics Type</th></tr></thead>
+                <tbody>
+                  <tr><td>$\mathbb{N}$</td><td>$\{1, 2, 3, \dots\}$ (or incl. $0$)</td><td>$+, \times$</td><td>Indices, counts (<code>uint</code>)</td></tr>
+                  <tr><td>$\mathbb{Z}$</td><td>$\{\dots,-1,0,1,\dots\}$</td><td>$+, -, \times$</td><td>Pixel coords, grid cells (<code>int</code>)</td></tr>
+                  <tr><td>$\mathbb{Q}$</td><td>$\{p/q : p \in \mathbb{Z},\, q \in \mathbb{N}\}$</td><td>$+, -, \times, \div_{\ne 0}$</td><td>Exact ratios, rational Bézier</td></tr>
+                  <tr><td>$\mathbb{R}$</td><td>$\mathbb{Q} \cup \text{irrationals}$ (complete)</td><td>Field + limits / $\sup$</td><td><code>float</code>/<code>double</code> (approx.)</td></tr>
+                  <tr><td>$\mathbb{C}$</td><td>$\{a+bi : i^2=-1\}$</td><td>All polynomial roots</td><td>2D rot, FFT oceans (Ch. 11)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">$\sqrt{2} \notin \mathbb{Q}$</div>
+            <div class="block-body">
+              <p>Assume $\sqrt{2} = p/q$ in lowest terms ($\gcd(p,q)=1$). Then $p^2 = 2q^2 \implies 2 \mid p^2 \implies 2 \mid p$. Write $p = 2k \implies 4k^2 = 2q^2 \implies q^2 = 2k^2 \implies 2 \mid q$. Contradicts $\gcd(p,q)=1$. Diagonal of the unit square requires $\mathbb{R}$, not $\mathbb{Q}$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Failure Mode</div>
+            <div class="block-body">
+              <div class="fail-pill">
+                <strong>$\mathbb{R} \ne$ IEEE 754 floats:</strong> Floats are a finite subset of $\mathbb{Q}$ (dyadic rationals $m \cdot 2^e$). Associativity fails: <code>(a + b) + c != a + (b + c)</code>. Expect precision drift far from the origin.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Absolute Value & Intervals -->
+        <section class="topic" id="abs-intervals">
+          <h2 class="topic-title"><span class="num">07</span> Absolute Value &amp; Intervals <span class="vid-ref">Vid 19–20</span></h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              $$|x| = \begin{cases} x & x \ge 0 \\ -x & x &lt; 0 \end{cases} \qquad |x - c| = \text{distance from } x \text{ to } c$$
+              <p><strong>Key identities:</strong> $|ab| = |a||b|$, $\;|a/b| = |a|/|b|$, $\;|x|^2 = x^2$, $\;\sqrt{x^2} = |x|$ (not $x$), and <strong>triangle inequality</strong> $|a+b| \le |a|+|b|$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intervals</div>
+            <div class="block-body">
+              <table class="ref">
+                <thead><tr><th>Notation</th><th>Set Builder</th><th>$|x - c|$ Form</th></tr></thead>
+                <tbody>
+                  <tr><td>$(a, b)$ open</td><td>$\{x : a &lt; x &lt; b\}$</td><td>$|x - c| &lt; r$</td></tr>
+                  <tr><td>$[a, b]$ closed</td><td>$\{x : a \le x \le b\}$</td><td>$|x - c| \le r$</td></tr>
+                  <tr><td>$[a, b)$ / $(a, b]$</td><td>half-open (e.g. raster pixel rules)</td><td>$c = \frac{a+b}{2},\; r = \frac{b-a}{2}$</td></tr>
+                  <tr><td>$[a, \infty),\; (-\infty, b)$</td><td>unbounded rays</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-interval" viewBox="0 0 540 120" aria-label="Absolute value interval explorer"></svg>
+                <div class="controls">
+                  <label><strong>c =</strong> <input type="range" id="iv-c" min="-3" max="3" step="0.5" value="1" /><span class="readout" id="iv-c-val">1.0</span></label>
+                  <label><strong>r =</strong> <input type="range" id="iv-r" min="0.5" max="4" step="0.5" value="2" /><span class="readout" id="iv-r-val">2.0</span></label>
+                  <button class="toggle" id="iv-mode" type="button">&lt; (open)</button>
+                  <span class="readout" id="iv-expr">|x - 1| &lt; 2 ⇔ (-1, 3)</span>
+                </div>
+                <figcaption>One-line proof: $|x - c|$ is a 1D SDF ball centered at $c$ with radius $r$. Open endpoints exclude the boundary; closed include it.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Failure Mode</div>
+            <div class="block-body">
+              <div class="fail-pill">
+                <strong>$\sqrt{x^2} \ne x$:</strong> Writing <code>x</code> instead of <code>|x|</code> silently breaks negative coordinates, distance checks, and absolute errors. In rasterization, use half-open intervals <code>[a, b)</code> so shared edges don't double-shade pixels.
+              </div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Graph Links</div>
+            <div class="block-body meta-links">
+              <span><strong>Prereqs:</strong> <a href="#number-sets">Number Sets</a></span>
+              <span><strong>Used by:</strong> <a href="../lectures/01-vector-spaces-affine.html">Vector norms / Affine</a>, AABB slab clipping, 1D/3D SDFs, epsilon tests, $\varepsilon$-$\delta$ limits (Ch. 12)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sources -->
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJoSyPMyJN5WFz-S8zmcYES" target="_blank" rel="noopener">Technion 320062 — Ch. 1 Playlist (18 videos)</a>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Open Refs</div>
+            <div class="block-body meta-links">
+              <a href="https://gamemath.com/" target="_blank" rel="noopener">3D Math Primer (gamemath.com)</a>
+              <a href="https://iquilezles.org/articles/" target="_blank" rel="noopener">Inigo Quilez (SDFs)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../index.html">← Hub</a>
+          <span>Ch. 02 (Sequences &amp; Induction) — next</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('svg-interval');
+      const cIn = document.getElementById('iv-c');
+      const rIn = document.getElementById('iv-r');
+      const modeBtn = document.getElementById('iv-mode');
+      const cVal = document.getElementById('iv-c-val');
+      const rVal = document.getElementById('iv-r-val');
+      const expr = document.getElementById('iv-expr');
+      let closed = false;
+
+      const minX = -7, maxX = 7;
+      const toX = x => 30 + ((x - minX) / (maxX - minX)) * 480;
+      const yLine = 64;
+
+      function el(tag, attrs = {}) {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        svg.appendChild(n);
+        return n;
+      }
+      function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+
+      function render() {
+        const c = parseFloat(cIn.value);
+        const r = parseFloat(rIn.value);
+        const lo = c - r, hi = c + r;
+        svg.innerHTML = '';
+
+        // Main number line
+        el('line', { x1: toX(minX), y1: yLine, x2: toX(maxX), y2: yLine, stroke: 'var(--axis)', 'stroke-width': 2 });
+
+        // Ticks
+        for (let i = minX; i <= maxX; i++) {
+          el('line', { x1: toX(i), y1: yLine - 5, x2: toX(i), y2: yLine + 5, stroke: 'var(--axis)', 'stroke-width': 1 });
+          if (i % 2 === 0 || i === 0) {
+            const t = el('text', {
+              x: toX(i), y: yLine + 24, 'text-anchor': 'middle',
+              fill: 'var(--text-muted)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace'
+            });
+            t.textContent = i;
+          }
+        }
+
+        // Radius braces above
+        el('line', { x1: toX(lo), y1: yLine - 28, x2: toX(hi), y2: yLine - 28, stroke: 'var(--c1)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+        const rl = el('text', { x: toX(c - r / 2), y: yLine - 34, 'text-anchor': 'middle', fill: 'var(--c1)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
+        rl.textContent = `r=${fmt(r)}`;
+        const rr = el('text', { x: toX(c + r / 2), y: yLine - 34, 'text-anchor': 'middle', fill: 'var(--c1)', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
+        rr.textContent = `r=${fmt(r)}`;
+
+        // Active interval segment
+        el('line', { x1: toX(lo), y1: yLine, x2: toX(hi), y2: yLine, stroke: 'var(--c1)', 'stroke-width': 5 });
+
+        // Center point
+        el('circle', { cx: toX(c), cy: yLine, r: 4, fill: 'var(--c2)' });
+        const ct = el('text', { x: toX(c), y: yLine - 12, 'text-anchor': 'middle', fill: 'var(--c2)', 'font-size': 11, 'font-weight': 600, 'font-family': 'JetBrains Mono, monospace' });
+        ct.textContent = `c=${fmt(c)}`;
+
+        // Endpoints
+        [lo, hi].forEach(p => {
+          el('circle', {
+            cx: toX(p), cy: yLine, r: 6,
+            fill: closed ? 'var(--c1)' : 'var(--surface)',
+            stroke: 'var(--c1)', 'stroke-width': 2.4
+          });
+        });
+
+        cVal.textContent = c.toFixed(1);
+        rVal.textContent = r.toFixed(1);
+        const op = closed ? '≤' : '<';
+        const lB = closed ? '[' : '(', rB = closed ? ']' : ')';
+        const cStr = c === 0 ? 'x' : (c > 0 ? `x - ${fmt(c)}` : `x + ${fmt(-c)}`);
+        expr.textContent = `|${cStr}| ${op} ${fmt(r)} ⇔ ${lB}${fmt(lo)}, ${fmt(hi)}${rB}`;
+      }
+
+      cIn.addEventListener('input', render);
+      rIn.addEventListener('input', render);
+      modeBtn.addEventListener('click', () => {
+        closed = !closed;
+        modeBtn.textContent = closed ? '≤ (closed)' : '< (open)';
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
