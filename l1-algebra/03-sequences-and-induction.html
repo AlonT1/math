@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · Sequences &amp; Induction — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">03 · Sequences &amp; Induction</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>03 · Sequences &amp; Induction</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#sequence">1. What Is a Sequence?</a></li>
+        <li><a href="#arithmetic">2. Arithmetic Sequences</a></li>
+        <li><a href="#arith-sum">3. Arithmetic Sum (Gauss)</a></li>
+        <li><a href="#geometric">4. Geometric Sequences</a></li>
+        <li><a href="#geom-sum">5. Geometric Sum (Finite &amp; ∞)</a></li>
+        <li><a href="#induction">6. Mathematical Induction</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 2 · Calc 1</span>
+          </div>
+          <h1>Sequences &amp; Induction</h1>
+          <p class="subtitle">Ordered lists, constant steps, constant ratios, infinite sums, and proving forever with dominoes.</p>
+        </header>
+
+        <!-- 1. What Is a Sequence? -->
+        <section class="topic" id="sequence">
+          <h2 class="topic-title"><span class="num">01</span> What Is a Sequence?</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>A <strong>sequence</strong> is an ordered list of numbers.</p>
+              <ul>
+                <li>Example: $2,\; 5,\; 8,\; 11,\; \dots$</li>
+                <li>$a_{\color{#2563eb}n}$: the value at position ${\color{#2563eb}n}$ ($n = 1, 2, 3, \dots$).</li>
+                <li>Here: $a_{\color{#2563eb}1} = 2$, $\;a_{\color{#2563eb}2} = 5$, $\;a_{\color{#2563eb}3} = 8$, $\;a_{\color{#2563eb}4} = 11$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Arithmetic Sequences -->
+        <section class="topic" id="arithmetic">
+          <h2 class="topic-title"><span class="num">02</span> Arithmetic Sequences</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <ul>
+                <li>Add the <strong>same step</strong> every time — example: $2,\; 5,\; 8,\; 11$ (adds $+{\color{#dc2626}3}$ each step).</li>
+                <li>${\color{#dc2626}d}$ (<em>common difference</em>): the step added between neighbors ($a_{n+1} - a_n = {\color{#dc2626}d}$).</li>
+                <li>To reach term ${\color{#2563eb}n}$ from $a_1$, you take ${\color{#2563eb}n - 1}$ steps of size ${\color{#dc2626}d}$:</li>
+                <li>$a_{\color{#2563eb}4} = 2 + ({\color{#2563eb}4} - 1) \cdot {\color{#dc2626}3} = 11$</li>
+                <li>$a_{\color{#2563eb}n} = a_1 + ({\color{#2563eb}n} - 1){\color{#dc2626}d}$</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-arith" viewBox="0 0 540 165" aria-label="Arithmetic sequence bars"></svg>
+                <div class="controls">
+                  <label><strong>a₁ =</strong> <input type="range" id="ar-a1" min="1" max="5" step="1" value="2" /><span class="readout" id="ar-a1-val">2</span></label>
+                  <label><strong>d =</strong> <input type="range" id="ar-d" min="0" max="4" step="1" value="3" /><span class="readout" id="ar-d-val">3</span></label>
+                  <label><strong>n =</strong> <input type="range" id="ar-n" min="2" max="8" step="1" value="5" /><span class="readout" id="ar-n-val">5</span></label>
+                  <span class="readout" id="ar-out">a₅ = 2 + 4·3 = 14</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Arithmetic Sum (Gauss) -->
+        <section class="topic" id="arith-sum">
+          <h2 class="topic-title"><span class="num">03</span> Arithmetic Sum</h2>
+          <div class="block">
+            <div class="block-label">History</div>
+            <div class="block-body">
+              <p>As a child, Gauss summed $1 + 2 + \dots + 100$ in seconds by pairing outside numbers inward: $1 + 100 = 101$, $2 + 99 = 101$, … — $50$ identical pairs → $50 \times 101 = 5050$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Formula</div>
+            <div class="block-body">
+              <ul>
+                <li>${\color{#2563eb}S_n}$ (<em>sum</em>): total of the first ${\color{#2563eb}n}$ terms.</li>
+                <li>Pair count: $\frac{{\color{#2563eb}n}}{2}$. Value of each pair: ${\color{#16a34a}a_1} + {\color{#dc2626}a_n}$.</li>
+                <li>${\color{#2563eb}S_n} = \frac{{\color{#2563eb}n}}{2}({\color{#16a34a}a_1} + {\color{#dc2626}a_n})$</li>
+                <li>Example ($1 + 2 + \dots + 100$): ${\color{#2563eb}S_{100}} = \frac{100}{2}({\color{#16a34a}1} + {\color{#dc2626}100}) = 5050$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Geometric Sequences -->
+        <section class="topic" id="geometric">
+          <h2 class="topic-title"><span class="num">04</span> Geometric Sequences</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <ul>
+                <li>Multiply by the <strong>same factor</strong> every time — example: $2,\; 6,\; 18,\; 54$ (multiplies by ${\color{#dc2626}3}$ each step).</li>
+                <li>${\color{#dc2626}r}$ (<em>common ratio</em>): the multiplier between neighbors ($a_{n+1} / a_n = {\color{#dc2626}r}$).</li>
+                <li>$a_{\color{#2563eb}4} = 2 \cdot {\color{#dc2626}3}^{{\color{#2563eb}4} - 1} = 54$</li>
+                <li>$a_{\color{#2563eb}n} = a_1 \cdot {\color{#dc2626}r}^{{\color{#2563eb}n} - 1}$</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-geom" viewBox="0 0 540 165" aria-label="Geometric sequence bars"></svg>
+                <div class="controls">
+                  <label><strong>r =</strong> <input type="range" id="ge-r" min="-1.5" max="1.6" step="0.1" value="0.5" /><span class="readout" id="ge-r-val">0.5</span></label>
+                  <span class="readout" id="ge-out">shrinks toward 0</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Geometric Sum (Finite & Infinite) -->
+        <section class="topic" id="geom-sum">
+          <h2 class="topic-title"><span class="num">05</span> Geometric Sum</h2>
+          <div class="block">
+            <div class="block-label">Finite Sum</div>
+            <div class="block-body">
+              <ul>
+                <li>$S_n = a_1 + a_1{\color{#dc2626}r} + \dots + a_1{\color{#dc2626}r}^{n-1} = a_1 \dfrac{1 - {\color{#dc2626}r}^n}{1 - {\color{#dc2626}r}}$ &nbsp;<em>(${\color{#dc2626}r} \ne 1$)</em></li>
+                <li>Example ($1 + 2 + 4 + 8$): $a_1 = 1,\; {\color{#dc2626}r} = 2,\; n = 4$</li>
+                <li>$S_4 = 1 \cdot \dfrac{1 - 2^4}{1 - 2} = \dfrac{-15}{-1} = 15$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Infinite Sum</div>
+            <div class="block-body">
+              <ul>
+                <li>When $|{\color{#dc2626}r}| &lt; 1$, ${\color{#dc2626}r}^n \to 0$ as $n \to \infty$ — the tail vanishes:</li>
+                <li>$S_\infty = \dfrac{a_1}{1 - {\color{#dc2626}r}}$</li>
+                <li>Example ($\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$): $a_1 = \frac{1}{2},\; {\color{#dc2626}r} = \frac{1}{2}$</li>
+                <li>$S_\infty = \dfrac{1/2}{1 - 1/2} = 1$.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-inf" viewBox="0 0 540 165" aria-label="Square showing 1/2 + 1/4 + 1/8 + ... = 1"></svg>
+                <figcaption>Infinitely many pieces, finite area: $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = 1$.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Mathematical Induction -->
+        <section class="topic" id="induction">
+          <h2 class="topic-title"><span class="num">06</span> Mathematical Induction</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>You can't check infinitely many numbers one by one — instead, line up <strong>dominoes</strong> and guarantee two things:</p>
+              <ul>
+                <li><strong>1. Base case:</strong> knock over domino #1 (the claim holds for $n = 1$).</li>
+                <li><strong>2. Inductive step:</strong> if domino $k$ falls, domino $k + 1$ falls too.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-domino" viewBox="0 0 540 130" aria-label="Domino induction interactive"></svg>
+                <div class="controls">
+                  <button class="toggle" id="dom-base" type="button">Base case: ON</button>
+                  <button class="toggle" id="dom-step" type="button">Inductive step: ON</button>
+                  <span class="readout" id="dom-out">All dominoes fall!</span>
+                </div>
+              </figure>
+              <p style="margin-top:0.45rem;"><strong>Both steps are required — drop either one and the chain breaks.</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sources -->
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKHnSN3qjO5jgfaSez5dRXZ" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 2: Sequences &amp; Induction</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="02-arithmetic-algebra.html">← 02 · Arithmetic &amp; Algebra</a>
+          <span>Next: 04 · Equations &amp; Inequalities</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(parent, tag, attrs = {}) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+    function svgText(parent, x, y, text, opts = {}) {
+      const t = svgEl(parent, 'text', {
+        x, y,
+        fill: opts.color || 'var(--heading)',
+        'font-size': opts.size || 11.5,
+        'font-weight': opts.weight || 500,
+        'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+        'text-anchor': opts.anchor || 'middle'
+      });
+      t.textContent = text;
+      return t;
+    }
+
+    // 1. Arithmetic sequence bars
+    (function () {
+      const svg = document.getElementById('svg-arith');
+      const a1In = document.getElementById('ar-a1'), dIn = document.getElementById('ar-d'), nIn = document.getElementById('ar-n');
+      const a1V = document.getElementById('ar-a1-val'), dV = document.getElementById('ar-d-val'), nV = document.getElementById('ar-n-val'), out = document.getElementById('ar-out');
+
+      function render() {
+        const a1 = parseInt(a1In.value, 10), d = parseInt(dIn.value, 10), n = parseInt(nIn.value, 10);
+        svg.innerHTML = '';
+        const vals = Array.from({ length: n }, (_, i) => a1 + i * d);
+        const maxV = Math.max(...vals, 1);
+        const baseY = 136, maxH = 104, gap = 14;
+        const bw = Math.min(46, (440 - (n - 1) * gap) / n);
+        const totalW = n * bw + (n - 1) * gap, x0 = 270 - totalW / 2;
+
+        svgEl(svg, 'line', { x1: 40, y1: baseY, x2: 500, y2: baseY, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        vals.forEach((v, i) => {
+          const x = x0 + i * (bw + gap);
+          const hBase = (a1 / maxV) * maxH;
+          const hTotal = (v / maxV) * maxH;
+          // Base a1 part
+          svgEl(svg, 'rect', { x, y: baseY - hBase, width: bw, height: hBase, rx: 3, fill: 'var(--c1)', 'fill-opacity': 0.28, stroke: 'var(--c1)', 'stroke-width': 1.5 });
+          // Added i*d steps stacked on top
+          if (i > 0 && d > 0) {
+            for (let s = 0; s < i; s++) {
+              const hs = (d / maxV) * maxH;
+              const yTop = baseY - hBase - (s + 1) * hs;
+              svgEl(svg, 'rect', { x, y: yTop, width: bw, height: hs, fill: 'var(--c2)', 'fill-opacity': 0.24, stroke: 'var(--c2)', 'stroke-width': 1.2 });
+            }
+          }
+          svgText(svg, x + bw / 2, baseY - hTotal - 6, String(v), { mono: true, size: 11, weight: 700, color: i === n - 1 ? 'var(--c2)' : 'var(--heading)' });
+          svgText(svg, x + bw / 2, baseY + 16, `a${i + 1}`, { mono: true, size: 10.5, color: 'var(--text-muted)' });
+        });
+
+        a1V.textContent = a1; dV.textContent = d; nV.textContent = n;
+        out.textContent = `a${n} = ${a1} + ${n - 1}·${d} = ${vals[n - 1]}`;
+      }
+      [a1In, dIn, nIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+
+    // 2. Geometric sequence bars
+    (function () {
+      const svg = document.getElementById('svg-geom');
+      const rIn = document.getElementById('ge-r'), rV = document.getElementById('ge-r-val'), out = document.getElementById('ge-out');
+      function render() {
+        const r = parseFloat(rIn.value);
+        svg.innerHTML = '';
+        const n = 7, vals = Array.from({ length: n }, (_, i) => Math.pow(r, i));
+        const maxAbs = Math.max(...vals.map(Math.abs), 1);
+        const zeroY = r < 0 ? 92 : 134;
+        const maxH = r < 0 ? 64 : 104;
+        const bw = 42, gap = 18, x0 = 270 - (n * bw + (n - 1) * gap) / 2;
+
+        svgEl(svg, 'line', { x1: 40, y1: zeroY, x2: 500, y2: zeroY, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        vals.forEach((v, i) => {
+          const x = x0 + i * (bw + gap);
+          const h = (Math.abs(v) / maxAbs) * maxH;
+          const y = v >= 0 ? zeroY - h : zeroY;
+          const col = v >= 0 ? 'var(--c1)' : 'var(--c2)';
+          svgEl(svg, 'rect', { x, y, width: bw, height: Math.max(h, 2), rx: 3, fill: col, 'fill-opacity': 0.28, stroke: col, 'stroke-width': 1.6 });
+          const ly = v >= 0 ? y - 6 : y + h + 13;
+          svgText(svg, x + bw / 2, ly, v.toFixed(Math.abs(v) < 10 ? 2 : 1), { mono: true, size: 9.5, color: col, weight: 600 });
+          svgText(svg, x + bw / 2, r < 0 ? 156 : zeroY + 16, `r^${i}`, { mono: true, size: 10, color: 'var(--text-muted)' });
+        });
+
+        rV.textContent = r.toFixed(1);
+        if (Math.abs(r) < 0.05) out.textContent = 'collapses to 0';
+        else if (r === 1) out.textContent = 'stays constant';
+        else if (r === -1) out.textContent = 'oscillates +1 / −1';
+        else if (Math.abs(r) < 1) out.textContent = r < 0 ? 'alternates & shrinks to 0' : 'shrinks toward 0';
+        else out.textContent = r < 0 ? 'alternates & blows up' : 'grows without bound';
+      }
+      rIn.addEventListener('input', render);
+      render();
+    })();
+
+    // 3. Infinite geometric sum square (1/2 + 1/4 + 1/8 + ... = 1)
+    (function () {
+      const svg = document.getElementById('svg-inf');
+      const size = 136, x0 = 202, y0 = 14;
+      svgEl(svg, 'rect', { x: x0, y: y0, width: size, height: size, fill: 'none', stroke: 'var(--heading)', 'stroke-width': 2 });
+
+      const slices = [
+        { x: 0, y: 0, w: 0.5, h: 1, col: 'var(--c1)', lbl: '1/2' },
+        { x: 0.5, y: 0, w: 0.5, h: 0.5, col: 'var(--c3)', lbl: '1/4' },
+        { x: 0.5, y: 0.5, w: 0.25, h: 0.5, col: 'var(--c2)', lbl: '1/8' },
+        { x: 0.75, y: 0.5, w: 0.25, h: 0.25, col: 'var(--c4)', lbl: '1/16' },
+        { x: 0.75, y: 0.75, w: 0.125, h: 0.25, col: 'var(--warn)', lbl: '' },
+        { x: 0.875, y: 0.75, w: 0.125, h: 0.125, col: 'var(--c1)', lbl: '' }
+      ];
+      slices.forEach(s => {
+        svgEl(svg, 'rect', {
+          x: x0 + s.x * size, y: y0 + s.y * size, width: s.w * size, height: s.h * size,
+          fill: s.col, 'fill-opacity': 0.25, stroke: s.col, 'stroke-width': 1.4
+        });
+        if (s.lbl) {
+          svgText(svg, x0 + (s.x + s.w / 2) * size, y0 + (s.y + s.h / 2) * size + 4, s.lbl, { mono: true, size: s.w < 0.3 ? 9 : 12, weight: 700, color: s.col });
+        }
+      });
+      svgText(svg, x0 - 12, y0 + size / 2 + 4, '1', { anchor: 'end', mono: true, weight: 700 });
+      svgText(svg, x0 + size / 2, y0 + size + 14, '1', { mono: true, weight: 700, size: 11 });
+    })();
+
+    // 4. Domino induction interactive
+    (function () {
+      const svg = document.getElementById('svg-domino');
+      const baseBtn = document.getElementById('dom-base'), stepBtn = document.getElementById('dom-step'), out = document.getElementById('dom-out');
+      let baseOn = true, stepOn = true;
+
+      function render() {
+        svg.innerHTML = '';
+        const count = 8, startX = 68, gap = 58, baseY = 104, w = 14, h = 62;
+        svgEl(svg, 'line', { x1: 30, y1: baseY, x2: 510, y2: baseY, stroke: 'var(--axis)', 'stroke-width': 2 });
+
+        for (let i = 0; i < count; i++) {
+          const x = startX + i * gap;
+          // Domino i falls if base is ON and (i===0 or step is ON)
+          const falls = baseOn && (i === 0 || stepOn);
+          const col = falls ? 'var(--c3)' : 'var(--c1)';
+          const rot = falls ? 62 : 0;
+          const g = svgEl(svg, 'g', { transform: `rotate(${rot} ${x + w} ${baseY})` });
+          svgEl(g, 'rect', { x, y: baseY - h, width: w, height: h, rx: 3, fill: col, 'fill-opacity': 0.28, stroke: col, 'stroke-width': 2 });
+          svgText(svg, x + w / 2, baseY + 18, `n=${i + 1}`, { mono: true, size: 10, color: 'var(--text-muted)' });
+          // Show missing gap between domino 1 and 2 when inductive step is OFF
+          if (!stepOn && i === 0) {
+            svgText(svg, x + gap * 0.65, baseY - 30, '✕', { size: 16, weight: 700, color: 'var(--c2)' });
+          }
+        }
+
+        baseBtn.textContent = `Base case: ${baseOn ? 'ON' : 'OFF'}`;
+        stepBtn.textContent = `Inductive step: ${stepOn ? 'ON' : 'OFF'}`;
+        if (baseOn && stepOn) out.textContent = 'All dominoes fall!';
+        else if (!baseOn && stepOn) out.textContent = 'Nothing starts — none fall.';
+        else if (baseOn && !stepOn) out.textContent = 'Only n=1 falls — chain stops.';
+        else out.textContent = 'None fall.';
+      }
+      baseBtn.addEventListener('click', () => { baseOn = !baseOn; render(); });
+      stepBtn.addEventListener('click', () => { stepOn = !stepOn; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

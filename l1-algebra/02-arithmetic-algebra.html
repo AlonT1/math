@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Arithmetic &amp; Algebraic Technique — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">01 · Arithmetic &amp; Algebra</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>01 · Arithmetic &amp; Algebraic Technique</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#division-zero">1. Division by Zero</a></li>
+        <li><a href="#fractions">2. Fractions &amp; Equivalence</a></li>
+        <li><a href="#distributive">3. Distributive Law</a></li>
+        <li><a href="#division-poly">4. Remainder &amp; Long Division</a></li>
+        <li><a href="#identities">5. Algebraic Identities</a></li>
+        <li><a href="#number-sets">6. Number Sets &amp; √2</a></li>
+        <li><a href="#abs-intervals">7. Absolute Value &amp; Intervals</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 1 (Vid 7–20)</span>
+          </div>
+          <h1>Arithmetic &amp; Algebraic Technique</h1>
+          <p class="subtitle">Pure math — every rule with the intuition and visual proof that makes it stick.</p>
+        </header>
+
+        <!-- 1. Division by Zero -->
+        <section class="topic" id="division-zero">
+          <h2 class="topic-title"><span class="num">01</span> Why Division by Zero Is Undefined <span class="vid-ref">Vid 7</span></h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>$a / b$: $a$ items divided equally into $b$ boxes.</p>
+              <p>Example: $6$ apples divided into $3$ boxes → $2$ apples per box.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-div0" viewBox="0 0 540 190" aria-label="Dividing a items equally into b boxes"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="dz-a" min="0" max="6" step="1" value="6" /><span class="readout" id="dz-a-val">6</span></label>
+                  <label><strong>b =</strong> <input type="range" id="dz-b" min="0" max="3" step="1" value="3" /><span class="readout" id="dz-b-val">3</span></label>
+                  <span class="readout" id="dz-out">6 ÷ 3 = 2 items per box</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Takeaway</div>
+            <div class="block-body">
+              <p><strong>$a \ge 0$ divided by $0$:</strong> $a$ items and 0 boxes — no answer.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Fractions -->
+        <section class="topic" id="fractions">
+          <h2 class="topic-title"><span class="num">02</span> Fractions, Expansion &amp; Reduction <span class="vid-ref">Vid 8, 10</span></h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Cut <strong>1 whole pizza</strong> into <strong>3</strong> equal slices. Take <strong>2</strong> → $\frac{2}{3}$ of the pizza (<strong>“2 thirds”</strong>, like “2 apples”).</p>
+              <ul>
+                <li><strong>2</strong> (<em>numerator</em> — “number”): how many you have.</li>
+                <li><strong>3</strong> (<em>denominator</em> — “name”): the unit name (<em>thirds</em>).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Expand / Reduce</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Expand:</strong> cut each slice in <strong>2</strong> → $\frac{2}{3} = \frac{4}{6}$ (multiplying top &amp; bottom by $\frac{k}{k} = 1$).</li>
+                <li><strong>Reduce:</strong> glue every <strong>2</strong> slices back → $\frac{4}{6} = \frac{2}{3}$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-frac" viewBox="0 0 540 154" aria-label="Fraction expansion visual proof"></svg>
+                <div class="controls">
+                  <label><strong>slices taken =</strong> <input type="range" id="fr-a" min="1" max="5" step="1" value="2" /><span class="readout" id="fr-a-val">2</span></label>
+                  <label><strong>total slices =</strong> <input type="range" id="fr-b" min="2" max="6" step="1" value="3" /><span class="readout" id="fr-b-val">3</span></label>
+                  <label><strong>cuts per slice =</strong> <input type="range" id="fr-k" min="1" max="4" step="1" value="2" /><span class="readout" id="fr-k-val">2</span></label>
+                  <span class="readout" id="fr-eq">2/3 = 4/6</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Operations</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Add</strong> ($\frac{1}{2} + \frac{1}{3}$): only same-unit counts add. Rename both to <strong>sixths</strong> → $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.</li>
+                <li><strong>Multiply</strong> ($\frac{1}{2} \cdot \frac{1}{3}$): take half <em>of</em> a third of 1 pizza → $\frac{1}{6}$ of the pizza.</li>
+                <li><strong>Divide</strong> ($\frac{1}{2} \div \frac{1}{4}$): how many quarter-slices fit inside half a pizza → <strong>2</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Trap</div>
+            <div class="block-body">
+              <div class="fail-pill">$\frac{x^2 - 1}{x - 1} = x + 1$ only for $x \ne 1$.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Distributive Law -->
+        <section class="topic" id="distributive">
+          <h2 class="topic-title"><span class="num">03</span> Distributive Law <span class="vid-ref">Vid 9</span></h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Distribute:</strong> hand the multiplier to every term inside the parentheses.</p>
+              <p>Cut a $3 \times (4+2)$ rectangle into a $3 \times 4$ piece and a $3 \times 2$ piece: same area → $3(4 + 2) = 3\cdot 4 + 3\cdot 2$.</p>
+              <p>In general: $a(b + c) = ab + ac$. Left-to-right: <em>expand</em>. Right-to-left: <em>factor</em>.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-dist" viewBox="0 0 540 185" aria-label="Distributive law area model"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="d-a" min="1" max="5" step="1" value="3" /><span class="readout" id="d-a-val">3</span></label>
+                  <label><strong>b =</strong> <input type="range" id="d-b" min="1" max="6" step="1" value="4" /><span class="readout" id="d-b-val">4</span></label>
+                  <label><strong>c =</strong> <input type="range" id="d-c" min="1" max="6" step="1" value="2" /><span class="readout" id="d-c-val">2</span></label>
+                  <span class="readout" id="d-eq">3(4 + 2) = 12 + 6 = 18</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Extension</div>
+            <div class="block-body">
+              <p>Applying the rule twice gives $(a+b)(c+d) = a(c+d) + b(c+d) = ac + ad + bc + bd$ — a $2\times 2$ grid of sub-rectangles.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Division with Remainder -->
+        <section class="topic" id="division-poly">
+          <h2 class="topic-title"><span class="num">04</span> Division with Remainder <span class="vid-ref">Vid 11–12</span></h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong style="color:var(--c1)">7</strong> apples ÷ <strong style="color:var(--c3)">3</strong> boxes = <strong style="color:var(--c4)">2</strong> full apples per box, <strong style="color:var(--c2)">1</strong> apple left over.</p>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:0.95rem; margin:0.5rem 0; line-height:1.55;">
+                <div><strong style="color:var(--c1)">7</strong> = <strong style="color:var(--c3)">3</strong> × <strong style="color:var(--c4)">2</strong> + <strong style="color:var(--c2)">1</strong></div>
+                <div><strong style="color:var(--c1)">a</strong> = <strong style="color:var(--c3)">b</strong> × <strong style="color:var(--c4)">q</strong> + <strong style="color:var(--c2)">r</strong></div>
+              </div>
+              <ul>
+                <li><strong style="color:var(--c4)">q</strong>: <em>quotient</em> — full items per box.</li>
+                <li><strong style="color:var(--c2)">r</strong>: <em>remainder</em> — leftover items.</li>
+                <li><strong>0 ≤ <span style="color:var(--c2)">r</span> &lt; <span style="color:var(--c3)">b</span>:</strong> leftover can't be negative, and must be less than the number of boxes.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Algebraic Identities -->
+        <section class="topic" id="identities">
+          <h2 class="topic-title"><span class="num">05</span> Algebraic Identities <span class="vid-ref">Vid 14</span></h2>
+          <div class="block">
+            <div class="block-label">Why</div>
+            <div class="block-body">
+              <p>An <strong>identity</strong> holds true for <em>every</em> number. We use identities <strong>because</strong> they reshape an expression into a form that is easier to read or solve.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">History</div>
+            <div class="block-body">
+              <p>Ancient Greeks proved these with shapes (Euclid, ~300 BCE) — over 1,000 years before algebraic symbols like <code>x²</code> existed.</p>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-label">$(a + b)^2$</div>
+            <div class="block-body">
+              <ul>
+                <li>$x \times x$ is the area of an $x \times x$ square <em>(why we say “$x$ squared”)</em>.</li>
+                <li>Slide <strong>a</strong> and <strong>b</strong> below to see $(a+b)^2$ split into 4 rectangles: <strong>a²</strong>, <strong>b²</strong>, <strong>ab</strong>, and <strong>ba</strong>.</li>
+                <li>$({\color{#2563eb}a} + {\color{#dc2626}b})^2 = {\color{#2563eb}a}^2 + 2{\color{#2563eb}a}{\color{#dc2626}b} + {\color{#dc2626}b}^2$</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-sq" viewBox="0 0 540 245" aria-label="Area model for (a+b)^2"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="sq-a" min="1" max="6" step="0.5" value="4" /><span class="readout" id="sq-a-val">4</span></label>
+                  <label><strong>b =</strong> <input type="range" id="sq-b" min="0.5" max="4" step="0.5" value="2" /><span class="readout" id="sq-b-val">2</span></label>
+                  <span class="readout" id="sq-eq">(4 + 2)² = 16 + 2(8) + 4 = 36</span>
+                </div>
+                <figcaption>Common mistake: $(a+b)^2 = a^2 + b^2$ drops the two green $ab$ rectangles.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-label">$(a - b)^2$</div>
+            <div class="block-body">
+              <p>$({\color{#2563eb}a} - {\color{#dc2626}b})^2 = {\color{#2563eb}a}^2 - 2{\color{#2563eb}a}{\color{#dc2626}b} + {\color{#dc2626}b}^2$</p>
+              <figure class="diagram">
+                <svg id="svg-sq-minus" viewBox="0 0 540 165" aria-label="3-step visual proof of (a-b)^2"></svg>
+                <figcaption>The two subtracted $ab$ strips overlap at the corner — add one $b^2$ back.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-label">$a^2 - b^2$</div>
+            <div class="block-body">
+              <p>${\color{#2563eb}a}^2 - {\color{#dc2626}b}^2 = ({\color{#2563eb}a} - {\color{#dc2626}b})({\color{#2563eb}a} + {\color{#dc2626}b})$</p>
+              <figure class="diagram">
+                <svg id="svg-diff" viewBox="0 0 540 175" aria-label="Geometric proof of difference of squares"></svg>
+              </figure>
+              <p style="margin-top:0.5rem;">Example: ${\color{#2563eb}x}^2 - {\color{#dc2626}9} = 0 \;\to\; ({\color{#2563eb}x} - {\color{#dc2626}3})({\color{#2563eb}x} + {\color{#dc2626}3}) = 0 \;\to\; x = 3,\; -3$.</p>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-label">Cubes</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>$(a \pm b)^3$:</strong> slice a cube's 3 axes into $(a, b)$ → $8$ blocks: $a^3$, three $a^2b$, three $ab^2$, and $b^3$.</li>
+                <li>$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$</li>
+                <li>$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$</li>
+                <li>$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Number Sets & sqrt(2) -->
+        <section class="topic" id="number-sets">
+          <h2 class="topic-title"><span class="num">06</span> Number Sets &amp; Why $\sqrt{2}$ Is Irrational <span class="vid-ref">Vid 15–18</span></h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Each new number set was invented to solve an equation the previous set <em>couldn't</em>:</p>
+              <ul>
+                <li>$\mathbb{N}$ (naturals: $1,2,3,\dots$): counting. Can't solve $x + 3 = 1$.</li>
+                <li>$\mathbb{Z}$ (integers): adds $0$ and negatives. Can't solve $2x = 1$.</li>
+                <li>$\mathbb{Q}$ (rationals: $\frac{1}{2}, -\frac{3}{4}, 2, 0.25$): $\frac{p}{q}$ with $p, q \in \mathbb{Z}$ and $q \ne 0$. Can't solve $x^2 = 2$.</li>
+                <li>$\mathbb{R}$ (reals): fills every gap on the number line (like $\sqrt{2}, \pi$). Can't solve $x^2 = -1$.</li>
+                <li>$\mathbb{C}$ (complex): adds $i = \sqrt{-1}$, closing all polynomial equations.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Visual</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-sqrt2" viewBox="0 0 540 205" aria-label="Unit square diagonal compass arc showing sqrt(2) on number line"></svg>
+                <div class="controls">
+                  <label><strong>swing =</strong> <input type="range" id="sq2-ang" min="0" max="45" step="1" value="45" /><span class="readout" id="sq2-ang-val">45°</span></label>
+                  <span class="readout" id="sq2-pos">tip at x = 1.00</span>
+                </div>
+                <figcaption>If √2 is a real length and no rational (p/q) can hit it, rationals leave holes on the number line — why we need ℝ.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Absolute Value & Intervals -->
+        <section class="topic" id="abs-intervals">
+          <h2 class="topic-title"><span class="num">07</span> Absolute Value &amp; Intervals <span class="vid-ref">Vid 19–20</span></h2>
+          <div class="block">
+            <div class="block-label">Absolute Value</div>
+            <div class="block-body">
+              <p><strong>$|x|$:</strong> distance from $0$ (ignores sign).</p>
+              <ul>
+                <li>$|5| = 5$, $\;|-5| = 5$, $\;|0| = 0$.</li>
+                <li>$|x| = \begin{cases} x &amp; x \ge 0 \\ -x &amp; x &lt; 0 \end{cases}$</li>
+                <li><strong>Trap:</strong> $\sqrt{x^2} = |x|$, not $x$ — example: $\sqrt{(-3)^2} = \sqrt{9} = 3$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Distance &amp; Intervals</div>
+            <div class="block-body">
+              <ul>
+                <li>$|x - {\color{#dc2626}c}| &lt; {\color{#2563eb}r}$: all numbers within <em>radius</em> ${\color{#2563eb}r}$ of <em>center</em> ${\color{#dc2626}c}$.</li>
+                <li>Just as $|x|$ is distance from $0$, $|x - {\color{#dc2626}1}|$ is distance from ${\color{#dc2626}1}$ — so $|x - {\color{#dc2626}1}| &lt; {\color{#2563eb}2}$ picks all $x$ less than ${\color{#2563eb}2}$ away from ${\color{#dc2626}1}$: $(-1,\; 3)$.</li>
+                <li><code>( )</code> <em>open</em> (excludes endpoint) · <code>[ ]</code> <em>closed</em> (includes endpoint).</li>
+                <li>$\infty$ and $-\infty$ always use <code>(</code> or <code>)</code>: $[2, \infty)$, $(-\infty, 5)$.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-interval" viewBox="0 0 540 120" aria-label="Absolute value interval explorer"></svg>
+                <div class="controls">
+                  <label><strong>c =</strong> <input type="range" id="iv-c" min="-3" max="3" step="0.5" value="1" /><span class="readout" id="iv-c-val">1.0</span></label>
+                  <label><strong>r =</strong> <input type="range" id="iv-r" min="0.5" max="4" step="0.5" value="2" /><span class="readout" id="iv-r-val">2.0</span></label>
+                  <button class="toggle" id="iv-mode" type="button">&lt; (open)</button>
+                  <span class="readout" id="iv-expr">|x - 1| &lt; 2 ⇔ (-1, 3)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Triangle Ineq.</div>
+            <div class="block-body">
+              <p>$|{\color{#2563eb}a} + {\color{#dc2626}b}| \le |{\color{#2563eb}a}| + |{\color{#dc2626}b}|$</p>
+              <figure class="diagram">
+                <svg id="svg-tri" viewBox="0 0 540 165" aria-label="Interactive triangle inequality diagram" style="touch-action:none; user-select:none; -webkit-user-select:none;"></svg>
+                <div class="controls">
+                  <span class="readout" id="tri-out">|a + b| = 6.00 &lt; |a| + |b| = 6.72</span>
+                </div>
+                <figcaption>Drag the top dot anywhere — try to make blue + red shorter than green.</figcaption>
+              </figure>
+              <p style="margin-top:0.5rem;"><strong>Why it matters:</strong></p>
+              <ul>
+                <li>Measurement A error: $|{\color{#2563eb}\text{error A}}| \le 1\text{ cm}$</li>
+                <li>Measurement B error: $|{\color{#dc2626}\text{error B}}| \le 2\text{ cm}$</li>
+                <li>Combined: $|{\color{#2563eb}\text{error A}} + {\color{#dc2626}\text{error B}}| \le |{\color{#2563eb}\text{error A}}| + |{\color{#dc2626}\text{error B}}|$</li>
+                <li>So: $|{\color{#2563eb}\text{error A}} + {\color{#dc2626}\text{error B}}| \le 1 + 2 = 3\text{ cm}$</li>
+              </ul>
+              <p style="margin-top:0.45rem;"><strong>The combined error can never exceed the sum of the individual errors — just like the straight side of a triangle can never exceed the two-step detour.</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sources -->
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJoSyPMyJN5WFz-S8zmcYES" target="_blank" rel="noopener">Technion 320062 — Ch. 1: Arithmetic &amp; Algebraic Technique (18 videos)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../l0-bedrock/01-sets-and-fields.html">← 01 · Sets &amp; Fields</a>
+          <a href="03-sequences-and-induction.html">Next: 03 · Sequences &amp; Induction →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(parent, tag, attrs = {}) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+    function svgText(parent, x, y, text, opts = {}) {
+      const t = svgEl(parent, 'text', {
+        x, y,
+        fill: opts.color || 'var(--heading)',
+        'font-size': opts.size || 12,
+        'font-weight': opts.weight || 500,
+        'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+        'text-anchor': opts.anchor || 'middle'
+      });
+      t.textContent = text;
+      return t;
+    }
+    function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+
+    // 0. Division by zero visual (divide a items equally among b boxes, exact fractions)
+    (function () {
+      const svg = document.getElementById('svg-div0');
+      const aIn = document.getElementById('dz-a'), bIn = document.getElementById('dz-b');
+      const aV = document.getElementById('dz-a-val'), bV = document.getElementById('dz-b-val'), out = document.getElementById('dz-out');
+
+      function gcd(x, y) { return y ? gcd(y, x % y) : x; }
+      function fmtFrac(num, den) {
+        if (num === 0) return '0';
+        const g = gcd(num, den);
+        const n = num / g, d = den / g;
+        return d === 1 ? `${n}` : `${n}/${d}`;
+      }
+      function drawPie(cx, cy, r, frac) {
+        if (frac >= 0.999) {
+          svgEl(svg, 'circle', { cx, cy, r, fill: 'var(--c2)', 'fill-opacity': 0.88, stroke: 'var(--surface)', 'stroke-width': 1.4 });
+          return;
+        }
+        // Empty outline + filled sector starting from 12 o'clock
+        svgEl(svg, 'circle', { cx, cy, r, fill: 'var(--surface)', stroke: 'var(--c2)', 'stroke-width': 1.2, 'stroke-opacity': 0.35 });
+        if (frac <= 0.001) return;
+        const angle = frac * Math.PI * 2;
+        const x1 = cx, y1 = cy - r;
+        const x2 = cx + r * Math.sin(angle), y2 = cy - r * Math.cos(angle);
+        const large = frac > 0.5 ? 1 : 0;
+        svgEl(svg, 'path', {
+          d: `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`,
+          fill: 'var(--c2)', 'fill-opacity': 0.88
+        });
+      }
+
+      function render() {
+        const a = parseInt(aIn.value, 10);
+        const b = parseInt(bIn.value, 10);
+        svg.innerHTML = '';
+        aV.textContent = a;
+        bV.textContent = b;
+
+        svgText(svg, 270, 22, `Items: ${a}`, { size: 11.5, color: 'var(--text-muted)', mono: true });
+        if (a > 0) {
+          const gap = 28, startX = 270 - ((a - 1) * gap) / 2;
+          for (let i = 0; i < a; i++) drawPie(startX + i * gap, 44, 9, 1);
+        } else {
+          svgText(svg, 270, 48, '(none)', { size: 11, color: 'var(--text-muted)', mono: true });
+        }
+
+        svgEl(svg, 'line', { x1: 270, y1: 60, x2: 270, y2: 78, stroke: 'var(--axis)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
+
+        if (b === 0) {
+          svgEl(svg, 'rect', { x: 110, y: 86, width: 320, height: 80, rx: 10, fill: 'var(--danger-bg)', stroke: 'var(--danger)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
+          svgText(svg, 270, 120, '0 boxes', { size: 15, weight: 700, color: 'var(--danger)' });
+          svgText(svg, 270, 144, a > 0 ? `${a} items, nowhere to put them.` : '0 items, 0 boxes — no answer.', { size: 11.5, color: 'var(--text)' });
+          out.textContent = `${a} ÷ 0 = undefined`;
+          return;
+        }
+
+        const boxW = b === 1 ? 220 : (b === 2 ? 170 : 136);
+        const gap = 22;
+        const totalW = b * boxW + (b - 1) * gap;
+        const x0 = 270 - totalW / 2;
+        const whole = Math.floor(a / b);
+        const remFrac = (a % b) / b;
+        const labelEach = fmtFrac(a, b);
+
+        for (let g = 0; g < b; g++) {
+          const bx = x0 + g * (boxW + gap), by = 88, bh = 74;
+          svgEl(svg, 'rect', { x: bx, y: by, width: boxW, height: bh, rx: 10, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+          svgText(svg, bx + boxW / 2, by + bh + 18, `Box ${g + 1}: ${labelEach}`, { size: 11, color: 'var(--text-muted)', mono: true });
+
+          const pieces = [];
+          for (let k = 0; k < whole; k++) pieces.push(1);
+          if (remFrac > 0) pieces.push(remFrac);
+
+          if (pieces.length === 0) {
+            svgText(svg, bx + boxW / 2, by + bh / 2 + 4, '0', { size: 13, color: 'var(--text-muted)', mono: true });
+          } else {
+            const itemGap = 24;
+            const sx = bx + boxW / 2 - ((pieces.length - 1) * itemGap) / 2;
+            pieces.forEach((p, idx) => drawPie(sx + idx * itemGap, by + bh / 2, 9, p));
+          }
+        }
+        out.textContent = `${a} ÷ ${b} = ${labelEach} items per box`;
+      }
+      aIn.addEventListener('input', render);
+      bIn.addEventListener('input', render);
+      render();
+    })();
+
+    // 1. Fraction expansion visual
+    (function () {
+      const svg = document.getElementById('svg-frac');
+      const aIn = document.getElementById('fr-a'), bIn = document.getElementById('fr-b'), kIn = document.getElementById('fr-k');
+      const aV = document.getElementById('fr-a-val'), bV = document.getElementById('fr-b-val'), kV = document.getElementById('fr-k-val');
+      const eq = document.getElementById('fr-eq');
+      function render() {
+        const b = parseInt(bIn.value, 10);
+        const a = Math.min(parseInt(aIn.value, 10), b);
+        aIn.max = b; aIn.value = a;
+        const k = parseInt(kIn.value, 10);
+        svg.innerHTML = '';
+        const x0 = 90, w = 420, h = 36;
+        // Top bracket anchoring the entire bar to 1 whole
+        svgEl(svg, 'path', { d: `M ${x0} 26 L ${x0} 19 L ${x0 + w} 19 L ${x0 + w} 26`, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        svgText(svg, x0 + w / 2, 13, '1 whole pizza (= 1)', { mono: true, size: 11, color: 'var(--text-muted)', weight: 600 });
+        // Top bar: a/b
+        svgText(svg, 46, 59, `${a}/${b}`, { mono: true, weight: 700, color: 'var(--c1)' });
+        for (let i = 0; i < b; i++) {
+          svgEl(svg, 'rect', {
+            x: x0 + (i * w) / b, y: 36, width: w / b, height: h,
+            fill: i < a ? 'var(--c1)' : 'var(--surface-alt)',
+            'fill-opacity': i < a ? 0.28 : 1,
+            stroke: 'var(--c1)', 'stroke-width': 1.5
+          });
+        }
+        // Bottom bar: ak/bk
+        const bk = b * k, ak = a * k;
+        svgText(svg, 46, 117, `${ak}/${bk}`, { mono: true, weight: 700, color: 'var(--c3)' });
+        for (let i = 0; i < bk; i++) {
+          svgEl(svg, 'rect', {
+            x: x0 + (i * w) / bk, y: 94, width: w / bk, height: h,
+            fill: i < ak ? 'var(--c3)' : 'var(--surface-alt)',
+            'fill-opacity': i < ak ? 0.28 : 1,
+            stroke: 'var(--c3)', 'stroke-width': 1.1
+          });
+        }
+        // Vertical dashed divider showing identical shaded edge
+        const edge = x0 + (a * w) / b;
+        svgEl(svg, 'line', { x1: edge, y1: 30, x2: edge, y2: 140, stroke: 'var(--c2)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+        aV.textContent = a; bV.textContent = b; kV.textContent = k;
+        const val = a / b;
+        const valStr = Number.isInteger(val) ? String(val) : val.toFixed(2);
+        eq.textContent = `${a}/${b} = ${ak}/${bk} (${valStr} of 1 whole)`;
+      }
+      [aIn, bIn, kIn].forEach(i => i.addEventListener('input', render));
+      render();
+    })();
+
+    // 2. Distributive Law rectangle
+    (function () {
+      const svg = document.getElementById('svg-dist');
+      const aIn = document.getElementById('d-a'), bIn = document.getElementById('d-b'), cIn = document.getElementById('d-c');
+      const aV = document.getElementById('d-a-val'), bV = document.getElementById('d-b-val'), cV = document.getElementById('d-c-val');
+      const eq = document.getElementById('d-eq');
+      function render() {
+        const a = parseInt(aIn.value, 10), b = parseInt(bIn.value, 10), c = parseInt(cIn.value, 10);
+        svg.innerHTML = '';
+        const maxW = 410, maxH = 115;
+        const unit = Math.min(maxW / (b + c), maxH / a, 32);
+        const w1 = b * unit, w2 = c * unit, h = a * unit;
+        const x0 = 270 - (w1 + w2) / 2, y0 = 96 - h / 2;
+
+        svgEl(svg, 'rect', { x: x0, y: y0, width: w1, height: h, fill: 'var(--c1)', 'fill-opacity': 0.2, stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgEl(svg, 'rect', { x: x0 + w1, y: y0, width: w2, height: h, fill: 'var(--c3)', 'fill-opacity': 0.2, stroke: 'var(--c3)', 'stroke-width': 2 });
+
+        svgText(svg, x0 - 16, y0 + h / 2 + 4, `a=${a}`, { anchor: 'end', mono: true, weight: 600 });
+        svgText(svg, x0 + w1 / 2, y0 - 10, `b=${b}`, { mono: true, color: 'var(--c1)', weight: 600 });
+        svgText(svg, x0 + w1 + w2 / 2, y0 - 10, `c=${c}`, { mono: true, color: 'var(--c3)', weight: 600 });
+        svgText(svg, x0 + w1 / 2, y0 + h / 2 + 5, `ab = ${a * b}`, { mono: true, weight: 700, color: 'var(--c1)', size: 12.5 });
+        svgText(svg, x0 + w1 + w2 / 2, y0 + h / 2 + 5, `ac = ${a * c}`, { mono: true, weight: 700, color: 'var(--c3)', size: 12.5 });
+        svgText(svg, x0 + (w1 + w2) / 2, y0 + h + 22, `width = b + c = ${b + c}`, { mono: true, size: 11, color: 'var(--text-muted)' });
+
+        aV.textContent = a; bV.textContent = b; cV.textContent = c;
+        eq.textContent = `${a}(${b} + ${c}) = ${a * b} + ${a * c} = ${a * (b + c)}`;
+      }
+      [aIn, bIn, cIn].forEach(i => i.addEventListener('input', render));
+      render();
+    })();
+
+    // 3. Area Model for (a+b)^2 (no toggle)
+    (function () {
+      const svg = document.getElementById('svg-sq');
+      const aIn = document.getElementById('sq-a'), bIn = document.getElementById('sq-b');
+      const aV = document.getElementById('sq-a-val'), bV = document.getElementById('sq-b-val'), eq = document.getElementById('sq-eq');
+
+      function render() {
+        const a = parseFloat(aIn.value), b = parseFloat(bIn.value);
+        svg.innerHTML = '';
+        const size = 180, unit = size / (a + b), sa = a * unit, sb = b * unit;
+        const x0 = 180, y0 = 34;
+
+        svgEl(svg, 'rect', { x: x0, y: y0, width: sa, height: sa, fill: 'var(--c1)', 'fill-opacity': 0.22, stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgEl(svg, 'rect', { x: x0 + sa, y: y0, width: sb, height: sa, fill: 'var(--c3)', 'fill-opacity': 0.22, stroke: 'var(--c3)', 'stroke-width': 2 });
+        svgEl(svg, 'rect', { x: x0, y: y0 + sa, width: sa, height: sb, fill: 'var(--c3)', 'fill-opacity': 0.22, stroke: 'var(--c3)', 'stroke-width': 2 });
+        svgEl(svg, 'rect', { x: x0 + sa, y: y0 + sa, width: sb, height: sb, fill: 'var(--c2)', 'fill-opacity': 0.22, stroke: 'var(--c2)', 'stroke-width': 2 });
+
+        svgText(svg, x0 + sa / 2, y0 - 10, `a = ${fmt(a)}`, { mono: true, color: 'var(--c1)', size: 11.5, weight: 600 });
+        svgText(svg, x0 + sa + sb / 2, y0 - 10, `b = ${fmt(b)}`, { mono: true, color: 'var(--c2)', size: 11.5, weight: 600 });
+        svgText(svg, x0 - 12, y0 + sa / 2 + 4, 'a', { anchor: 'end', mono: true, color: 'var(--c1)', weight: 600 });
+        svgText(svg, x0 - 12, y0 + sa + sb / 2 + 4, 'b', { anchor: 'end', mono: true, color: 'var(--c2)', weight: 600 });
+
+        svgText(svg, x0 + sa / 2, y0 + sa / 2 + 5, 'a²', { mono: true, weight: 700, color: 'var(--c1)', size: 14 });
+        if (sb > 22) {
+          svgText(svg, x0 + sa + sb / 2, y0 + sa / 2 + 5, 'ab', { mono: true, weight: 700, color: 'var(--c3)', size: 12 });
+          svgText(svg, x0 + sa / 2, y0 + sa + sb / 2 + 4, 'ab', { mono: true, weight: 700, color: 'var(--c3)', size: 12 });
+          svgText(svg, x0 + sa + sb / 2, y0 + sa + sb / 2 + 4, 'b²', { mono: true, weight: 700, color: 'var(--c2)', size: 11 });
+        }
+
+        aV.textContent = fmt(a); bV.textContent = fmt(b);
+        const a2 = a * a, ab = a * b, b2 = b * b, tot = (a + b) ** 2;
+        eq.textContent = `(${fmt(a)}+${fmt(b)})² = ${fmt(a2)} + 2(${fmt(ab)}) + ${fmt(b2)} = ${fmt(tot)}`;
+      }
+      aIn.addEventListener('input', render);
+      bIn.addEventListener('input', render);
+      render();
+    })();
+
+    // 3b. 3-step visual diagram for (a-b)^2
+    (function () {
+      const svg = document.getElementById('svg-sq-minus');
+      const s = 104, rem = 68, b = s - rem, y0 = 24;
+      const xs = [36, 218, 400];
+
+      // Arrows
+      [162, 344].forEach(ax => {
+        svgText(svg, ax + 16, y0 + s / 2 + 5, '→', { size: 18, color: 'var(--text-muted)', weight: 700 });
+      });
+
+      // Step 1: a^2 (corner counted +1)
+      svgEl(svg, 'rect', { x: xs[0], y: y0, width: s, height: s, fill: 'var(--c1)', 'fill-opacity': 0.22, stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgText(svg, xs[0] + s / 2, y0 + s / 2 + 5, 'a²', { mono: true, weight: 700, color: 'var(--c1)', size: 14 });
+      svgText(svg, xs[0] + s / 2, y0 + s + 18, '1. Start: a²', { mono: true, size: 11, color: 'var(--text-muted)' });
+      svgText(svg, xs[0] + s / 2, y0 + s + 33, 'corner: +1', { mono: true, size: 10, color: 'var(--c1)' });
+
+      // Step 2: a^2 - 2ab (two overlapping strips; corner net -1)
+      svgEl(svg, 'rect', { x: xs[1], y: y0, width: rem, height: rem, fill: 'var(--c1)', 'fill-opacity': 0.22, stroke: 'var(--c1)', 'stroke-width': 1.8 });
+      svgEl(svg, 'rect', { x: xs[1] + rem, y: y0, width: b, height: s, fill: 'var(--c2)', 'fill-opacity': 0.28, stroke: 'var(--c2)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+      svgEl(svg, 'rect', { x: xs[1], y: y0 + rem, width: s, height: b, fill: 'var(--warn)', 'fill-opacity': 0.28, stroke: 'var(--warn)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+      svgText(svg, xs[1] - 9, y0 + s / 2 + 4, 'a', { anchor: 'end', mono: true, size: 11, weight: 600, color: 'var(--heading)' });
+      svgText(svg, xs[1] + rem + b / 2, y0 - 7, 'b', { mono: true, size: 11, weight: 600, color: 'var(--c2)' });
+      svgText(svg, xs[1] + s + 10, y0 + rem + b / 2 + 4, 'b', { anchor: 'start', mono: true, size: 11, weight: 600, color: 'var(--warn)' });
+      svgText(svg, xs[1] + rem + b / 2, y0 + rem / 2 + 4, '−ab', { mono: true, size: 10, weight: 700, color: 'var(--c2)' });
+      svgText(svg, xs[1] + rem / 2, y0 + rem + b / 2 + 4, '−ab', { mono: true, size: 10, weight: 700, color: 'var(--warn)' });
+      svgText(svg, xs[1] + s / 2, y0 + s + 18, '2. Subtract ab + ab', { mono: true, size: 10.5, color: 'var(--c2)' });
+      svgText(svg, xs[1] + s / 2, y0 + s + 33, 'corner: +1 − 2 = −1', { mono: true, size: 10, color: 'var(--c2)' });
+
+      // Step 3: add b^2 back -> ONLY blue (a-b)^2 remains (corner net 0)
+      svgEl(svg, 'rect', { x: xs[2], y: y0, width: rem, height: rem, fill: 'var(--c1)', 'fill-opacity': 0.24, stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgEl(svg, 'rect', { x: xs[2] + rem, y: y0, width: b, height: rem, fill: 'none', stroke: 'var(--border)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
+      svgEl(svg, 'rect', { x: xs[2], y: y0 + rem, width: rem, height: b, fill: 'none', stroke: 'var(--border)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
+      svgEl(svg, 'rect', { x: xs[2] + rem, y: y0 + rem, width: b, height: b, fill: 'none', stroke: 'var(--border)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
+      svgText(svg, xs[2] + rem / 2, y0 + rem / 2 + 4, '(a−b)²', { mono: true, weight: 700, color: 'var(--c1)', size: 11.5 });
+      svgText(svg, xs[2] + s / 2, y0 + s + 18, '3. + b² → (a−b)²', { mono: true, size: 10.5, color: 'var(--c3)' });
+      svgText(svg, xs[2] + s / 2, y0 + s + 33, 'corner: −1 + 1 = 0', { mono: true, size: 10, color: 'var(--c3)' });
+    })();
+
+    // 4. Difference of squares (3-step: a^2 -> cut b^2 -> rotate green strip)
+    (function () {
+      const svg = document.getElementById('svg-diff');
+      const a = 96, b = 34, ab = a - b, y0 = 28;
+      const xs = [32, 198, 364];
+
+      // Arrows
+      [148, 314].forEach(ax => {
+        svgText(svg, ax + 14, y0 + a / 2 + 4, '→', { size: 18, color: 'var(--text-muted)', weight: 700 });
+      });
+
+      // Step 1: Start a^2
+      svgEl(svg, 'rect', { x: xs[0], y: y0, width: a, height: a, fill: 'var(--c1)', 'fill-opacity': 0.22, stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgText(svg, xs[0] + a / 2, y0 + a / 2 + 5, 'a²', { mono: true, weight: 700, color: 'var(--c1)', size: 14 });
+      svgText(svg, xs[0] - 8, y0 + a / 2 + 4, 'a', { anchor: 'end', mono: true, weight: 600, color: 'var(--c1)', size: 11 });
+      svgText(svg, xs[0] + a / 2, y0 - 8, 'a', { mono: true, weight: 600, color: 'var(--c1)', size: 11 });
+      svgText(svg, xs[0] + a / 2, y0 + a + 22, '1. Start: a²', { mono: true, size: 10.5, color: 'var(--text-muted)' });
+
+      // Step 2: Cut b^2 corner -> L-shape
+      svgEl(svg, 'rect', { x: xs[1], y: y0, width: a, height: ab, fill: 'var(--c1)', 'fill-opacity': 0.24, stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgEl(svg, 'rect', { x: xs[1], y: y0 + ab, width: ab, height: b, fill: 'var(--c3)', 'fill-opacity': 0.28, stroke: 'var(--c3)', 'stroke-width': 2 });
+      svgEl(svg, 'rect', { x: xs[1] + ab, y: y0 + ab, width: b, height: b, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+      svgText(svg, xs[1] + ab + b / 2, y0 + ab + b / 2 + 4, '−b²', { mono: true, color: 'var(--c2)', weight: 700, size: 9.5 });
+      svgText(svg, xs[1] + a / 2, y0 + a + 22, '2. Cut b² → a²−b²', { mono: true, size: 10.5, color: 'var(--c2)' });
+
+      // Step 3: Rotate green strip -> Rectangle (a-b)(a+b)
+      svgEl(svg, 'rect', { x: xs[2], y: y0, width: a, height: ab, fill: 'var(--c1)', 'fill-opacity': 0.24, stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgEl(svg, 'rect', { x: xs[2] + a, y: y0, width: b, height: ab, fill: 'var(--c3)', 'fill-opacity': 0.28, stroke: 'var(--c3)', 'stroke-width': 2 });
+      svgText(svg, xs[2] + a / 2, y0 + ab / 2 + 4, 'a', { mono: true, weight: 600, color: 'var(--c1)', size: 11.5 });
+      svgText(svg, xs[2] + a + b / 2, y0 + ab / 2 + 4, 'b', { mono: true, weight: 600, color: 'var(--c2)', size: 11.5 });
+      svgText(svg, xs[2] - 8, y0 + ab / 2 + 4, 'a−b', { anchor: 'end', mono: true, weight: 600, color: 'var(--heading)', size: 10 });
+      svgText(svg, xs[2] + (a + b) / 2, y0 - 8, 'a + b', { mono: true, weight: 700, color: 'var(--heading)', size: 11 });
+      svgText(svg, xs[2] + (a + b) / 2, y0 + a + 22, '3. Rotate → (a−b)(a+b)', { mono: true, size: 10.5, color: 'var(--c3)' });
+    })();
+
+    // 5. Unit square diagonal -> interactive swing onto number line
+    (function () {
+      const svg = document.getElementById('svg-sqrt2');
+      const slider = document.getElementById('sq2-ang');
+      const angVal = document.getElementById('sq2-ang-val');
+      const posVal = document.getElementById('sq2-pos');
+      const ox = 150, oy = 158, u = 110, r = u * Math.SQRT2;
+
+      function render() {
+        const deg = parseFloat(slider.value);
+        const rad = (deg * Math.PI) / 180;
+        const tipX = ox + r * Math.cos(rad);
+        const tipY = oy - r * Math.sin(rad);
+        svg.innerHTML = '';
+
+        // Number line
+        svgEl(svg, 'line', { x1: 60, y1: oy, x2: 470, y2: oy, stroke: 'var(--axis)', 'stroke-width': 2 });
+        [0, 1, 2].forEach(n => {
+          svgEl(svg, 'line', { x1: ox + n * u, y1: oy - 5, x2: ox + n * u, y2: oy + 5, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+          svgText(svg, ox + n * u, oy + 22, String(n), { mono: true, size: 11.5, color: 'var(--text-muted)' });
+        });
+
+        // Unit square
+        svgEl(svg, 'rect', { x: ox, y: oy - u, width: u, height: u, fill: 'var(--c1)', 'fill-opacity': 0.14, stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgText(svg, ox - 14, oy - u / 2 + 4, '1', { mono: true, color: 'var(--c1)', weight: 600 });
+        svgText(svg, ox + u / 2, oy + 20, '1', { mono: true, color: 'var(--c1)', weight: 600 });
+
+        // Ghost arc path
+        svgEl(svg, 'path', {
+          d: `M ${ox + u} ${oy - u} A ${r} ${r} 0 0 1 ${ox + r} ${oy}`,
+          fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', opacity: 0.55
+        });
+
+        // Swinging diagonal bar of constant length √2
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: tipX, y2: tipY, stroke: 'var(--c2)', 'stroke-width': 3 });
+        svgEl(svg, 'circle', { cx: tipX, cy: tipY, r: 5.5, fill: 'var(--c2)', stroke: 'var(--surface)', 'stroke-width': 1.8 });
+        svgEl(svg, 'circle', { cx: ox + r, cy: oy, r: deg === 0 ? 6 : 3.5, fill: deg === 0 ? 'var(--c3)' : 'var(--c2)', opacity: deg === 0 ? 1 : 0.45 });
+
+        svgText(svg, ox + (tipX - ox) * 0.5 - 12, oy + (tipY - oy) * 0.5 - 8, '√2', { mono: true, color: 'var(--c2)', weight: 700, size: 13 });
+        svgText(svg, ox + r, oy + 34, '√2 ≈ 1.414…', { mono: true, color: deg === 0 ? 'var(--c3)' : 'var(--c2)', weight: 700, size: 11.5 });
+
+        angVal.textContent = `${deg}°`;
+        const xCoord = (Math.SQRT2 * Math.cos(rad)).toFixed(2);
+        posVal.textContent = deg === 0 ? 'landed at √2 ≈ 1.414…' : `tip at x = ${xCoord}`;
+      }
+      slider.addEventListener('input', render);
+      render();
+    })();
+
+    // 6. Interactive |x - c| < r interval explorer
+    (function () {
+      const svg = document.getElementById('svg-interval');
+      const cIn = document.getElementById('iv-c'), rIn = document.getElementById('iv-r'), modeBtn = document.getElementById('iv-mode');
+      const cVal = document.getElementById('iv-c-val'), rVal = document.getElementById('iv-r-val'), expr = document.getElementById('iv-expr');
+      let closed = false;
+      const minX = -7, maxX = 7, toX = x => 30 + ((x - minX) / (maxX - minX)) * 480, yLine = 64;
+
+      function render() {
+        const c = parseFloat(cIn.value), r = parseFloat(rIn.value);
+        const lo = c - r, hi = c + r;
+        svg.innerHTML = '';
+        svgEl(svg, 'line', { x1: toX(minX), y1: yLine, x2: toX(maxX), y2: yLine, stroke: 'var(--axis)', 'stroke-width': 2 });
+        for (let i = minX; i <= maxX; i++) {
+          svgEl(svg, 'line', { x1: toX(i), y1: yLine - 5, x2: toX(i), y2: yLine + 5, stroke: 'var(--axis)', 'stroke-width': 1 });
+          if (i % 2 === 0 || i === 0) svgText(svg, toX(i), yLine + 24, String(i), { mono: true, size: 11, color: 'var(--text-muted)' });
+        }
+        svgEl(svg, 'line', { x1: toX(lo), y1: yLine - 28, x2: toX(hi), y2: yLine - 28, stroke: 'var(--c1)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+        svgText(svg, toX(c - r / 2), yLine - 34, `r=${fmt(r)}`, { mono: true, size: 11, color: 'var(--c1)' });
+        svgText(svg, toX(c + r / 2), yLine - 34, `r=${fmt(r)}`, { mono: true, size: 11, color: 'var(--c1)' });
+        svgEl(svg, 'line', { x1: toX(lo), y1: yLine, x2: toX(hi), y2: yLine, stroke: 'var(--c1)', 'stroke-width': 5 });
+        svgEl(svg, 'circle', { cx: toX(c), cy: yLine, r: 4, fill: 'var(--c2)' });
+        svgText(svg, toX(c), yLine - 12, `c=${fmt(c)}`, { mono: true, size: 11, weight: 600, color: 'var(--c2)' });
+        [lo, hi].forEach(p => {
+          svgEl(svg, 'circle', { cx: toX(p), cy: yLine, r: 6, fill: closed ? 'var(--c1)' : 'var(--surface)', stroke: 'var(--c1)', 'stroke-width': 2.4 });
+        });
+        cVal.textContent = c.toFixed(1); rVal.textContent = r.toFixed(1);
+        const op = closed ? '≤' : '<', lB = closed ? '[' : '(', rB = closed ? ']' : ')';
+        const cStr = c === 0 ? 'x' : (c > 0 ? `x - ${fmt(c)}` : `x + ${fmt(-c)}`);
+        expr.textContent = `|${cStr}| ${op} ${fmt(r)} ⇔ ${lB}${fmt(lo)}, ${fmt(hi)}${rB}`;
+      }
+      cIn.addEventListener('input', render); rIn.addEventListener('input', render);
+      modeBtn.addEventListener('click', () => {
+        closed = !closed;
+        modeBtn.textContent = closed ? '≤ (closed)' : '< (open)';
+        render();
+      });
+      render();
+    })();
+
+    // 7. Triangle inequality 2D draggable diagram
+    (function () {
+      const svg = document.getElementById('svg-tri');
+      const out = document.getElementById('tri-out');
+      const A = [120, 130], C = [420, 130]; // fixed distance = 300px = 6.00 units (50px/unit)
+      const scale = 50, baseLen = Math.hypot(C[0] - A[0], C[1] - A[1]) / scale;
+      let B = [280, 34];
+      let dragging = false;
+
+      function render() {
+        svg.innerHTML = '';
+        const defs = svgEl(svg, 'defs', {});
+        [['tri-a', 'var(--c1)'], ['tri-b', 'var(--c2)'], ['tri-c', 'var(--c3)']].forEach(([id, col]) => {
+          const m = svgEl(defs, 'marker', { id, viewBox: '0 0 10 10', refX: '8.5', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto' });
+          svgEl(m, 'path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: col });
+        });
+
+        const lenA = Math.hypot(B[0] - A[0], B[1] - A[1]) / scale;
+        const lenB = Math.hypot(C[0] - B[0], C[1] - B[1]) / scale;
+        const sum = lenA + lenB;
+        const eq = Math.abs(sum - baseLen) < 0.03;
+
+        // Shortcut a + b: A -> C (green)
+        svgEl(svg, 'line', { x1: A[0], y1: A[1], x2: C[0], y2: C[1], stroke: 'var(--c3)', 'stroke-width': 3.2, 'marker-end': 'url(#tri-c)' });
+        svgText(svg, 270, 152, `|a + b| = ${baseLen.toFixed(2)}`, { mono: true, size: 12, weight: 700, color: 'var(--c3)' });
+
+        // Side a: A -> B (blue)
+        svgEl(svg, 'line', { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: 'var(--c1)', 'stroke-width': 3, 'marker-end': 'url(#tri-a)' });
+        svgText(svg, (A[0] + B[0]) / 2 - 14, (A[1] + B[1]) / 2 - 8, `${lenA.toFixed(2)}`, { mono: true, size: 11.5, weight: 700, color: 'var(--c1)' });
+
+        // Side b: B -> C (red)
+        svgEl(svg, 'line', { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: 'var(--c2)', 'stroke-width': 3, 'marker-end': 'url(#tri-b)' });
+        svgText(svg, (B[0] + C[0]) / 2 + 14, (B[1] + C[1]) / 2 - 8, `${lenB.toFixed(2)}`, { mono: true, size: 11.5, weight: 700, color: 'var(--c2)' });
+
+        // Fixed endpoints
+        svgEl(svg, 'circle', { cx: A[0], cy: A[1], r: 5, fill: 'var(--heading)' });
+        svgEl(svg, 'circle', { cx: C[0], cy: C[1], r: 5, fill: 'var(--c3)' });
+        svgText(svg, A[0] - 12, A[1] + 5, 'start', { anchor: 'end', mono: true, size: 11, color: 'var(--text-muted)' });
+        svgText(svg, C[0] + 12, C[1] + 5, 'end', { anchor: 'start', mono: true, size: 11, color: 'var(--c3)' });
+
+        // Draggable handle B
+        svgEl(svg, 'circle', { cx: B[0], cy: B[1], r: 9, fill: 'var(--heading)', stroke: 'var(--surface)', 'stroke-width': 2.5, style: 'cursor:grab;' });
+
+        out.textContent = `|a + b| = ${baseLen.toFixed(2)} ${eq ? '=' : '<'} |a| + |b| = ${sum.toFixed(2)}`;
+      }
+
+      function toSvgPt(e) {
+        const rect = svg.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 540;
+        const y = ((e.clientY - rect.top) / rect.height) * 165;
+        return [Math.max(20, Math.min(520, x)), Math.max(16, Math.min(148, y))];
+      }
+      svg.addEventListener('pointerdown', e => { dragging = true; svg.setPointerCapture(e.pointerId); B = toSvgPt(e); render(); });
+      svg.addEventListener('pointermove', e => { if (!dragging) return; B = toSvgPt(e); render(); });
+      svg.addEventListener('pointerup', () => { dragging = false; });
+      svg.addEventListener('pointercancel', () => { dragging = false; });
+      render();
+    })();
+  </script>
+</body>
+</html>

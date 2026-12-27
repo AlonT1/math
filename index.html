@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Graphics Math Graph — Ground-Up Reference</title>
+  <title>Math — Ground-Up Visual Knowledgebase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
 <body>
   <div id="progress-bar"></div>
   <header class="topbar">
-    <span class="topbar-title">3D Math Graph</span>
+    <span class="topbar-title">Math</span>
     <div style="display:flex; gap:0.35rem;">
       <button class="icon-btn" id="menu-toggle" type="button">☰</button>
       <button class="icon-btn" data-theme-toggle type="button">◐</button>
@@ -21,13 +21,16 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html">3D Math Graph</a>
-      <h2>Ground-Up Math for Rendering &amp; Simulation</h2>
-      <div class="toc-label">Tiers</div>
+      <a class="brand" href="index.html">Math</a>
+      <h2>Concept-Centric Pyramid</h2>
+      <div class="toc-label">Layers</div>
       <ul class="toc" id="toc">
-        <li><a href="#tier-0">Tier 0 · Foundations (1–14)</a></li>
-        <li><a href="#tier-1">Tier 1 · 3D Graphics &amp; Renderer</a></li>
-        <li><a href="#tier-2">Tier 2 · Simulation (Fluids, Cloth, Hair)</a></li>
+        <li><a href="#layer-0">L0 · Bedrock (00–01)</a></li>
+        <li><a href="#layer-1">L1 · Core Algebra (02–09)</a></li>
+        <li><a href="#layer-2">L2 · Linear Algebra (10–19)</a></li>
+        <li><a href="#layer-3">L3 · Single-Var Calc (20–26)</a></li>
+        <li><a href="#layer-4">L4 · 3D &amp; Multivar Calc (27–36)</a></li>
+        <li><a href="#layer-5">L5 · Applied Math (37–41)</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -38,62 +41,122 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Atomic Reference</span>
-            <span class="badge badge-ok">Zero-Fluff</span>
-            <span class="badge badge-muted">Software Renderer → Sim</span>
+            <span class="badge">Pure Math</span>
+            <span class="badge badge-muted">Concept-Centric · 00–41</span>
+            <span class="badge badge-ok">4 Live</span>
           </div>
-          <h1>3D Graphics Math Graph</h1>
-          <p class="subtitle">Cheat-sheet scannability. Textbook completeness. Built from field axioms up to a software 3D renderer, fluids, cloth, and hair.</p>
+          <h1>Math</h1>
+          <p class="subtitle">One unique number per concept — overlapping Technion lectures enrich the same pages.</p>
+          <div class="meta-links" style="margin-top:0.7rem;">
+            <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Prep 320062 (14 ch.)</a>
+            <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Algebra 1M (104016)</a>
+            <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Linear Algebra B (104171)</a>
+            <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Calculus 1 (104003)</a>
+            <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Calculus 2 (104004)</a>
+          </div>
         </header>
 
-        <section id="tier-0">
-          <h2 class="topic-title"><span class="num">T0</span> Foundations · Technion 320062 (14 Chapters)</h2>
+        <section id="layer-0">
+          <h2 class="topic-title"><span class="num">L0</span> Bedrock</h2>
           <div class="tier-grid">
-            <a class="card live" href="foundations/01-arithmetic-algebra.html">
-              <div class="card-head"><span>CH 01</span><span class="status">● LIVE</span></div>
+            <a class="card live" href="l0-bedrock/00-operations-and-units.html">
+              <div class="card-head"><span>00</span><span class="status">● LIVE</span></div>
+              <h3>Operations &amp; Units</h3>
+              <p>Numbers, units, + − × ÷, ÷ 0, equality.</p>
+            </a>
+            <a class="card live" href="l0-bedrock/01-sets-and-fields.html">
+              <div class="card-head"><span>01</span><span class="status">● LIVE</span></div>
+              <h3>Sets &amp; Fields</h3>
+              <p>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, field axioms (Alg 1M #02–04 · Prep Ch. 1).</p>
+            </a>
+          </div>
+        </section>
+
+        <section id="layer-1" style="margin-top:1.75rem;">
+          <h2 class="topic-title"><span class="num">L1</span> Core Algebra</h2>
+          <div class="tier-grid">
+            <a class="card live" href="l1-algebra/02-arithmetic-algebra.html">
+              <div class="card-head"><span>02</span><span class="status">● LIVE</span></div>
               <h3>Arithmetic &amp; Algebra</h3>
-              <p>÷0, fractions, distributive, long div, identities, ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, |x|, intervals.</p>
+              <p>÷ 0, fractions, distributive, remainder, identities, √2, |x|, intervals, triangle ineq. (Prep Ch. 1).</p>
             </a>
-            <div class="card"><div class="card-head"><span>CH 02</span><span>PLANNED</span></div><h3>Sequences &amp; Induction</h3><p>Convergence, series, recurrences, iterative solvers.</p></div>
-            <div class="card"><div class="card-head"><span>CH 03</span><span>PLANNED</span></div><h3>Equations &amp; Inequalities</h3><p>Bounds, clipping, collision intervals.</p></div>
-            <div class="card"><div class="card-head"><span>CH 04</span><span>PLANNED</span></div><h3>Functions &amp; Graphs</h3><p>Mappings, domains, inverses, transfer functions.</p></div>
-            <div class="card"><div class="card-head"><span>CH 05</span><span>PLANNED</span></div><h3>Quadratics</h3><p>Roots, discriminants, ray-sphere intersection.</p></div>
-            <div class="card"><div class="card-head"><span>CH 06</span><span>PLANNED</span></div><h3>Polynomials &amp; Rationals</h3><p>Bézier, NURBS, root finding.</p></div>
-            <div class="card"><div class="card-head"><span>CH 07</span><span>PLANNED</span></div><h3>Exponentials &amp; Logs</h3><p>Damping, Beer-Lambert, HDR/gamma.</p></div>
-            <div class="card"><div class="card-head"><span>CH 08</span><span>PLANNED</span></div><h3>Trigonometry</h3><p>Rotations, projections, Fourier basis.</p></div>
-            <div class="card"><div class="card-head"><span>CH 09</span><span>PLANNED</span></div><h3>Vectors</h3><p>Dot, cross, norms, angles, projections.</p></div>
-            <div class="card"><div class="card-head"><span>CH 10</span><span>PLANNED</span></div><h3>Analytic Geometry 2D/3D</h3><p>Lines, planes, normals, intersections.</p></div>
-            <div class="card"><div class="card-head"><span>CH 11</span><span>PLANNED</span></div><h3>Complex Numbers</h3><p>2D rotations, quaternions precursor, FFT.</p></div>
-            <div class="card"><div class="card-head"><span>CH 12</span><span>PLANNED</span></div><h3>Limits &amp; Derivatives</h3><p>Tangents, Jacobians, gradients, Newton.</p></div>
-            <div class="card"><div class="card-head"><span>CH 13</span><span>PLANNED</span></div><h3>Curve Analysis</h3><p>Extrema, inflection, curvature, optimization.</p></div>
-            <div class="card"><div class="card-head"><span>CH 14</span><span>PLANNED</span></div><h3>Integrals</h3><p>Rendering eq., arc length, mass, ODEs.</p></div>
+            <a class="card live" href="l1-algebra/03-sequences-and-induction.html">
+              <div class="card-head"><span>03</span><span class="status">● LIVE</span></div>
+              <h3>Sequences &amp; Induction</h3>
+              <p>Arithmetic, geometric, Gauss sum, ∞ sum, domino induction (Prep Ch. 2 · Calc 1).</p>
+            </a>
+            <div class="card"><div class="card-head"><span>04</span><span>PLANNED</span></div><h3>Equations &amp; Inequalities</h3><p>Prep Ch. 3.</p></div>
+            <div class="card"><div class="card-head"><span>05</span><span>PLANNED</span></div><h3>Functions &amp; Graphs</h3><p>Domains, inverses (Prep Ch. 4).</p></div>
+            <div class="card"><div class="card-head"><span>06</span><span>PLANNED</span></div><h3>Quadratics &amp; Polynomials</h3><p>Roots, long division, Remainder Theorem (Prep Ch. 5–6 · Alg 1M #09–10).</p></div>
+            <div class="card"><div class="card-head"><span>07</span><span>PLANNED</span></div><h3>Exponentials &amp; Logarithms</h3><p>Growth, decay, rules (Prep Ch. 7).</p></div>
+            <div class="card"><div class="card-head"><span>08</span><span>PLANNED</span></div><h3>Trigonometry</h3><p>Unit circle, Pythagoras, identities, waves (Prep Ch. 8).</p></div>
+            <div class="card"><div class="card-head"><span>09</span><span>PLANNED</span></div><h3>Complex Numbers &amp; Polar</h3><p>Conjugate, modulus, powers, roots (Prep Ch. 11 · Alg 1M #05–08).</p></div>
           </div>
         </section>
 
-        <section id="tier-1" style="margin-top:1.75rem;">
-          <h2 class="topic-title"><span class="num">T1</span> 3D Graphics &amp; Software Renderer</h2>
+        <section id="layer-2" style="margin-top:1.75rem;">
+          <h2 class="topic-title"><span class="num">L2</span> Linear Algebra</h2>
           <div class="tier-grid">
-            <a class="card live" href="lectures/01-vector-spaces-affine.html">
-              <div class="card-head"><span>LECTURE 01</span><span class="status">● LIVE</span></div>
+            <div class="card"><div class="card-head"><span>10</span><span>PLANNED</span></div><h3>Matrices &amp; Multiplication</h3><p>Operations &amp; properties (Alg 1M #11–14).</p></div>
+            <div class="card"><div class="card-head"><span>11</span><span>PLANNED</span></div><h3>Linear Systems &amp; Row Reduction</h3><p>Homogeneous &amp; solution counts (Alg 1M #15–19).</p></div>
+            <div class="card"><div class="card-head"><span>12</span><span>PLANNED</span></div><h3>ℝⁿ &amp; Vector Spaces</h3><p>Axioms &amp; examples (Alg 1M #20–21).</p></div>
+            <div class="card"><div class="card-head"><span>13</span><span>PLANNED</span></div><h3>Subspaces &amp; Direct Sums</h3><p>Intersections &amp; sums (Alg 1M #22–25).</p></div>
+            <div class="card"><div class="card-head"><span>14</span><span>PLANNED</span></div><h3>Span &amp; Linear Independence</h3><p>Membership &amp; theorems (Alg 1M #26–31).</p></div>
+            <div class="card"><div class="card-head"><span>15</span><span>PLANNED</span></div><h3>Basis &amp; Dimension</h3><p>Properties of bases (Alg 1M #32–35+).</p></div>
+            <div class="card"><div class="card-head"><span>16</span><span>PLANNED</span></div><h3>Determinants &amp; Inverses</h3><p>Invertibility &amp; volume scaling (Alg 1M).</p></div>
+            <div class="card"><div class="card-head"><span>17</span><span>PLANNED</span></div><h3>Linear Transformations</h3><p>Matrices as maps, change of basis (Alg 1M).</p></div>
+            <div class="card"><div class="card-head"><span>18</span><span>PLANNED</span></div><h3>Eigenvalues &amp; Inner Products</h3><p>Diagonalization, orthogonality (Alg 1M · Alg B #01–03).</p></div>
+            <div class="card"><div class="card-head"><span>19</span><span>PLANNED</span></div><h3>Spectral Theorem &amp; PSD/PD</h3><p>Normal operators, quadratic forms, Jordan form (Alg B #04–26).</p></div>
+            <a class="card live" href="l2-linear-algebra/draft-vector-spaces-affine.html">
+              <div class="card-head"><span>DRAFT</span><span class="status">● ARCHIVE</span></div>
               <h3>Vector Spaces &amp; Affine Geometry</h3>
-              <p>Frames, affine/barycentric coords, Bernstein, cubic Bézier matrix &amp; tangent.</p>
+              <p>Original lecture draft (frames, barycentric, Bézier matrix).</p>
             </a>
-            <div class="card"><div class="card-head"><span>NEXT</span><span>PLANNED</span></div><h3>Transforms &amp; Quaternions</h3><p>Matrices, TRS hierarchy, Euler vs quaternions.</p></div>
-            <div class="card"><div class="card-head"><span>NEXT</span><span>PLANNED</span></div><h3>Camera &amp; Rasterizer</h3><p>Perspective projection, edge functions, Z-buffer, PBR.</p></div>
           </div>
         </section>
 
-        <section id="tier-2" style="margin-top:1.75rem;">
-          <h2 class="topic-title"><span class="num">T2</span> Simulation · Fluids, Cloth, Hair</h2>
+        <section id="layer-3" style="margin-top:1.75rem;">
+          <h2 class="topic-title"><span class="num">L3</span> Single-Variable Calculus</h2>
           <div class="tier-grid">
-            <div class="card"><div class="card-head"><span>PLANNED</span></div><h3>Vector Calc &amp; DDG</h3><p>Div, grad, curl, Laplacian, discrete meshes.</p></div>
-            <div class="card"><div class="card-head"><span>PLANNED</span></div><h3>Numerical Solvers</h3><p>Euler/Verlet/RK4, PBD/XPBD, sparse linear systems.</p></div>
-            <div class="card"><div class="card-head"><span>PLANNED</span></div><h3>Fluids · Cloth · Hair</h3><p>Navier-Stokes, FEM/mass-spring, Cosserat/DER rods.</p></div>
+            <div class="card"><div class="card-head"><span>20</span><span>PLANNED</span></div><h3>Limits &amp; Continuity</h3><p>ε–δ intuition, asymptotes (Prep Ch. 12 · Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>21</span><span>PLANNED</span></div><h3>Derivatives &amp; Rules</h3><p>Rate of change, chain rule (Prep Ch. 12 · Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>22</span><span>PLANNED</span></div><h3>Core Theorems</h3><p>IVT, Rolle, MVT, L'Hôpital (Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>23</span><span>PLANNED</span></div><h3>Curve Analysis</h3><p>Extrema, inflection (Prep Ch. 13 · Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>24</span><span>PLANNED</span></div><h3>Indefinite Integrals</h3><p>Parts, substitution, rationals (Prep Ch. 14 · Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>25</span><span>PLANNED</span></div><h3>Definite Integrals &amp; FTC</h3><p>Area &amp; Fundamental Theorem (Prep Ch. 14 · Calc 1).</p></div>
+            <div class="card"><div class="card-head"><span>26</span><span>PLANNED</span></div><h3>Improper Integrals &amp; Series</h3><p>Convergence, power/Taylor series (Calc 1).</p></div>
+          </div>
+        </section>
+
+        <section id="layer-4" style="margin-top:1.75rem;">
+          <h2 class="topic-title"><span class="num">L4</span> 3D Geometry &amp; Multivar Calculus</h2>
+          <div class="tier-grid">
+            <div class="card"><div class="card-head"><span>27</span><span>PLANNED</span></div><h3>3D Vectors &amp; Products</h3><p>Dot, cross, triple product (Prep Ch. 9 · Calc 2 #02–07).</p></div>
+            <div class="card"><div class="card-head"><span>28</span><span>PLANNED</span></div><h3>Lines &amp; Planes in 3D</h3><p>Equations &amp; intersections (Prep Ch. 10 · Calc 2 #08–13).</p></div>
+            <div class="card"><div class="card-head"><span>29</span><span>PLANNED</span></div><h3>Surfaces, Curves &amp; Level Sets</h3><p>Quadrics, parametric curves (Calc 2 #14–22).</p></div>
+            <div class="card"><div class="card-head"><span>30</span><span>PLANNED</span></div><h3>Multivariable Limits</h3><p>Topology, limits along curves (Calc 2 #23–25+).</p></div>
+            <div class="card"><div class="card-head"><span>31</span><span>PLANNED</span></div><h3>Partials &amp; Gradient</h3><p>Directional derivatives (Calc 2).</p></div>
+            <div class="card"><div class="card-head"><span>32</span><span>PLANNED</span></div><h3>Chain Rule &amp; Jacobians</h3><p>Tangent planes, linear approx (Calc 2).</p></div>
+            <div class="card"><div class="card-head"><span>33</span><span>PLANNED</span></div><h3>Multivar Extrema</h3><p>Hessian, Lagrange multipliers (Calc 2).</p></div>
+            <div class="card"><div class="card-head"><span>34</span><span>PLANNED</span></div><h3>Multiple Integrals</h3><p>Double &amp; triple integrals (Calc 2).</p></div>
+            <div class="card"><div class="card-head"><span>35</span><span>PLANNED</span></div><h3>Line &amp; Surface Integrals</h3><p>Vector fields, flux, work (Calc 2).</p></div>
+            <div class="card"><div class="card-head"><span>36</span><span>PLANNED</span></div><h3>Green, Stokes &amp; Divergence</h3><p>Fundamental theorems in 2D/3D (Calc 2).</p></div>
+          </div>
+        </section>
+
+        <section id="layer-5" style="margin-top:1.75rem;">
+          <h2 class="topic-title"><span class="num">L5</span> Applied Math</h2>
+          <div class="tier-grid">
+            <div class="card"><div class="card-head"><span>37</span><span>PLANNED</span></div><h3>Differential Geometry</h3><p>Curvature, discrete meshes.</p></div>
+            <div class="card"><div class="card-head"><span>38</span><span>PLANNED</span></div><h3>ODE Integrators</h3><p>Euler, Verlet, RK4.</p></div>
+            <div class="card"><div class="card-head"><span>39</span><span>PLANNED</span></div><h3>Constraints (PBD / XPBD)</h3><p>Position-based dynamics.</p></div>
+            <div class="card"><div class="card-head"><span>40</span><span>PLANNED</span></div><h3>Sparse Linear Solvers</h3><p>CG, Gauss-Seidel.</p></div>
+            <div class="card"><div class="card-head"><span>41</span><span>PLANNED</span></div><h3>PDEs</h3><p>Navier-Stokes, elasticity, rods.</p></div>
           </div>
         </section>
 
         <footer class="page-footer">
-          <span>3D Graphics Math Graph</span>
+          <span>Pure Math Knowledgebase</span>
           <a href="https://github.com/AlonT1/math" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </footer>
       </article>

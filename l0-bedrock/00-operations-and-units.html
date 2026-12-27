@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>00 · Operations &amp; Units — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">00 · Operations &amp; Units</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>00 · Operations &amp; Units</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#units">1. Numbers &amp; Units</a></li>
+        <li><a href="#addition">2. Addition (+)</a></li>
+        <li><a href="#subtraction">3. Subtraction (−)</a></li>
+        <li><a href="#multiplication">4. Multiplication (×)</a></li>
+        <li><a href="#division">5. Division (÷) &amp; ÷ 0</a></li>
+        <li><a href="#equality">6. Equality (=)</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 0 · Bedrock</span>
+          </div>
+          <h1>Operations &amp; Units</h1>
+          <p class="subtitle">The ground floor underneath fractions, algebra, and everything above.</p>
+        </header>
+
+        <!-- 1. Numbers & Units -->
+        <section class="topic" id="units">
+          <h2 class="topic-title"><span class="num">01</span> Numbers &amp; Units</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>5 apples:</strong></p>
+              <ul>
+                <li><strong>5</strong> (<em>number</em>): how many.</li>
+                <li><strong>apples</strong> (<em>unit</em>): what you are counting.</li>
+              </ul>
+              <p style="margin-top:0.55rem; color:var(--text-muted); font-size:0.9rem;">Numbers are an abstraction: take <em>3 pencils</em>, strip “pencils,” and only <strong>3</strong> remains. That same 3 describes pencils, apples, or anything else.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Addition -->
+        <section class="topic" id="addition">
+          <h2 class="topic-title"><span class="num">02</span> Addition (+)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Add</strong> means combine counts of the <strong>same unit</strong>.</p>
+              <ul>
+                <li>2 apples + 3 apples = 5 apples.</li>
+                <li>2 apples + 3 oranges → different units, so you can't combine them into one count until they share a unit name (like <em>5 pieces of fruit</em>).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Terms</div>
+            <div class="block-body">
+              <p>In <strong>2 + 3 = 5</strong>: <strong>2</strong> and <strong>3</strong> are <em>addends</em> (operands), <strong>+</strong> is the <em>operator</em>, and <strong>5</strong> is the <em>sum</em>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Subtraction -->
+        <section class="topic" id="subtraction">
+          <h2 class="topic-title"><span class="num">03</span> Subtraction (−)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Subtract</strong> undoes addition — take away from the <strong>same unit</strong>.</p>
+              <p>5 apples − 2 apples = 3 apples.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Multiplication -->
+        <section class="topic" id="multiplication">
+          <h2 class="topic-title"><span class="num">04</span> Multiplication (×)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Multiply:</strong> add equal groups.</p>
+              <ul>
+                <li>${\color{#2563eb}3} \times {\color{#dc2626}4} = {\color{#dc2626}4} + {\color{#dc2626}4} + {\color{#dc2626}4} = 12$ &nbsp;<em>(${\color{#2563eb}3}$ groups of ${\color{#dc2626}4}$)</em></li>
+                <li>${\color{#dc2626}4} \times {\color{#2563eb}3} = {\color{#2563eb}3} + {\color{#2563eb}3} + {\color{#2563eb}3} + {\color{#2563eb}3} = 12$ &nbsp;<em>(${\color{#dc2626}4}$ groups of ${\color{#2563eb}3}$)</em></li>
+                <li>${\color{#2563eb}x} \times {\color{#dc2626}y} = \underbrace{{\color{#dc2626}y} + {\color{#dc2626}y} + \dots + {\color{#dc2626}y}}_{{\color{#2563eb}x}\text{ groups}} = \underbrace{{\color{#2563eb}x} + {\color{#2563eb}x} + \dots + {\color{#2563eb}x}}_{{\color{#dc2626}y}\text{ groups}} = {\color{#dc2626}y} \times {\color{#2563eb}x}$</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-mul" viewBox="0 0 540 165" aria-label="Multiplication as equal groups"></svg>
+                <div class="controls">
+                  <label><strong>boxes =</strong> <input type="range" id="mul-r" min="1" max="5" step="1" value="3" /><span class="readout" id="mul-r-val">3</span></label>
+                  <label><strong>apples per box =</strong> <input type="range" id="mul-c" min="1" max="6" step="1" value="4" /><span class="readout" id="mul-c-val">4</span></label>
+                  <span class="readout" id="mul-out">3 × 4 = 12 apples</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Division & Division by 0 -->
+        <section class="topic" id="division">
+          <h2 class="topic-title"><span class="num">05</span> Division (÷) &amp; Why ÷ 0 Is Undefined</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>$a / b$: $a$ items divided equally into $b$ boxes.</p>
+              <p>Example: $6$ apples divided into $3$ boxes → $2$ apples per box.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-div0" viewBox="0 0 540 190" aria-label="Dividing a items equally into b boxes"></svg>
+                <div class="controls">
+                  <label><strong>items =</strong> <input type="range" id="dz-a" min="0" max="6" step="1" value="6" /><span class="readout" id="dz-a-val">6</span></label>
+                  <label><strong>boxes =</strong> <input type="range" id="dz-b" min="0" max="3" step="1" value="3" /><span class="readout" id="dz-b-val">3</span></label>
+                  <span class="readout" id="dz-out">6 ÷ 3 = 2 items per box</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Takeaway</div>
+            <div class="block-body">
+              <p><strong>$a \ge 0$ divided by $0$:</strong> $a$ items and 0 boxes — no answer.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Equality -->
+        <section class="topic" id="equality">
+          <h2 class="topic-title"><span class="num">06</span> Equality (=)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>=</strong> is a balanced scale: both sides hold the exact same amount.</p>
+              <p>To keep the scale balanced, whatever you do to one side, do to the other.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../index.html">← Math Pyramid</a>
+          <a href="01-sets-and-fields.html">Next: 01 · Sets &amp; Fields →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(parent, tag, attrs = {}) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+    function svgText(parent, x, y, text, opts = {}) {
+      const t = svgEl(parent, 'text', {
+        x, y,
+        fill: opts.color || 'var(--heading)',
+        'font-size': opts.size || 12,
+        'font-weight': opts.weight || 500,
+        'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+        'text-anchor': opts.anchor || 'middle'
+      });
+      t.textContent = text;
+      return t;
+    }
+
+    // Multiplication: equal boxes of apples
+    (function () {
+      const svg = document.getElementById('svg-mul');
+      const rIn = document.getElementById('mul-r'), cIn = document.getElementById('mul-c');
+      const rV = document.getElementById('mul-r-val'), cV = document.getElementById('mul-c-val'), out = document.getElementById('mul-out');
+      function render() {
+        const boxes = parseInt(rIn.value, 10), perBox = parseInt(cIn.value, 10);
+        svg.innerHTML = '';
+        rV.textContent = boxes; cV.textContent = perBox;
+        out.textContent = `${boxes} × ${perBox} = ${boxes * perBox} apples`;
+
+        const gap = 14, maxTotalW = 490;
+        const boxW = Math.min(92, (maxTotalW - (boxes - 1) * gap) / boxes);
+        const totalW = boxes * boxW + (boxes - 1) * gap;
+        const x0 = 270 - totalW / 2, by = 38, bh = 88;
+
+        for (let b = 0; b < boxes; b++) {
+          const bx = x0 + b * (boxW + gap);
+          svgEl(svg, 'rect', { x: bx, y: by, width: boxW, height: bh, rx: 10, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 1.8 });
+          svgText(svg, bx + boxW / 2, by + bh + 18, `Box ${b + 1}`, { size: 10.5, color: 'var(--text-muted)', mono: true });
+
+          const cols = Math.min(perBox, 2);
+          const rows = Math.ceil(perBox / cols);
+          const stepX = 24, stepY = 24;
+          const sy = by + bh / 2 - ((rows - 1) * stepY) / 2;
+          for (let k = 0; k < perBox; k++) {
+            const col = k % cols, row = Math.floor(k / cols);
+            const rowItems = Math.min(cols, perBox - row * cols);
+            const sx = bx + boxW / 2 - ((rowItems - 1) * stepX) / 2;
+            svgEl(svg, 'circle', { cx: sx + col * stepX, cy: sy + row * stepY, r: 8, fill: 'var(--c2)', 'fill-opacity': 0.88, stroke: 'var(--surface)', 'stroke-width': 1.2 });
+          }
+        }
+      }
+      rIn.addEventListener('input', render);
+      cIn.addEventListener('input', render);
+      render();
+    })();
+
+    // Division: exact pie-slice boxes
+    (function () {
+      const svg = document.getElementById('svg-div0');
+      const aIn = document.getElementById('dz-a'), bIn = document.getElementById('dz-b');
+      const aV = document.getElementById('dz-a-val'), bV = document.getElementById('dz-b-val'), out = document.getElementById('dz-out');
+
+      function gcd(x, y) { return y ? gcd(y, x % y) : x; }
+      function fmtFrac(num, den) {
+        if (num === 0) return '0';
+        const g = gcd(num, den), n = num / g, d = den / g;
+        return d === 1 ? `${n}` : `${n}/${d}`;
+      }
+      function drawPie(cx, cy, r, frac) {
+        if (frac >= 0.999) {
+          svgEl(svg, 'circle', { cx, cy, r, fill: 'var(--c2)', 'fill-opacity': 0.88, stroke: 'var(--surface)', 'stroke-width': 1.4 });
+          return;
+        }
+        svgEl(svg, 'circle', { cx, cy, r, fill: 'var(--surface)', stroke: 'var(--c2)', 'stroke-width': 1.2, 'stroke-opacity': 0.35 });
+        if (frac <= 0.001) return;
+        const angle = frac * Math.PI * 2;
+        const x1 = cx, y1 = cy - r;
+        const x2 = cx + r * Math.sin(angle), y2 = cy - r * Math.cos(angle);
+        const large = frac > 0.5 ? 1 : 0;
+        svgEl(svg, 'path', { d: `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`, fill: 'var(--c2)', 'fill-opacity': 0.88 });
+      }
+
+      function render() {
+        const a = parseInt(aIn.value, 10), b = parseInt(bIn.value, 10);
+        svg.innerHTML = '';
+        aV.textContent = a; bV.textContent = b;
+
+        svgText(svg, 270, 22, `Items: ${a}`, { size: 11.5, color: 'var(--text-muted)', mono: true });
+        if (a > 0) {
+          const gap = 28, startX = 270 - ((a - 1) * gap) / 2;
+          for (let i = 0; i < a; i++) drawPie(startX + i * gap, 44, 9, 1);
+        } else {
+          svgText(svg, 270, 48, '(none)', { size: 11, color: 'var(--text-muted)', mono: true });
+        }
+        svgEl(svg, 'line', { x1: 270, y1: 60, x2: 270, y2: 78, stroke: 'var(--axis)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
+
+        if (b === 0) {
+          svgEl(svg, 'rect', { x: 110, y: 86, width: 320, height: 80, rx: 10, fill: 'var(--danger-bg)', stroke: 'var(--danger)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
+          svgText(svg, 270, 120, '0 boxes', { size: 15, weight: 700, color: 'var(--danger)' });
+          svgText(svg, 270, 144, a > 0 ? `${a} items, nowhere to put them.` : '0 items, 0 boxes — no answer.', { size: 11.5, color: 'var(--text)' });
+          out.textContent = `${a} ÷ 0 = undefined`;
+          return;
+        }
+
+        const boxW = b === 1 ? 220 : (b === 2 ? 170 : 136);
+        const gap = 22, totalW = b * boxW + (b - 1) * gap, x0 = 270 - totalW / 2;
+        const whole = Math.floor(a / b), remFrac = (a % b) / b, labelEach = fmtFrac(a, b);
+
+        for (let g = 0; g < b; g++) {
+          const bx = x0 + g * (boxW + gap), by = 88, bh = 74;
+          svgEl(svg, 'rect', { x: bx, y: by, width: boxW, height: bh, rx: 10, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+          svgText(svg, bx + boxW / 2, by + bh + 18, `Box ${g + 1}: ${labelEach}`, { size: 11, color: 'var(--text-muted)', mono: true });
+
+          const pieces = [];
+          for (let k = 0; k < whole; k++) pieces.push(1);
+          if (remFrac > 0) pieces.push(remFrac);
+          if (pieces.length === 0) {
+            svgText(svg, bx + boxW / 2, by + bh / 2 + 4, '0', { size: 13, color: 'var(--text-muted)', mono: true });
+          } else {
+            const itemGap = 24, sx = bx + boxW / 2 - ((pieces.length - 1) * itemGap) / 2;
+            pieces.forEach((p, idx) => drawPie(sx + idx * itemGap, by + bh / 2, 9, p));
+          }
+        }
+        out.textContent = `${a} ÷ ${b} = ${labelEach} items per box`;
+      }
+      aIn.addEventListener('input', render);
+      bIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

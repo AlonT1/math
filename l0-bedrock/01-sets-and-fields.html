@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Sets &amp; Fields — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">01 · Sets &amp; Fields</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>01 · Sets &amp; Fields</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#number-sets">1. Sets &amp; Number Sets</a></li>
+        <li><a href="#fields">2. What Is a Field?</a></li>
+        <li><a href="#field-tests">3. Which Sets Are Fields?</a></li>
+        <li><a href="#consequences">4. Consequences of the Axioms</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 0 · Bedrock</span>
+            <span class="badge badge-muted">Algebra 1M #02–04 · Prep Ch. 1</span>
+          </div>
+          <h1>Sets &amp; Fields</h1>
+          <p class="subtitle">The exact rulebook behind numbers, +, −, ×, and ÷.</p>
+        </header>
+
+        <!-- 1. Sets & Number Sets -->
+        <section class="topic" id="number-sets">
+          <h2 class="topic-title"><span class="num">01</span> Sets &amp; Number Sets</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>A <strong>set</strong> is a collection of distinct items (called <em>elements</em>).</p>
+              <ul>
+                <li><strong>$\mathbb{N}$ Naturals</strong> ($1, 2, 3, \dots$): counting numbers.</li>
+                <li><strong>$\mathbb{Z}$ Integers</strong> ($\dots, -2, -1, 0, 1, 2, \dots$): adds $0$ and negatives so you can subtract anything ($1 - 3 = -2$).</li>
+                <li><strong>$\mathbb{Q}$ Rationals</strong> ($\frac{1}{2}, -\frac{3}{4}, 2$): numbers you can write as a fraction $p/q$ with $q \ne 0$.</li>
+                <li><strong>$\mathbb{R}$ Reals</strong> ($\sqrt{2}, \pi, -0.5$): every point on the number line — fills the gaps left by fractions.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-sets" viewBox="0 0 540 210" aria-label="Nested number sets N inside Z inside Q inside R inside dashed C"></svg>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. What Is a Field? -->
+        <section class="topic" id="fields">
+          <h2 class="topic-title"><span class="num">02</span> What Is a Field?</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>A <strong>field</strong> $(F, +, \cdot)$ packages one set $F$ with two operations, $+$ and $\cdot$.</p>
+              <p>Inside a field, you can add, subtract, multiply, and divide (except by $0$) and always stay inside $F$.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Axioms</div>
+            <div class="block-body">
+              <table class="ref">
+                <thead><tr><th>Rule</th><th>Meaning (with example)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Closure</strong></td><td>Results stay in the set: $a + b \in F,\; a \cdot b \in F$.</td></tr>
+                  <tr><td><strong>Commutative</strong></td><td>Order doesn't matter: $2 + 3 = 3 + 2$, $\;2 \cdot 3 = 3 \cdot 2$.</td></tr>
+                  <tr><td><strong>Associative</strong></td><td>Grouping doesn't matter: $(2 + 3) + 4 = 2 + (3 + 4)$ (same for $\cdot$).</td></tr>
+                  <tr><td><strong>Identity</strong></td><td>Leaves values unchanged: $a + \mathbf{0} = a$ (additive), $\;a \cdot \mathbf{1} = a$ (multiplicative), with $0 \ne 1$.</td></tr>
+                  <tr><td><strong>Inverse</strong></td><td>Undoes the operation: $a + (\mathbf{-a}) = 0$; for $a \ne 0$, $\;a \cdot \mathbf{a^{-1}} = 1$.</td></tr>
+                  <tr><td><strong>Distributive</strong></td><td>Links $+$ and $\cdot$: $a(b + c) = ab + ac$.</td></tr>
+                </tbody>
+              </table>
+              <p>Subtraction and division aren't separate axioms — they're just adding the additive inverse ($a - b = a + (-b)$) and multiplying by the multiplicative inverse ($a / b = a \cdot b^{-1}$).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Which Sets Are Fields? -->
+        <section class="topic" id="field-tests">
+          <h2 class="topic-title"><span class="num">03</span> Which Sets Are Fields?</h2>
+          <div class="block">
+            <div class="block-label">Check</div>
+            <div class="block-body">
+              <table class="ref">
+                <thead><tr><th>Set</th><th>Field?</th><th>Reason</th></tr></thead>
+                <tbody>
+                  <tr><td>$\mathbb{N}$</td><td>No</td><td>$5 + n = 5$ has no $0 \in \mathbb{N}$; $\;3 + x = 0$ needs $-3 \notin \mathbb{N}$; $\;2x = 1$ needs $\frac{1}{2} \notin \mathbb{N}$.</td></tr>
+                  <tr><td>$\mathbb{Z}$</td><td>No</td><td>$2x = 1$ needs $\frac{1}{2} \notin \mathbb{Z}$ (no multiplicative inverse for $2$).</td></tr>
+                  <tr><td>$\mathbb{Q}$</td><td><strong>Yes</strong></td><td>Every non-zero fraction $p/q$ has inverse $q/p \in \mathbb{Q}$ (e.g. $\frac{2}{3} \cdot \frac{3}{2} = 1$).</td></tr>
+                  <tr><td>$\mathbb{R}$</td><td><strong>Yes</strong></td><td>Every non-zero real $x$ has inverse $\frac{1}{x} \in \mathbb{R}$ (e.g. $\sqrt{2} \cdot \frac{1}{\sqrt{2}} = 1$).</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Why classify fields?</strong> Prove a theorem once for any field $F$, and it automatically holds for $\mathbb{Q}$, $\mathbb{R}$, and every other field.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Consequences -->
+        <section class="topic" id="consequences">
+          <h2 class="topic-title"><span class="num">04</span> Consequences of the Axioms</h2>
+          <div class="block">
+            <div class="block-label">Key Facts</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>$a \cdot 0 = 0$:</strong> 0 boxes of anything holds 0 items.</li>
+                <li><strong>Zero-product rule:</strong> $a \cdot b = 0 \implies a = 0$ or $b = 0$. (If $a \ne 0$, multiply both sides by $a^{-1}$ to get $b = 0$.)</li>
+                <li><strong>$(-1) \cdot (-1) = 1$:</strong> flipping direction twice brings you back forward.</li>
+                <li><strong>Cancellation:</strong> $a + c = b + c \implies a = b$. For multiplication, $a \cdot c = b \cdot c \implies a = b$ <strong>only when $c \ne 0$</strong> (otherwise $0 \cdot 1 = 0 \cdot 2$ would break arithmetic).</li>
+                <li><strong>Unique identities &amp; inverses:</strong> every element has exactly one $-a$ and (if $a \ne 0$) exactly one $a^{-1}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sources -->
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (104016) — Lectures 02–04</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJoSyPMyJN5WFz-S8zmcYES" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 1 (Vid 18)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="00-operations-and-units.html">← 00 · Operations &amp; Units</a>
+          <a href="../l1-algebra/02-arithmetic-algebra.html">Next: 02 · Arithmetic &amp; Algebra →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('svg-sets');
+      function el(tag, attrs = {}) {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        svg.appendChild(n);
+        return n;
+      }
+      function txt(x, y, s, opts = {}) {
+        const t = el('text', {
+          x, y, fill: opts.color || 'var(--heading)',
+          'font-size': opts.size || 12, 'font-weight': opts.weight || 600,
+          'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+          'text-anchor': opts.anchor || 'start'
+        });
+        t.textContent = s;
+        return t;
+      }
+
+      const layers = [
+        { x: 20,  y: 12, w: 500, h: 186, r: 16, c: 'var(--text-muted)', sym: 'ℂ', name: 'Complex (later)',        ex: 'solves x² = −1', dashed: true },
+        { x: 40,  y: 44, w: 460, h: 144, r: 14, c: 'var(--c1)', sym: 'ℝ', name: 'Reals (√2, π)',            ex: 'solves x² = 2' },
+        { x: 60,  y: 76, w: 420, h: 102, r: 12, c: 'var(--c3)', sym: 'ℚ', name: 'Rationals (1/2, −3/4)',    ex: 'solves 2x = 1' },
+        { x: 80,  y: 108,w: 380, h: 60,  r: 10, c: 'var(--c2)', sym: 'ℤ', name: 'Integers (−2, −1, 0)',     ex: 'solves x + 3 = 1' },
+        { x: 100, y: 136,w: 185, h: 24,  r: 7,  c: 'var(--heading)', sym: 'ℕ', name: 'Naturals (1, 2, 3…)', ex: '' }
+      ];
+
+      layers.forEach((L, idx) => {
+        el('rect', {
+          x: L.x, y: L.y, width: L.w, height: L.h, rx: L.r,
+          fill: L.c, 'fill-opacity': L.dashed ? 0.04 : (idx === 4 ? 0.12 : 0.08),
+          stroke: L.c, 'stroke-width': 1.6,
+          'stroke-dasharray': L.dashed ? '6 4' : 'none'
+        });
+        if (idx < 4) {
+          txt(L.x + 14, L.y + 21, `${L.sym}  ${L.name}`, { color: L.c, size: 12.5, weight: 700 });
+          txt(L.x + L.w - 14, L.y + 21, L.ex, { anchor: 'end', color: 'var(--text-muted)', size: 11, mono: true, weight: 500 });
+        } else {
+          txt(L.x + 10, L.y + 16, `${L.sym}  ${L.name}`, { color: L.c, size: 11, weight: 700 });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
