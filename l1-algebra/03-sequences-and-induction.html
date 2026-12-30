@@ -242,8 +242,8 @@
             <div class="block-body">
               <p>You can't check infinitely many numbers one by one — instead, line up <strong>dominoes</strong> and guarantee two things:</p>
               <ul>
-                <li><strong>1. Base case:</strong> knock over domino #1 (the claim holds for $n = 1$).</li>
-                <li><strong>2. Inductive step:</strong> if domino $k$ falls, domino $k + 1$ falls too.</li>
+                <li><strong>1. Base case:</strong> knock over the starting domino — proves the claim is valid for at least one real case (usually $n = 1$, though it can start at any integer $n_0$). Without it, the chain has no true starting point.</li>
+                <li><strong>2. Inductive step:</strong> prove <em>"if domino $k$ falls, domino $k + 1$ falls"</em> — <strong>assume</strong> $k$ is true as a given, then use valid math steps to show $k + 1$ must be true <em>(like proving "if it rains, the street gets wet": assume it's raining, then show wetness follows)</em>. This builds an unbroken <strong>chain</strong> of consecutive true claims ($n_0 \to n_0+1 \to n_0+2 \to \dots$).</li>
               </ul>
               <figure class="diagram">
                 <svg id="svg-domino" viewBox="0 0 540 130" aria-label="Domino induction interactive"></svg>
@@ -263,14 +263,13 @@
               <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;"><em>Alternative proof to Gauss's pairing technique — from $S_n = \frac{n}{2}(a_1 + a_n)$ with $a_1 = 1,\; a_n = n$.</em></p>
               <ul>
                 <li><strong>1. Base case ($n = 1$):</strong> $1 + 2 + \dots + n = \frac{n(n+1)}{2} \;\to\; 1 = \frac{1(1+1)}{2} = 1$. Holds.</li>
-                <li><strong>2. Inductive step:</strong> show that if domino $k$ falls, domino $k+1$ falls:
-                  <ul style="margin-top:0.2rem;">
-                    <li><strong>Assume domino $k$:</strong> $1 + 2 + \dots + k = \frac{k(k+1)}{2}$</li>
-                    <li><strong>Want domino $k+1$:</strong> $1 + 2 + \dots + (k+1) = \frac{(k+1)(k+2)}{2}$</li>
-                    <li>Add $(k+1)$ to both sides of domino $k$: $1 + 2 + \dots + k + (k+1) = \frac{k(k+1)}{2} + (k+1)$</li>
-                    <li>Factor $(k+1)$ on the right: $(k+1)\left(\frac{k}{2} + 1\right)$</li>
-                    <li>Simplify the right: $\frac{(k+1)(k+2)}{2}$ — matches domino $k+1$.</li>
-                  </ul>
+                <li><strong>2. Inductive step:</strong> prove this single <em>IF → THEN</em> statement:
+                  <div style="margin:0.55rem 0; overflow-x:auto;">$$\underbrace{\Big({\color{#2563eb}1 + 2 + \dots + k = \frac{k(k+1)}{2}}\Big)}_{\text{IF (Domino } k\text{)}} \;\Longrightarrow\; \underbrace{\Big(1 + 2 + \dots + (k+1) = {\color{#16a34a}\frac{(k+1)(k+2)}{2}}\Big)}_{\text{THEN (Domino } k+1\text{)}}$$</div>
+                  <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{aligned}
+                  {\color{#2563eb}1 + 2 + \dots + k} + {\color{#dc2626}(k+1)} &= {\color{#2563eb}\frac{k(k+1)}{2}} + {\color{#dc2626}(k+1)} && \text{\small (add } {\color{#dc2626}k+1} \text{ to both sides)} \\
+                  &= (k+1)\!\left(\frac{k}{2} + 1\right) && \text{\small (factor } k+1 \text{ on the right)} \\
+                  &= {\color{#16a34a}\frac{(k+1)(k+2)}{2}} && \text{\small (matches Domino } k+1\text{)}
+                  \end{aligned}$$</div>
                 </li>
               </ul>
               <p style="margin-top:0.35rem;"><strong>Result:</strong> domino #1 fell and every $k$ knocks over $k+1$, so the formula holds for all $n \ge 1$.</p>
@@ -320,7 +319,7 @@
       return t;
     }
 
-    // 1. Arithmetic sequence bars
+    // 1. Arithmetic sequence number-line jumps (defaults: a1=2, d=3, n=4)
     (function () {
       const svg = document.getElementById('svg-arith');
       const a1In = document.getElementById('ar-a1'), dIn = document.getElementById('ar-d'), nIn = document.getElementById('ar-n');
@@ -330,30 +329,44 @@
         const a1 = parseInt(a1In.value, 10), d = parseInt(dIn.value, 10), n = parseInt(nIn.value, 10);
         svg.innerHTML = '';
         const vals = Array.from({ length: n }, (_, i) => a1 + i * d);
-        const maxV = Math.max(...vals, 1);
-        const baseY = 136, maxH = 104, gap = 14;
-        const bw = Math.min(46, (440 - (n - 1) * gap) / n);
-        const totalW = n * bw + (n - 1) * gap, x0 = 270 - totalW / 2;
+        const minV = Math.min(0, ...vals);
+        const maxV = Math.max(1, ...vals);
+        const span = Math.max(1, maxV - minV);
+        const x0 = 42, x1 = 498, y = 104;
+        const px = (v) => x0 + ((v - minV) / span) * (x1 - x0);
 
-        svgEl(svg, 'line', { x1: 40, y1: baseY, x2: 500, y2: baseY, stroke: 'var(--axis)', 'stroke-width': 1.5 });
-        vals.forEach((v, i) => {
-          const x = x0 + i * (bw + gap);
-          const hBase = (a1 / maxV) * maxH;
-          const hTotal = (v / maxV) * maxH;
-          // Base a1 part
-          svgEl(svg, 'rect', { x, y: baseY - hBase, width: bw, height: hBase, rx: 3, fill: 'var(--c1)', 'fill-opacity': 0.28, stroke: 'var(--c1)', 'stroke-width': 1.5 });
-          if (hBase >= 14) svgText(svg, x + bw / 2, baseY - hBase / 2 + 3.5, String(a1), { mono: true, size: 9, weight: 700, color: 'var(--c1)' });
-          // Added i*d steps stacked on top
-          if (i > 0 && d > 0) {
-            for (let s = 0; s < i; s++) {
-              const hs = (d / maxV) * maxH;
-              const yTop = baseY - hBase - (s + 1) * hs;
-              svgEl(svg, 'rect', { x, y: yTop, width: bw, height: hs, fill: 'var(--c2)', 'fill-opacity': 0.24, stroke: 'var(--c2)', 'stroke-width': 1.2 });
-              if (hs >= 14) svgText(svg, x + bw / 2, yTop + hs / 2 + 3.5, `+${d}`, { mono: true, size: 8.5, weight: 700, color: 'var(--c2)' });
-            }
+        svgEl(svg, 'line', { x1: x0 - 10, y1: y, x2: x1 + 10, y2: y, stroke: 'var(--axis)', 'stroke-width': 2 });
+        const zx = px(0);
+        svgEl(svg, 'line', { x1: zx, y1: y - 7, x2: zx, y2: y + 7, stroke: 'var(--heading)', 'stroke-width': 1.8 });
+        svgText(svg, zx, y + 20, '0', { mono: true, size: 10, color: 'var(--text-muted)' });
+
+        // Base arrow 0 -> a1
+        const ax1 = px(a1);
+        svgEl(svg, 'line', { x1: zx, y1: y - 22, x2: ax1, y2: y - 22, stroke: 'var(--c1)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+        if (Math.abs(ax1 - zx) > 6) {
+          const dir = ax1 >= zx ? 1 : -1;
+          svgEl(svg, 'polygon', { points: `${ax1},${y - 22} ${ax1 - dir * 8},${y - 26.5} ${ax1 - dir * 8},${y - 17.5}`, fill: 'var(--c1)' });
+          svgText(svg, (zx + ax1) / 2, y - 31, `a₁=${a1}`, { mono: true, size: 10.5, weight: 700, color: 'var(--c1)' });
+        }
+
+        // n-1 jump arrows (+d)
+        for (let i = 0; i < n - 1; i++) {
+          const sx = px(vals[i]), ex = px(vals[i + 1]);
+          const ay = y - 22;
+          svgEl(svg, 'line', { x1: sx, y1: ay, x2: ex, y2: ay, stroke: 'var(--c2)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+          if (Math.abs(ex - sx) > 6) {
+            const dir = ex >= sx ? 1 : -1;
+            svgEl(svg, 'polygon', { points: `${ex},${ay} ${ex - dir * 8},${ay - 4.5} ${ex - dir * 8},${ay + 4.5}`, fill: 'var(--c2)' });
+            svgText(svg, (sx + ex) / 2, ay - 9, d >= 0 ? `+${d}` : `${d}`, { mono: true, size: 10, weight: 700, color: 'var(--c2)' });
           }
-          svgText(svg, x + bw / 2, baseY - hTotal - 6, String(v), { mono: true, size: 11, weight: 700, color: i === n - 1 ? 'var(--c2)' : 'var(--heading)' });
-          svgText(svg, x + bw / 2, baseY + 16, `a${i + 1}`, { mono: true, size: 10.5, color: 'var(--text-muted)' });
+        }
+
+        // Dots & labels for each term
+        vals.forEach((v, i) => {
+          const x = px(v);
+          svgEl(svg, 'circle', { cx: x, cy: y, r: 4.5, fill: i === 0 ? 'var(--c1)' : (i === n - 1 ? 'var(--c2)' : 'var(--heading)') });
+          svgText(svg, x, y + 20, String(v), { mono: true, size: 10.5, weight: 700, color: i === n - 1 ? 'var(--c2)' : 'var(--heading)' });
+          svgText(svg, x, y + 34, `a${i + 1}`, { mono: true, size: 9.5, color: 'var(--text-muted)' });
         });
 
         a1V.textContent = a1; dV.textContent = d; nV.textContent = n;
@@ -363,7 +376,7 @@
       render();
     })();
 
-    // 2. Geometric sequence bars (defaults to text example: a1=2, r=3, n=4 -> 2, 6, 18, 54)
+    // 2. Geometric sequence number-line scaling arrows (defaults: a1=2, r=3, n=4 -> 2, 6, 18, 54)
     (function () {
       const svg = document.getElementById('svg-geom');
       const a1In = document.getElementById('ge-a1'), rIn = document.getElementById('ge-r'), nIn = document.getElementById('ge-n');
@@ -372,22 +385,38 @@
         const a1 = parseInt(a1In.value, 10), r = parseFloat(rIn.value), n = parseInt(nIn.value, 10);
         svg.innerHTML = '';
         const vals = Array.from({ length: n }, (_, i) => a1 * Math.pow(r, i));
-        const maxAbs = Math.max(...vals.map(Math.abs), 1);
-        const zeroY = r < 0 ? 92 : 134;
-        const maxH = r < 0 ? 64 : 104;
-        const bw = Math.min(54, (400 - (n - 1) * 18) / n), gap = 18, x0 = 270 - (n * bw + (n - 1) * gap) / 2;
+        const minV = Math.min(0, ...vals);
+        const maxV = Math.max(1, ...vals);
+        const span = Math.max(1, maxV - minV);
+        const x0 = 42, x1 = 498, y = 112;
+        const px = (v) => x0 + ((v - minV) / span) * (x1 - x0);
 
-        svgEl(svg, 'line', { x1: 40, y1: zeroY, x2: 500, y2: zeroY, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        svgEl(svg, 'line', { x1: x0 - 10, y1: y, x2: x1 + 10, y2: y, stroke: 'var(--axis)', 'stroke-width': 2 });
+        const zx = px(0);
+        svgEl(svg, 'line', { x1: zx, y1: y - 7, x2: zx, y2: y + 7, stroke: 'var(--heading)', 'stroke-width': 1.8 });
+        svgText(svg, zx, y + 20, '0', { mono: true, size: 10, color: 'var(--text-muted)' });
+
+        // Stacked scaling arrows from 0 -> a_i
+        const stepY = Math.min(18, 86 / Math.max(1, n));
         vals.forEach((v, i) => {
-          const x = x0 + i * (bw + gap);
-          const h = (Math.abs(v) / maxAbs) * maxH;
-          const y = v >= 0 ? zeroY - h : zeroY;
-          const col = v >= 0 ? 'var(--c1)' : 'var(--c2)';
-          svgEl(svg, 'rect', { x, y, width: bw, height: Math.max(h, 2), rx: 3, fill: col, 'fill-opacity': 0.28, stroke: col, 'stroke-width': 1.6 });
-          const ly = v >= 0 ? y - 6 : y + h + 13;
+          const ex = px(v);
+          const ay = y - 16 - i * stepY;
+          const col = i === 0 ? 'var(--c1)' : 'var(--c2)';
+          svgEl(svg, 'line', { x1: zx, y1: ay, x2: ex, y2: ay, stroke: col, 'stroke-width': i === 0 ? 3 : 2.4, 'stroke-linecap': 'round' });
+          if (Math.abs(ex - zx) > 6) {
+            const dir = ex >= zx ? 1 : -1;
+            svgEl(svg, 'polygon', { points: `${ex},${ay} ${ex - dir * 7},${ay - 3.8} ${ex - dir * 7},${ay + 3.8}`, fill: col });
+          }
           const lbl = Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 2 : 1);
-          svgText(svg, x + bw / 2, ly, lbl, { mono: true, size: 10.5, color: col, weight: 700 });
-          svgText(svg, x + bw / 2, r < 0 ? 156 : zeroY + 16, `a${i + 1}`, { mono: true, size: 10.5, color: 'var(--text-muted)' });
+          const tag = i === 0 ? `a₁=${lbl}` : `a${i + 1}=${lbl} (×${Number.isInteger(r) ? r : r.toFixed(1)})`;
+          const nearEdge = (ex >= zx && ex > 400) || (ex < zx && ex < 140);
+          const tx = nearEdge ? ex : (ex >= zx ? Math.min(ex + 6, 492) : Math.max(ex - 6, 48));
+          const ty = nearEdge ? ay - 6 : ay + 3.5;
+          svgText(svg, tx, ty, tag, {
+            mono: true, size: 9.5, weight: 700, color: col,
+            anchor: ex >= zx ? (ex > 400 ? 'end' : 'start') : (ex < 140 ? 'start' : 'end')
+          });
+          svgEl(svg, 'circle', { cx: ex, cy: y, r: 3.5, fill: col });
         });
 
         a1V.textContent = a1;
