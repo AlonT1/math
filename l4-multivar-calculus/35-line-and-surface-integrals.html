@@ -230,9 +230,13 @@
         // Current point + tangent F = r'
         const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
         const tx = -Math.sin(rad), ty = Math.cos(rad);
-        arrow(svg, px, py, px + tx * 34, py - ty * 34, 'var(--c2)', 2.8);
+        const tipX = px + tx * 34, tipY = py - ty * 34;
+        arrow(svg, px, py, tipX, tipY, 'var(--c2)', 2.8);
         svgEl(svg, 'circle', { cx: px, cy: py, r: 5.5, fill: 'var(--c2)' });
-        svgText(svg, px + tx * 42, py - ty * 42, 'F = r′', { color: 'var(--c2)' });
+        const lx = tipX + Math.cos(rad) * 14 + tx * 12;
+        const ly = tipY - Math.sin(rad) * 14 - ty * 12 + 4;
+        const anc = tx > 0.25 ? 'start' : (tx < -0.25 ? 'end' : 'middle');
+        svgText(svg, lx, ly, 'F = r′', { color: 'var(--c2)', anchor: anc });
       }
       tIn.addEventListener('input', render);
       render();
@@ -256,9 +260,11 @@
         arrow(svg, cx, cy, cx, cy - 66, 'var(--c3)', 3);
         svgText(svg, cx - 16, cy - 60, 'n', { color: 'var(--c3)' });
         // Flow vector F at angle deg from vertical
-        const fx = cx + 66 * Math.sin(rad), fy = cy - 66 * Math.cos(rad);
+        const fx = cx + 62 * Math.sin(rad), fy = cy - 62 * Math.cos(rad);
         arrow(svg, cx, cy, fx, fy, 'var(--c2)', 3);
-        svgText(svg, fx + (Math.sin(rad) >= 0 ? 12 : -12), fy + 2, 'F', { color: 'var(--c2)' });
+        const fLx = deg === 180 ? fx + 18 : fx + (Math.sin(rad) >= 0 ? 14 : -14);
+        const fLy = deg === 180 ? fy - 2 : fy + (Math.cos(rad) < -0.5 ? 6 : 2);
+        svgText(svg, fLx, fLy, 'F', { color: 'var(--c2)', anchor: deg === 180 ? 'start' : (Math.sin(rad) >= 0 ? 'start' : 'end') });
         svgEl(svg, 'circle', { cx, cy, r: 4, fill: 'var(--heading)' });
       }
       aIn.addEventListener('input', render);
