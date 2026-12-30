@@ -57,12 +57,13 @@
         <section class="topic" id="sequence">
           <h2 class="topic-title"><span class="num">01</span> What Is a Sequence?</h2>
           <div class="block">
-            <div class="block-label">Intuition</div>
+            <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>A <strong>sequence</strong> is an ordered list of numbers.</p>
+              <p>A <strong>sequence</strong> is an ordered list of numbers (duplicates allowed).</p>
               <ul>
+                <li>Unlike a <a href="../l0-bedrock/01-sets-and-fields.html#number-sets">set</a>, order matters — parentheses <code>( )</code> for sequences, braces <code>{ }</code> for sets: $\{2, 5\} = \{5, 2\}$, but $(2, 5) \ne (5, 2)$.</li>
                 <li>Example: $2,\; 5,\; 8,\; 11,\; \dots$</li>
-                <li>$a_{\color{#2563eb}n}$: the value at position ${\color{#2563eb}n}$ ($n = 1, 2, 3, \dots$).</li>
+                <li>$a_{\color{#2563eb}n}$ (<em>term</em>): the value at <em>index</em> ${\color{#2563eb}n}$ (position — consecutive integers $1, 2, 3, \dots$).</li>
                 <li>Here: $a_{\color{#2563eb}1} = 2$, $\;a_{\color{#2563eb}2} = 5$, $\;a_{\color{#2563eb}3} = 8$, $\;a_{\color{#2563eb}4} = 11$.</li>
               </ul>
             </div>
@@ -73,22 +74,36 @@
         <section class="topic" id="arithmetic">
           <h2 class="topic-title"><span class="num">02</span> Arithmetic Sequences</h2>
           <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$a_{n+1} - a_n = {\color{#dc2626}d}$ &nbsp;<em>(${\color{#dc2626}d}$ = common difference: same step added every time)</em></p>
+              <p style="font-size:0.9rem; color:var(--text-muted);">Unlike a regular sequence ($1, 4, 2, 9$), every neighbor gap is identical. Named <em>arithmetic</em> (Greek <em>arithmos</em>, “number”) for simple repeated addition.</p>
+            </div>
+          </div>
+          <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
               <ul>
-                <li>Add the <strong>same step</strong> every time — example: $2,\; 5,\; 8,\; 11$ (adds $+{\color{#dc2626}3}$ each step).</li>
-                <li>${\color{#dc2626}d}$ (<em>common difference</em>): the step added between neighbors ($a_{n+1} - a_n = {\color{#dc2626}d}$).</li>
-                <li>To reach term ${\color{#2563eb}n}$ from $a_1$, you take ${\color{#2563eb}n - 1}$ steps of size ${\color{#dc2626}d}$:</li>
-                <li>$a_{\color{#2563eb}4} = 2 + ({\color{#2563eb}4} - 1) \cdot {\color{#dc2626}3} = 11$</li>
-                <li>$a_{\color{#2563eb}n} = a_1 + ({\color{#2563eb}n} - 1){\color{#dc2626}d}$</li>
+                <li>Example: $2,\; 5,\; 8,\; 11$ (adds $+{\color{#dc2626}3}$ each step).</li>
+                <li>To reach the <strong>4th</strong> number, take <strong>3</strong> steps of $+{\color{#dc2626}3}$ — because you already start on $a_1$.</li>
+                <li>$a_1 = a_1$</li>
+                <li>$a_2 = a_1 + {\color{#2563eb}1} \cdot {\color{#dc2626}d}$</li>
+                <li>$a_3 = a_1 + {\color{#2563eb}2} \cdot {\color{#dc2626}d}$</li>
+                <li>$a_4 = a_1 + {\color{#2563eb}3} \cdot {\color{#dc2626}d}$ &nbsp;<em>($2 + 3 \cdot 3 = 11$)</em></li>
+                <li>$a_{\color{#2563eb}n} = a_1 + ({\color{#2563eb}n - 1}){\color{#dc2626}d}$</li>
               </ul>
               <figure class="diagram">
                 <svg id="svg-arith" viewBox="0 0 540 165" aria-label="Arithmetic sequence bars"></svg>
+                <div class="controls" style="border-top:none; padding-top:0; margin-top:0.2rem; font-size:0.78rem; color:var(--text-muted);">
+                  <span>Each column = 1 term</span>
+                  <span><strong style="color:var(--c1)">■</strong> start ($a_1$)</span>
+                  <span><strong style="color:var(--c2)">■</strong> added step ($+d$)</span>
+                </div>
                 <div class="controls">
                   <label><strong>a₁ =</strong> <input type="range" id="ar-a1" min="1" max="5" step="1" value="2" /><span class="readout" id="ar-a1-val">2</span></label>
                   <label><strong>d =</strong> <input type="range" id="ar-d" min="0" max="4" step="1" value="3" /><span class="readout" id="ar-d-val">3</span></label>
-                  <label><strong>n =</strong> <input type="range" id="ar-n" min="2" max="8" step="1" value="5" /><span class="readout" id="ar-n-val">5</span></label>
-                  <span class="readout" id="ar-out">a₅ = 2 + 4·3 = 14</span>
+                  <label><strong>n =</strong> <input type="range" id="ar-n" min="2" max="8" step="1" value="4" /><span class="readout" id="ar-n-val">4</span></label>
+                  <span class="readout" id="ar-out">a4 = 2 + 3·3 = 11</span>
                 </div>
               </figure>
             </div>
@@ -101,17 +116,36 @@
           <div class="block">
             <div class="block-label">History</div>
             <div class="block-body">
-              <p>As a child, Gauss summed $1 + 2 + \dots + 100$ in seconds by pairing outside numbers inward: $1 + 100 = 101$, $2 + 99 = 101$, … — $50$ identical pairs → $50 \times 101 = 5050$.</p>
+              <p>As a child, Gauss summed $1 + 2 + \dots + 100$ in seconds by pairing outside numbers inward:</p>
+              <ul>
+                <li>${\color{#2563eb}1} + {\color{#dc2626}100} = 101$</li>
+                <li>$2 + 99 = 101$</li>
+                <li>$\dots$</li>
+                <li>$50 + 51 = 101$</li>
+                <li>$50$ pairs $\to 50 \times 101 = 5050$</li>
+              </ul>
+              <p style="margin-top:0.45rem;"><strong>All we needed:</strong> the sum of 1 pair (${\color{#2563eb}1} + {\color{#dc2626}100} = 101$) and the number of pairs ($\frac{100}{2} = 50$).</p>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Formula</div>
             <div class="block-body">
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.35rem;">A <strong>formula</strong> is an equation built to compute one output from inputs.</p>
               <ul>
-                <li>${\color{#2563eb}S_n}$ (<em>sum</em>): total of the first ${\color{#2563eb}n}$ terms.</li>
-                <li>Pair count: $\frac{{\color{#2563eb}n}}{2}$. Value of each pair: ${\color{#16a34a}a_1} + {\color{#dc2626}a_n}$.</li>
-                <li>${\color{#2563eb}S_n} = \frac{{\color{#2563eb}n}}{2}({\color{#16a34a}a_1} + {\color{#dc2626}a_n})$</li>
-                <li>Example ($1 + 2 + \dots + 100$): ${\color{#2563eb}S_{100}} = \frac{100}{2}({\color{#16a34a}1} + {\color{#dc2626}100}) = 5050$.</li>
+                <li>$S_n = \frac{n}{2}({\color{#2563eb}a_1} + {\color{#dc2626}a_n})$ &nbsp;<em>($S_n$ = sum of the first $n$ terms)</em>
+                  <ul style="margin-top:0.25rem;">
+                    <li>$\frac{n}{2}$: number of pairs ($n$ = total terms).</li>
+                    <li>${\color{#2563eb}a_1} + {\color{#dc2626}a_n}$: sum of any <em>opposite</em> pair (first + last, second + second-to-last, …).</li>
+                    <li>${\color{#dc2626}a_n}$: the last ($n$-th) term (<code>100</code> above); carries $d$ inside it — from <a href="#arithmetic">Section 02</a>, ${\color{#dc2626}a_n} = {\color{#2563eb}a_1} + (n - 1)d$.</li>
+                  </ul>
+                </li>
+                <li><strong>In the example above:</strong> $S_{100} = \frac{100}{2}({\color{#2563eb}1} + {\color{#dc2626}100}) = 5050$.</li>
+                <li><strong>Works for any $d$:</strong> each step inward adds $+d$ on the left and subtracts $-d$ on the right, so they cancel (e.g., $2+5+8+11 \;\to\; 2+11=13$ and $5+8=13$).</li>
+                <li><strong>Gauss special case</strong> (${\color{#2563eb}a_1 = 1},\; {\color{#dc2626}a_n = n}$): since each term equals its position $n$ and starts at $1$, necessarily $d = 1$ — i.e., $1 + 2 + \dots + n$ <em>(the history example above is $n = 100$)</em>:
+                  <ul style="margin-top:0.2rem;">
+                    <li>$S_n = \frac{n}{2}({\color{#2563eb}a_1} + {\color{#dc2626}a_n}) \;\to\; S_n = \frac{n}{2}({\color{#2563eb}1} + {\color{#dc2626}n}) = \frac{n(n + 1)}{2}$</li>
+                  </ul>
+                </li>
               </ul>
             </div>
           </div>
@@ -121,19 +155,34 @@
         <section class="topic" id="geometric">
           <h2 class="topic-title"><span class="num">04</span> Geometric Sequences</h2>
           <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$a_{\color{#2563eb}n} = a_1 \cdot {\color{#dc2626}r}^{{\color{#2563eb}n} - 1}$ &nbsp;<em>(${\color{#dc2626}r}$ = ratio, division — unlike $d$ above for subtraction: $a_{n+1} / a_n = {\color{#dc2626}r}$)</em></p>
+              <ul>
+                <li><strong>Inputs:</strong> $a_1$ (start), ${\color{#dc2626}r}$ (multiplier), ${\color{#2563eb}n}$ (position) · <strong>Output:</strong> $a_{\color{#2563eb}n}$ (value at position ${\color{#2563eb}n}$).</li>
+                <li>One $n$ → one term; $n = 1, 2, 3, \dots$ → whole sequence.</li>
+              </ul>
+              <p style="font-size:0.9rem; color:var(--text-muted);">Named <em>geometric</em> from Greek math, where <a href="../l0-bedrock/00-operations-and-units.html#multiplication">multiplying</a> meant scaling lengths — contrasted with <em>arithmetic</em> (adding).</p>
+            </div>
+          </div>
+          <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
               <ul>
-                <li>Multiply by the <strong>same factor</strong> every time — example: $2,\; 6,\; 18,\; 54$ (multiplies by ${\color{#dc2626}3}$ each step).</li>
-                <li>${\color{#dc2626}r}$ (<em>common ratio</em>): the multiplier between neighbors ($a_{n+1} / a_n = {\color{#dc2626}r}$).</li>
-                <li>$a_{\color{#2563eb}4} = 2 \cdot {\color{#dc2626}3}^{{\color{#2563eb}4} - 1} = 54$</li>
-                <li>$a_{\color{#2563eb}n} = a_1 \cdot {\color{#dc2626}r}^{{\color{#2563eb}n} - 1}$</li>
+                <li>Example: $a_1 = 2$, ${\color{#dc2626}r} = {\color{#dc2626}3}$ → $(2,\; 6,\; 18,\; 54)$ &nbsp;<em>(<code>( )</code> = ordered sequence)</em></li>
+                <li>$a_1 = 2 \cdot {\color{#dc2626}3}^{\color{#2563eb}0} = 2$</li>
+                <li>$a_2 = 2 \cdot {\color{#dc2626}3}^{\color{#2563eb}1} = 6$</li>
+                <li>$a_3 = 2 \cdot {\color{#dc2626}3}^{\color{#2563eb}2} = 18$</li>
+                <li>$a_4 = 2 \cdot {\color{#dc2626}3}^{\color{#2563eb}3} = 54$ &nbsp;<em>($2 \cdot 3^{4-1}$)</em></li>
+                <li>$a_{\color{#2563eb}n} = a_1 \cdot {\color{#dc2626}r}^{{\color{#2563eb}n - 1}}$</li>
               </ul>
               <figure class="diagram">
                 <svg id="svg-geom" viewBox="0 0 540 165" aria-label="Geometric sequence bars"></svg>
                 <div class="controls">
-                  <label><strong>r =</strong> <input type="range" id="ge-r" min="-1.5" max="1.6" step="0.1" value="0.5" /><span class="readout" id="ge-r-val">0.5</span></label>
-                  <span class="readout" id="ge-out">shrinks toward 0</span>
+                  <label><strong>a₁ =</strong> <input type="range" id="ge-a1" min="1" max="5" step="1" value="2" /><span class="readout" id="ge-a1-val">2</span></label>
+                  <label><strong>r =</strong> <input type="range" id="ge-r" min="-2" max="3" step="0.5" value="3" /><span class="readout" id="ge-r-val">3</span></label>
+                  <label><strong>n =</strong> <input type="range" id="ge-n" min="2" max="6" step="1" value="4" /><span class="readout" id="ge-n-val">4</span></label>
+                  <span class="readout" id="ge-out">grows (×3 each step)</span>
                 </div>
               </figure>
             </div>
@@ -144,27 +193,42 @@
         <section class="topic" id="geom-sum">
           <h2 class="topic-title"><span class="num">05</span> Geometric Sum</h2>
           <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> geometric sequence $(1, 2, 4, 8)$ ($a_1 = 1,\; {\color{#dc2626}r} = 2$). Let <strong>S</strong> = sum of the sequence. Subtract a shifted copy multiplied by ${\color{#dc2626}2}$:</p>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:0.9rem; line-height:1.65; margin:0.4rem 0;">
+                <div>&nbsp;S = 1 + 2 + 4 + 8</div>
+                <div><span style="color:var(--c2)">2</span>S = &nbsp;&nbsp;&nbsp;&nbsp;2 + 4 + 8 + 16</div>
+              </div>
+              <p>Every middle term cancels: <strong>S = 16 − 1 = 15</strong> <em>(where <strong>S</strong> is the sum of the sequence)</em>.</p>
+              <p style="margin-top:0.35rem;"><strong>All we needed:</strong> multiply by ${\color{#dc2626}r}$ and subtract so only the first and last terms survive.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.3rem;">Euclid recorded a geometric version of this in <em>Elements</em> (Book IX, Prop. 35, ~300 BCE).</p>
+            </div>
+          </div>
+          <div class="block">
             <div class="block-label">Finite Sum</div>
             <div class="block-body">
               <ul>
-                <li>$S_n = a_1 + a_1{\color{#dc2626}r} + \dots + a_1{\color{#dc2626}r}^{n-1} = a_1 \dfrac{1 - {\color{#dc2626}r}^n}{1 - {\color{#dc2626}r}}$ &nbsp;<em>(${\color{#dc2626}r} \ne 1$)</em></li>
-                <li>Example ($1 + 2 + 4 + 8$): $a_1 = 1,\; {\color{#dc2626}r} = 2,\; n = 4$</li>
-                <li>$S_4 = 1 \cdot \dfrac{1 - 2^4}{1 - 2} = \dfrac{-15}{-1} = 15$.</li>
+                <li>Same trick in general (subtract $S_{\color{#2563eb}n}$ from ${\color{#dc2626}r}S_{\color{#2563eb}n}$): ${\color{#dc2626}r}S_{\color{#2563eb}n} - S_{\color{#2563eb}n} = a_1{\color{#dc2626}r}^{\color{#2563eb}n} - a_1$</li>
+                <li>Factor: $S_{\color{#2563eb}n}({\color{#dc2626}r} - 1) = a_1({\color{#dc2626}r}^{\color{#2563eb}n} - 1)$</li>
+                <li>Divide by $({\color{#dc2626}r} - 1)$: $S_{\color{#2563eb}n} = a_1 \dfrac{{\color{#dc2626}r}^{\color{#2563eb}n} - 1}{{\color{#dc2626}r} - 1}$ &nbsp;<em>(${\color{#dc2626}r} \ne 1$)</em></li>
+                <li><strong>Inputs:</strong> $a_1$ (start), ${\color{#dc2626}r}$ (ratio), ${\color{#2563eb}n}$ (how many terms) · <strong>Output:</strong> $S_{\color{#2563eb}n}$ (sum of first ${\color{#2563eb}n}$ terms).</li>
               </ul>
             </div>
           </div>
           <div class="block">
-            <div class="block-label">Infinite Sum</div>
+            <div class="block-label">Infinite Geometric Sum</div>
             <div class="block-body">
+              <p>$S_\infty = \dfrac{a_1}{1 - {\color{#dc2626}r}}$ &nbsp;<em>(only when $|{\color{#dc2626}r}| &lt; 1$)</em></p>
               <ul>
-                <li>When $|{\color{#dc2626}r}| &lt; 1$, ${\color{#dc2626}r}^n \to 0$ as $n \to \infty$ — the tail vanishes:</li>
-                <li>$S_\infty = \dfrac{a_1}{1 - {\color{#dc2626}r}}$</li>
-                <li>Example ($\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$): $a_1 = \frac{1}{2},\; {\color{#dc2626}r} = \frac{1}{2}$</li>
-                <li>$S_\infty = \dfrac{1/2}{1 - 1/2} = 1$.</li>
+                <li><strong>Why:</strong> when $|{\color{#dc2626}r}| &lt; 1$, ${\color{#dc2626}r}^{\color{#2563eb}n} \to 0$ as ${\color{#2563eb}n}$ grows — the tail disappears.</li>
+                <li>Example: $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$ &nbsp;→&nbsp; $a_1 = \frac{1}{2},\; {\color{#dc2626}r} = \frac{1}{2}$</li>
+                <li>$S_\infty = \dfrac{1/2}{1 - 1/2} = 1$</li>
               </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Archimedes (~250 BCE) used the first infinite geometric sum ($\frac{1}{4} + \frac{1}{16} + \dots = \frac{1}{3}$) to find the area under a parabola.</p>
               <figure class="diagram">
                 <svg id="svg-inf" viewBox="0 0 540 165" aria-label="Square showing 1/2 + 1/4 + 1/8 + ... = 1"></svg>
-                <figcaption>Infinitely many pieces, finite area: $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = 1$.</figcaption>
+                <figcaption>Infinitely many pieces still fit inside one 1×1 square: total area = 1.</figcaption>
               </figure>
             </div>
           </div>
@@ -190,6 +254,26 @@
                 </div>
               </figure>
               <p style="margin-top:0.45rem;"><strong>Both steps are required — drop either one and the chain breaks.</strong></p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Example</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> prove the <a href="#arith-sum">Gauss sum</a> $1 + 2 + \dots + n = \frac{n(n+1)}{2}$ for every $n \ge 1$.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;"><em>Alternative proof to Gauss's pairing technique — from $S_n = \frac{n}{2}(a_1 + a_n)$ with $a_1 = 1,\; a_n = n$.</em></p>
+              <ul>
+                <li><strong>1. Base case ($n = 1$):</strong> $1 + 2 + \dots + n = \frac{n(n+1)}{2} \;\to\; 1 = \frac{1(1+1)}{2} = 1$. Holds.</li>
+                <li><strong>2. Inductive step:</strong> show that if domino $k$ falls, domino $k+1$ falls:
+                  <ul style="margin-top:0.2rem;">
+                    <li><strong>Assume domino $k$:</strong> $1 + 2 + \dots + k = \frac{k(k+1)}{2}$</li>
+                    <li><strong>Want domino $k+1$:</strong> $1 + 2 + \dots + (k+1) = \frac{(k+1)(k+2)}{2}$</li>
+                    <li>Add $(k+1)$ to both sides of domino $k$: $1 + 2 + \dots + k + (k+1) = \frac{k(k+1)}{2} + (k+1)$</li>
+                    <li>Factor $(k+1)$ on the right: $(k+1)\left(\frac{k}{2} + 1\right)$</li>
+                    <li>Simplify the right: $\frac{(k+1)(k+2)}{2}$ — matches domino $k+1$.</li>
+                  </ul>
+                </li>
+              </ul>
+              <p style="margin-top:0.35rem;"><strong>Result:</strong> domino #1 fell and every $k$ knocks over $k+1$, so the formula holds for all $n \ge 1$.</p>
             </div>
           </div>
         </section>
@@ -258,12 +342,14 @@
           const hTotal = (v / maxV) * maxH;
           // Base a1 part
           svgEl(svg, 'rect', { x, y: baseY - hBase, width: bw, height: hBase, rx: 3, fill: 'var(--c1)', 'fill-opacity': 0.28, stroke: 'var(--c1)', 'stroke-width': 1.5 });
+          if (hBase >= 14) svgText(svg, x + bw / 2, baseY - hBase / 2 + 3.5, String(a1), { mono: true, size: 9, weight: 700, color: 'var(--c1)' });
           // Added i*d steps stacked on top
           if (i > 0 && d > 0) {
             for (let s = 0; s < i; s++) {
               const hs = (d / maxV) * maxH;
               const yTop = baseY - hBase - (s + 1) * hs;
               svgEl(svg, 'rect', { x, y: yTop, width: bw, height: hs, fill: 'var(--c2)', 'fill-opacity': 0.24, stroke: 'var(--c2)', 'stroke-width': 1.2 });
+              if (hs >= 14) svgText(svg, x + bw / 2, yTop + hs / 2 + 3.5, `+${d}`, { mono: true, size: 8.5, weight: 700, color: 'var(--c2)' });
             }
           }
           svgText(svg, x + bw / 2, baseY - hTotal - 6, String(v), { mono: true, size: 11, weight: 700, color: i === n - 1 ? 'var(--c2)' : 'var(--heading)' });
@@ -277,18 +363,19 @@
       render();
     })();
 
-    // 2. Geometric sequence bars
+    // 2. Geometric sequence bars (defaults to text example: a1=2, r=3, n=4 -> 2, 6, 18, 54)
     (function () {
       const svg = document.getElementById('svg-geom');
-      const rIn = document.getElementById('ge-r'), rV = document.getElementById('ge-r-val'), out = document.getElementById('ge-out');
+      const a1In = document.getElementById('ge-a1'), rIn = document.getElementById('ge-r'), nIn = document.getElementById('ge-n');
+      const a1V = document.getElementById('ge-a1-val'), rV = document.getElementById('ge-r-val'), nV = document.getElementById('ge-n-val'), out = document.getElementById('ge-out');
       function render() {
-        const r = parseFloat(rIn.value);
+        const a1 = parseInt(a1In.value, 10), r = parseFloat(rIn.value), n = parseInt(nIn.value, 10);
         svg.innerHTML = '';
-        const n = 7, vals = Array.from({ length: n }, (_, i) => Math.pow(r, i));
+        const vals = Array.from({ length: n }, (_, i) => a1 * Math.pow(r, i));
         const maxAbs = Math.max(...vals.map(Math.abs), 1);
         const zeroY = r < 0 ? 92 : 134;
         const maxH = r < 0 ? 64 : 104;
-        const bw = 42, gap = 18, x0 = 270 - (n * bw + (n - 1) * gap) / 2;
+        const bw = Math.min(54, (400 - (n - 1) * 18) / n), gap = 18, x0 = 270 - (n * bw + (n - 1) * gap) / 2;
 
         svgEl(svg, 'line', { x1: 40, y1: zeroY, x2: 500, y2: zeroY, stroke: 'var(--axis)', 'stroke-width': 1.5 });
         vals.forEach((v, i) => {
@@ -298,18 +385,21 @@
           const col = v >= 0 ? 'var(--c1)' : 'var(--c2)';
           svgEl(svg, 'rect', { x, y, width: bw, height: Math.max(h, 2), rx: 3, fill: col, 'fill-opacity': 0.28, stroke: col, 'stroke-width': 1.6 });
           const ly = v >= 0 ? y - 6 : y + h + 13;
-          svgText(svg, x + bw / 2, ly, v.toFixed(Math.abs(v) < 10 ? 2 : 1), { mono: true, size: 9.5, color: col, weight: 600 });
-          svgText(svg, x + bw / 2, r < 0 ? 156 : zeroY + 16, `r^${i}`, { mono: true, size: 10, color: 'var(--text-muted)' });
+          const lbl = Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 2 : 1);
+          svgText(svg, x + bw / 2, ly, lbl, { mono: true, size: 10.5, color: col, weight: 700 });
+          svgText(svg, x + bw / 2, r < 0 ? 156 : zeroY + 16, `a${i + 1}`, { mono: true, size: 10.5, color: 'var(--text-muted)' });
         });
 
-        rV.textContent = r.toFixed(1);
+        a1V.textContent = a1;
+        rV.textContent = Number.isInteger(r) ? String(r) : r.toFixed(1);
+        nV.textContent = n;
         if (Math.abs(r) < 0.05) out.textContent = 'collapses to 0';
         else if (r === 1) out.textContent = 'stays constant';
-        else if (r === -1) out.textContent = 'oscillates +1 / −1';
+        else if (r === -1) out.textContent = 'oscillates +/−';
         else if (Math.abs(r) < 1) out.textContent = r < 0 ? 'alternates & shrinks to 0' : 'shrinks toward 0';
-        else out.textContent = r < 0 ? 'alternates & blows up' : 'grows without bound';
+        else out.textContent = r < 0 ? `alternates & grows (×${r})` : `grows (×${r} each step)`;
       }
-      rIn.addEventListener('input', render);
+      [a1In, rIn, nIn].forEach(el => el.addEventListener('input', render));
       render();
     })();
 

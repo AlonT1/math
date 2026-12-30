@@ -54,4 +54,17 @@
       }
     }, 30);
   });
+
+  // Auto-reload on localhost only (never runs on GitHub Pages)
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+    let lastMod = null;
+    setInterval(async () => {
+      try {
+        const res = await fetch(location.href, { method: 'HEAD', cache: 'no-store' });
+        const mod = res.headers.get('Last-Modified');
+        if (lastMod && mod && mod !== lastMod) location.reload();
+        if (mod) lastMod = mod;
+      } catch (_) {}
+    }, 1000);
+  }
 })();

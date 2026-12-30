@@ -33,7 +33,9 @@
         <li><a href="#subtraction">3. Subtraction (−)</a></li>
         <li><a href="#multiplication">4. Multiplication (×)</a></li>
         <li><a href="#division">5. Division (÷) &amp; ÷ 0</a></li>
-        <li><a href="#equality">6. Equality (=)</a></li>
+        <li><a href="#exponents">6. Exponents (aⁿ)</a></li>
+        <li><a href="#equality">7. Equality (=)</a></li>
+        <li><a href="#geo-summary">8. Jump &amp; Scale Summary</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -86,6 +88,12 @@
               <p>In <strong>2 + 3 = 5</strong>: <strong>2</strong> and <strong>3</strong> are <em>addends</em> (operands), <strong>+</strong> is the <em>operator</em>, and <strong>5</strong> is the <em>sum</em>.</p>
             </div>
           </div>
+          <div class="block">
+            <div class="block-label">Geometric Intuition</div>
+            <div class="block-body">
+              <p>On a number line, <strong>+</strong> is a <strong>jump right</strong>. From <code>0</code>, <strong>+2</strong> jumps 2 units right to <code>2</code>; <strong>+3</strong> more lands at <code>5</code>.</p>
+            </div>
+          </div>
         </section>
 
         <!-- 3. Subtraction -->
@@ -96,6 +104,12 @@
             <div class="block-body">
               <p><strong>Subtract</strong> undoes addition — take away from the <strong>same unit</strong>.</p>
               <p>5 apples − 2 apples = 3 apples.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Geometric Intuition</div>
+            <div class="block-body">
+              <p>On a number line, <strong>−</strong> is a <strong>jump left</strong>. From <code>5</code>, <strong>−2</strong> jumps 2 units left to <code>3</code>.</p>
             </div>
           </div>
         </section>
@@ -112,6 +126,13 @@
                 <li>${\color{#dc2626}4} \times {\color{#2563eb}3} = {\color{#2563eb}3} + {\color{#2563eb}3} + {\color{#2563eb}3} + {\color{#2563eb}3} = 12$ &nbsp;<em>(${\color{#dc2626}4}$ groups of ${\color{#2563eb}3}$)</em></li>
                 <li>${\color{#2563eb}x} \times {\color{#dc2626}y} = \underbrace{{\color{#dc2626}y} + {\color{#dc2626}y} + \dots + {\color{#dc2626}y}}_{{\color{#2563eb}x}\text{ groups}} = \underbrace{{\color{#2563eb}x} + {\color{#2563eb}x} + \dots + {\color{#2563eb}x}}_{{\color{#dc2626}y}\text{ groups}} = {\color{#dc2626}y} \times {\color{#2563eb}x}$</li>
               </ul>
+              <p style="margin-top:0.45rem; font-size:0.9rem; color:var(--text-muted);">In geometry, multiplying scales a length (e.g., $2\times$ stretches a length to twice its size).</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Geometric Intuition</div>
+            <div class="block-body">
+              <p><strong>×</strong> <strong>scales (stretches)</strong> the arrow from <code>0</code>. For <strong>2 × 3</strong>, take the arrow <code>0 → 2</code> and stretch it to 3× its length → lands at <code>6</code>.</p>
             </div>
           </div>
           <div class="block">
@@ -158,16 +179,76 @@
               <p><strong>$a \ge 0$ divided by $0$:</strong> $a$ items and 0 boxes — no answer.</p>
             </div>
           </div>
+          <div class="block">
+            <div class="block-label">Geometric Intuition</div>
+            <div class="block-body">
+              <p><strong>÷</strong> <strong>shrinks</strong> the arrow from <code>0</code>. For <strong>6 ÷ 3</strong>, cut the arrow <code>0 → 6</code> into 3 equal parts → lands at <code>2</code>.</p>
+            </div>
+          </div>
         </section>
 
-        <!-- 6. Equality -->
+        <!-- 6. Exponents -->
+        <section class="topic" id="exponents">
+          <h2 class="topic-title"><span class="num">06</span> Exponents ($a^n$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>${\color{#2563eb}a}^{\color{#dc2626}n} = \underbrace{{\color{#2563eb}a} \times {\color{#2563eb}a} \times \dots \times {\color{#2563eb}a}}_{{\color{#dc2626}n}\text{ times}}$</p>
+              <ul>
+                <li>${\color{#2563eb}a}$ (<em>base</em>): the number being multiplied.</li>
+                <li>${\color{#dc2626}n}$ (<em>exponent</em> / <em>power</em>): how many times ${\color{#2563eb}a}$ appears.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <ul>
+                <li>Repeated <strong>addition</strong> → multiplication: $2 + 2 + 2 = {\color{#dc2626}3} \times {\color{#2563eb}2} = 6$.</li>
+                <li>Repeated <strong>multiplication</strong> → exponent: $2 \times 2 \times 2 = {\color{#2563eb}2}^{\color{#dc2626}3} = 8$.</li>
+                <li>${\color{#2563eb}a}^{\color{#dc2626}0} = 1$ (for ${\color{#2563eb}a} \ne 0$): zero multiplications leaves $1$, the neutral start for multiplication.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Geometric Intuition</div>
+            <div class="block-body">
+              <p><strong>$a^n$</strong> <strong>repeats the scaling</strong> $n$ times, starting from <code>1</code>. For <strong>$2^3$</strong>: start at <code>0 → 1</code>, stretch by 2× → <code>2</code>, stretch by 2× → <code>4</code>, stretch by 2× → <code>8</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Equality -->
         <section class="topic" id="equality">
-          <h2 class="topic-title"><span class="num">06</span> Equality (=)</h2>
+          <h2 class="topic-title"><span class="num">07</span> Equality (=)</h2>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
               <p><strong>=</strong> is a balanced scale: both sides hold the exact same amount.</p>
               <p>To keep the scale balanced, whatever you do to one side, do to the other.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Jump & Scale Summary -->
+        <section class="topic" id="geo-summary">
+          <h2 class="topic-title"><span class="num">08</span> Jump &amp; Scale Summary</h2>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <figure class="diagram">
+                <svg id="svg-geo-sum" viewBox="0 0 540 130" aria-label="Operations as jumps and scaling on a number line"></svg>
+                <div class="controls">
+                  <button class="toggle geo-op" data-op="add" type="button">+</button>
+                  <button class="toggle geo-op" data-op="sub" type="button">−</button>
+                  <button class="toggle geo-op" data-op="mul" type="button">×</button>
+                  <button class="toggle geo-op" data-op="div" type="button">÷</button>
+                  <button class="toggle geo-op" data-op="exp" type="button">aᵇ</button>
+                  <label><strong>a =</strong> <input type="range" id="geo-a" min="1" max="6" step="1" value="2" /><span class="readout" id="geo-a-val">2</span></label>
+                  <label><strong>b =</strong> <input type="range" id="geo-b" min="1" max="4" step="1" value="3" /><span class="readout" id="geo-b-val">3</span></label>
+                  <span class="readout" id="geo-out">2 + 3 = 5</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -309,6 +390,122 @@
         }
         out.textContent = `${a} ÷ ${b} = ${labelEach} items per box`;
       }
+      aIn.addEventListener('input', render);
+      bIn.addEventListener('input', render);
+      render();
+    })();
+
+    // Jump & Scale Summary number line (interactive with sliders)
+    (function () {
+      const svg = document.getElementById('svg-geo-sum');
+      const out = document.getElementById('geo-out');
+      const aIn = document.getElementById('geo-a'), bIn = document.getElementById('geo-b');
+      const aV = document.getElementById('geo-a-val'), bV = document.getElementById('geo-b-val');
+      const btns = Array.from(document.querySelectorAll('.geo-op'));
+      let curOp = 'add';
+
+      function build(op, a, b) {
+        if (op === 'add') {
+          const res = a + b;
+          return {
+            min: 0, max: Math.max(6, res),
+            label: `${a} + ${b} = ${res} — jump right by ${b}`,
+            segs: [
+              { from: 0, to: a, color: 'var(--c1)', text: `${a}` },
+              { from: a, to: res, color: 'var(--c2)', text: `+${b}` }
+            ]
+          };
+        }
+        if (op === 'sub') {
+          const res = a - b;
+          return {
+            min: Math.min(0, res), max: Math.max(6, a),
+            label: `${a} − ${b} = ${res} — jump left by ${b}`,
+            segs: [
+              { from: 0, to: a, color: 'var(--c1)', text: `${a}` },
+              { from: a, to: res, color: 'var(--c2)', text: `−${b}`, yOff: -24 }
+            ]
+          };
+        }
+        if (op === 'mul') {
+          const res = a * b;
+          return {
+            min: 0, max: Math.max(6, res),
+            label: `${a} × ${b} = ${res} — stretch 0→${a} by ${b}×`,
+            segs: [
+              { from: 0, to: a, color: 'var(--c1)', text: `${a}` },
+              { from: 0, to: res, color: 'var(--c2)', text: `×${b} → ${res}`, yOff: -24 }
+            ]
+          };
+        }
+        if (op === 'div') {
+          const res = +(a / b).toFixed(2);
+          return {
+            min: 0, max: Math.max(6, a),
+            label: `${a} ÷ ${b} = ${res} — shrink 0→${a} into ${b} parts`,
+            segs: [
+              { from: 0, to: a, color: 'var(--c1)', text: `${a}`, yOff: -24 },
+              { from: 0, to: a / b, color: 'var(--c2)', text: `÷${b} → ${res}` }
+            ]
+          };
+        }
+        const res = Math.pow(a, b);
+        const segs = [{ from: 0, to: 1, color: 'var(--c1)', text: '1' }];
+        let cur = 1;
+        for (let i = 0; i < b; i++) {
+          const next = cur * a;
+          segs.push({ from: cur, to: next, color: 'var(--c2)', text: `×${a}` });
+          cur = next;
+        }
+        return {
+          min: 0, max: Math.max(4, res),
+          label: `${a}^${b} = ${res} — scale 0→1 by ${a}× (${b} times)`,
+          segs
+        };
+      }
+
+      function render() {
+        const a = parseInt(aIn.value, 10), b = parseInt(bIn.value, 10);
+        aV.textContent = a; bV.textContent = b;
+        const spec = build(curOp, a, b);
+        svg.innerHTML = '';
+        out.textContent = spec.label;
+        btns.forEach(btn => btn.classList.toggle('active', btn.dataset.op === curOp));
+
+        const x0 = 40, x1 = 500, y = 92;
+        const span = Math.max(1, spec.max - spec.min);
+        const px = (v) => x0 + ((v - spec.min) / span) * (x1 - x0);
+
+        svgEl(svg, 'line', { x1: x0 - 12, y1: y, x2: x1 + 12, y2: y, stroke: 'var(--axis)', 'stroke-width': 2 });
+        const step = span > 64 ? Math.ceil(span / 8) : (span > 24 ? 4 : (span > 12 ? 2 : 1));
+        for (let i = spec.min; i <= spec.max; i += step) {
+          const x = px(i);
+          svgEl(svg, 'line', { x1: x, y1: y - 5, x2: x, y2: y + 5, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+          svgText(svg, x, y + 20, `${i}`, { size: 11, color: 'var(--text-muted)', mono: true });
+        }
+        if (spec.min < 0 && spec.max > 0) {
+          const zx = px(0);
+          svgEl(svg, 'line', { x1: zx, y1: y - 9, x2: zx, y2: y + 9, stroke: 'var(--heading)', 'stroke-width': 2 });
+        }
+
+        spec.segs.forEach((seg) => {
+          const sx = px(seg.from), ex = px(seg.to);
+          const ay = y - 18 + (seg.yOff || 0);
+          svgEl(svg, 'line', { x1: sx, y1: ay, x2: ex, y2: ay, stroke: seg.color, 'stroke-width': 3, 'stroke-linecap': 'round' });
+          if (Math.abs(ex - sx) > 4) {
+            const dir = ex >= sx ? 1 : -1;
+            svgEl(svg, 'polygon', {
+              points: `${ex},${ay} ${ex - dir * 8},${ay - 4.5} ${ex - dir * 8},${ay + 4.5}`,
+              fill: seg.color
+            });
+          }
+          if (Math.abs(ex - sx) > 16) {
+            svgText(svg, (sx + ex) / 2, ay - 9, seg.text, { size: 11, weight: 700, color: seg.color, mono: true });
+          }
+        });
+      }
+
+      btns.forEach(btn => btn.addEventListener('click', () => { curOp = btn.dataset.op; render(); }));
       aIn.addEventListener('input', render);
       bIn.addEventListener('input', render);
       render();
