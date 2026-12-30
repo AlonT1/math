@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,8 @@
       <h2>16 · Determinants &amp; Inverses</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#det">1. Determinant (Volume Scaling)</a></li>
-        <li><a href="#props">2. Key Properties</a></li>
+        <li><a href="#det">1. Determinant (Signed Area/Volume)</a></li>
+        <li><a href="#cofactor">2. 3×3 Expansion &amp; Properties</a></li>
         <li><a href="#inv">3. Matrix Inverse (A⁻¹)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
@@ -42,34 +45,44 @@
             <span class="badge badge-muted">Alg 1M</span>
           </div>
           <h1>Determinants &amp; Inverses</h1>
-          <p class="subtitle">How much a matrix scales area/volume — and when you can undo it.</p>
+          <p class="subtitle">The exact factor by which a matrix stretches area or volume — and the exact switch that decides if you can undo it.</p>
         </header>
 
         <section class="topic" id="det">
-          <h2 class="topic-title"><span class="num">01</span> Determinant (Volume Scaling)</h2>
+          <h2 class="topic-title"><span class="num">01</span> Determinant (Signed Area / Volume)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$</p>
+              <p>$\det\begin{pmatrix} {\color{#2563eb}a} & {\color{#dc2626}b} \\ {\color{#dc2626}c} & {\color{#2563eb}d} \end{pmatrix} = {\color{#2563eb}ad} - {\color{#dc2626}bc}$</p>
               <ul>
-                <li><strong>Geometric meaning:</strong> signed <strong>area</strong> (2D) or <strong>volume</strong> (3D) scaling factor of the transformation $A$.</li>
-                <li>$\det(A) = 0$: space collapses into a flat line/plane (loses a dimension → <strong>cannot undo</strong>).</li>
-                <li>$\det(A) &lt; 0$: orientation flips (mirror reflection).</li>
+                <li><strong>Geometric meaning:</strong> signed <strong>area</strong> (2D) or <strong>volume</strong> (3D) scaling factor applied to the unit square/cube.</li>
+                <li>$\det(A) = 0$: flattens space to a line or plane (loses a dimension → <strong>not invertible</strong>).</li>
+                <li>$\det(A) &lt; 0$: flips orientation (like a mirror reflection).</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-det" viewBox="0 0 540 190" aria-label="Unit square transformed to parallelogram with signed area det(A)"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="dt-a" min="-2" max="3" step="0.5" value="2" /><span class="readout" id="dt-a-val">2</span></label>
+                  <label><strong>b =</strong> <input type="range" id="dt-b" min="-2" max="2" step="0.5" value="1" /><span class="readout" id="dt-b-val">1</span></label>
+                  <label><strong>d =</strong> <input type="range" id="dt-d" min="-1" max="3" step="0.5" value="1.5" /><span class="readout" id="dt-d-val">1.5</span></label>
+                  <span class="readout" id="dt-out">det = 3.0</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="props">
-          <h2 class="topic-title"><span class="num">02</span> Key Properties</h2>
+        <section class="topic" id="cofactor">
+          <h2 class="topic-title"><span class="num">02</span> $n \times n$ Rules &amp; Key Properties</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>$\det(AB) = \det(A)\det(B)$</li>
-                <li>$\det(A^T) = \det(A)$</li>
-                <li>$\det(A^{-1}) = 1 / \det(A)$</li>
-                <li>Swapping two rows flips the sign of $\det(A)$.</li>
+                <li><strong>Row-swap:</strong> flips the sign of $\det(A)$.</li>
+                <li><strong>Scale one row by $k$:</strong> multiplies $\det(A)$ by $k$ (so $\det(kA) = k^n \det(A)$ for $n \times n$).</li>
+                <li><strong>Add multiple of row $j$ to row $i$:</strong> $\det(A)$ is <strong>unchanged</strong> (shearing preserves area!).</li>
+                <li><strong>Triangular matrix:</strong> $\det(A)$ = product of diagonal entries.</li>
+                <li><strong>Product &amp; transpose:</strong> $\det(AB) = \det(A)\det(B)$ · $\det(A^T) = \det(A)$ · $\det(A^{-1}) = 1/\det(A)$.</li>
               </ul>
             </div>
           </div>
@@ -80,10 +93,13 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$A A^{-1} = A^{-1} A = I$ &nbsp;<em>(exists $\iff \det(A) \ne 0$)</em></p>
-              <p>For a $2 \times 2$ matrix:</p>
-              <p>$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$</p>
-              <p>Rule: $(AB)^{-1} = B^{-1} A^{-1}$ (undo in reverse order).</p>
+              <p>$A A^{-1} = A^{-1} A = I$ &nbsp;<em>(exists $\iff \det(A) \ne 0 \iff \text{rank}(A) = n$)</em></p>
+              <p><strong>$2 \times 2$ formula:</strong> $\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ &nbsp;<em>(swap diagonal, negate off-diagonal, divide by $\det$)</em>.</p>
+              <ul>
+                <li><strong>Given:</strong> $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ → $\det = 2 - 1 = 1$, so $A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. Check: $A A^{-1} = I$.</li>
+                <li><strong>General method (Gauss–Jordan):</strong> row-reduce $[A \mid I] \longrightarrow [I \mid A^{-1}]$.</li>
+                <li><strong>Reverse rule:</strong> $(AB)^{-1} = B^{-1} A^{-1}$.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -106,5 +122,35 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-det');
+      const aIn = document.getElementById('dt-a'), bIn = document.getElementById('dt-b'), dIn = document.getElementById('dt-d');
+      const aV = document.getElementById('dt-a-val'), bV = document.getElementById('dt-b-val'), dV = document.getElementById('dt-d-val'), out = document.getElementById('dt-out');
+      function render() {
+        const a = +aIn.value, b = +bIn.value, c = 0, d = +dIn.value;
+        const det = a * d - b * c;
+        aV.textContent = a; bV.textContent = b; dV.textContent = d;
+        out.textContent = `det = ${det.toFixed(1)}${det === 0 ? ' (collapsed!)' : (det < 0 ? ' (flipped!)' : '')}`;
+        svg.innerHTML = '';
+        const ox = 200, oy = 132, S = 38;
+        const px = x => ox + x * S, py = y => oy - y * S;
+        svgEl(svg, 'line', { x1: 60, y1: oy, x2: 490, y2: oy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'line', { x1: ox, y1: 14, x2: ox, y2: 176, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        // Dashed unit square
+        svgEl(svg, 'rect', { x: px(0), y: py(1), width: S, height: S, fill: 'none', stroke: 'var(--text-muted)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
+        // Transformed parallelogram (columns (a,c) and (b,d))
+        const pts = `${px(0)},${py(0)} ${px(a)},${py(c)} ${px(a + b)},${py(c + d)} ${px(b)},${py(d)}`;
+        const col = det >= 0 ? 'var(--c1)' : 'var(--c2)';
+        svgEl(svg, 'polygon', { points: pts, fill: col, 'fill-opacity': 0.22, stroke: col, 'stroke-width': 2.2 });
+        svgEl(svg, 'line', { x1: px(0), y1: py(0), x2: px(a), y2: py(c), stroke: 'var(--c1)', 'stroke-width': 3 });
+        svgEl(svg, 'line', { x1: px(0), y1: py(0), x2: px(b), y2: py(d), stroke: 'var(--c2)', 'stroke-width': 3 });
+      }
+      [aIn, bIn, dIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+  </script>
 </body>
 </html>

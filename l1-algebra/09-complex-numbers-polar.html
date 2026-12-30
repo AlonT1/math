@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -26,9 +29,10 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#def">1. Definition (i² = −1)</a></li>
-        <li><a href="#conjugate">2. Conjugate &amp; Modulus</a></li>
-        <li><a href="#polar">3. Polar Form &amp; Multiplication</a></li>
-        <li><a href="#demoivre">4. De Moivre &amp; Roots</a></li>
+        <li><a href="#ops">2. Arithmetic &amp; Division</a></li>
+        <li><a href="#conjugate">3. Conjugate &amp; Modulus</a></li>
+        <li><a href="#polar">4. Polar Form &amp; Multiplication</a></li>
+        <li><a href="#demoivre">5. De Moivre &amp; nth Roots</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -45,7 +49,7 @@
             <span class="badge badge-muted">Prep Ch. 11 · Alg 1M #05–08</span>
           </div>
           <h1>Complex Numbers &amp; Polar Form</h1>
-          <p class="subtitle">Extending the number line into a 2D plane where multiplication rotates and scales.</p>
+          <p class="subtitle">Extending the number line into a 2D plane where multiplication scales lengths and adds angles.</p>
         </header>
 
         <section class="topic" id="def">
@@ -53,52 +57,85 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$z = {\color{#2563eb}a} + {\color{#dc2626}b}i$, where $i^2 = -1$.</p>
+              <p>$z = {\color{#2563eb}a} + {\color{#dc2626}b}i$, where $a, b \in \mathbb{R}$ and $i^2 = -1$.</p>
               <ul>
-                <li>${\color{#2563eb}a} = \text{Re}(z)$: real part (horizontal axis).</li>
-                <li>${\color{#dc2626}b} = \text{Im}(z)$: imaginary part (vertical axis).</li>
-                <li><strong>Given:</strong> $(2 + 3i) + (1 - i) = 3 + 2i$ (add real parts, add imaginary parts).</li>
+                <li>${\color{#2563eb}a} = \text{Re}(z)$ (<em>real part</em>): horizontal coordinate.</li>
+                <li>${\color{#dc2626}b} = \text{Im}(z)$ (<em>imaginary part</em>): vertical coordinate (a real number — $b$, not $bi$).</li>
+                <li><strong>Why invent $i$?</strong> So $x^2 + 1 = 0$ has solutions ($x = \pm i$). Now every degree-$n$ polynomial has $n$ roots!</li>
+                <li><strong>Complex plane (Argand diagram):</strong> plots $a + bi$ as the point $(a, b)$.</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Gerolamo Cardano (1545) first met $\sqrt{-1}$ solving cubics; Gauss popularized the 2D complex plane.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="ops">
+          <h2 class="topic-title"><span class="num">02</span> Arithmetic &amp; Division</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $z_1 = 2 + 3i$, $z_2 = 1 - i$.</p>
+              <ul>
+                <li><strong>Add:</strong> $(2 + 3i) + (1 - i) = (2 + 1) + (3 - 1)i = 3 + 2i$.</li>
+                <li><strong>Multiply (FOIL + replace $i^2 = -1$):</strong>
+                  $(2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2 = 2 + i + 3 = 5 + i$.</li>
+                <li><strong>Divide (multiply top &amp; bottom by conjugate $\overline{z_2}$ to make the bottom real):</strong>
+                  $\dfrac{2 + 3i}{1 - i} \cdot \dfrac{1 + i}{1 + i} = \dfrac{2 + 2i + 3i + 3i^2}{1^2 + 1^2} = \dfrac{-1 + 5i}{2} = -\frac{1}{2} + \frac{5}{2}i$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="conjugate">
-          <h2 class="topic-title"><span class="num">02</span> Conjugate &amp; Modulus</h2>
+          <h2 class="topic-title"><span class="num">03</span> Conjugate &amp; Modulus</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Conjugate:</strong> $\bar{z} = {\color{#2563eb}a} - {\color{#dc2626}b}i$ (reflect across the real axis).</li>
-                <li><strong>Modulus (length):</strong> $|z| = \sqrt{{\color{#2563eb}a}^2 + {\color{#dc2626}b}^2}$ (distance from $(0,0)$).</li>
-                <li>$z \cdot \bar{z} = |z|^2 = a^2 + b^2$ (always real and $\ge 0$).</li>
+                <li><strong>Conjugate:</strong> $\bar{z} = {\color{#2563eb}a} - {\color{#dc2626}b}i$ (mirror reflection across the real axis).</li>
+                <li><strong>Modulus (length):</strong> $|z| = \sqrt{{\color{#2563eb}a}^2 + {\color{#dc2626}b}^2}$ (distance from $(0, 0)$).</li>
+                <li><strong>Key identity:</strong> $z \cdot \bar{z} = a^2 + b^2 = |z|^2$ (always real and $\ge 0$).</li>
+                <li><strong>Given:</strong> $z = 3 + 4i$ → $\bar{z} = 3 - 4i$, $|z| = \sqrt{9 + 16} = 5$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="polar">
-          <h2 class="topic-title"><span class="num">03</span> Polar Form &amp; Multiplication</h2>
+          <h2 class="topic-title"><span class="num">04</span> Polar Form &amp; Multiplication</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$ &nbsp;<em>($r = |z|$, $\theta$ = angle)</em></p>
+              <p>$z = {\color{#2563eb}r}\big(\cos{\color{#dc2626}\theta} + i\sin{\color{#dc2626}\theta}\big) = {\color{#2563eb}r}e^{i{\color{#dc2626}\theta}}$ &nbsp;<em>(${\color{#2563eb}r} = |z|$ length, ${\color{#dc2626}\theta} = \arg(z)$ angle)</em></p>
               <ul>
-                <li><strong>Geometric meaning:</strong> multiplying $z_1 \cdot z_2$ <strong>multiplies the lengths</strong> ($r_1 r_2$) and <strong>adds the angles</strong> ($\theta_1 + \theta_2$).</li>
-                <li>Multiplying by $i$ rotates any point by $90°$ counterclockwise (so $i \cdot i$ rotates $180°$: $1 \to -1$).</li>
+                <li><strong>Multiplication = scale + rotate:</strong>
+                  $({\color{#2563eb}r_1} e^{i{\color{#dc2626}\theta_1}})({\color{#2563eb}r_2} e^{i{\color{#dc2626}\theta_2}}) = {\color{#2563eb}r_1 r_2}\,e^{i({\color{#dc2626}\theta_1 + \theta_2})}$.</li>
+                <li><strong>Why $i^2 = -1$ makes total sense:</strong> $i$ has length $1$ and angle $90°$. Multiplying by $i$ rotates $90°$ counterclockwise, so $i \cdot i$ rotates $180°$: $1 \to -1$.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-complex" viewBox="0 0 540 210" aria-label="Complex multiplication as rotate and scale"></svg>
+                <div class="controls">
+                  <label><strong>rotate θ₂ =</strong> <input type="range" id="cx-ang" min="0" max="360" step="15" value="90" /><span class="readout" id="cx-ang-val">90°</span></label>
+                  <label><strong>scale r₂ =</strong> <input type="range" id="cx-r" min="0.5" max="2" step="0.25" value="1" /><span class="readout" id="cx-r-val">1</span></label>
+                  <span class="readout" id="cx-out">z·w rotates by 90°, ×1</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="demoivre">
-          <h2 class="topic-title"><span class="num">04</span> De Moivre &amp; Roots</h2>
+          <h2 class="topic-title"><span class="num">05</span> De Moivre &amp; $n$-th Roots</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\big(r e^{i\theta}\big)^n = r^n e^{in\theta}$ — raise the length to $n$, multiply the angle by $n$.</p>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Abraham de Moivre (1722) proved this link between powers and rotations.</p>
-              <p><strong>$n$-th roots:</strong> $z^n = w$ has exactly $n$ evenly spaced roots around a circle of radius $|w|^{1/n}$.</p>
+              <p><strong>De Moivre's Theorem:</strong> $\big(r e^{i\theta}\big)^n = r^n e^{in\theta}$ — raise length to $n$, multiply angle by $n$.</p>
+              <p><strong>$n$-th roots of $w = R e^{i\phi}$:</strong> $z_k = R^{1/n}\,e^{i(\phi + 2\pi k)/n}$ for $k = 0, 1, \dots, n - 1$.</p>
+              <ul>
+                <li>Always produces $n$ evenly spaced points around a circle of radius $R^{1/n}$ (forming a regular $n$-gon).</li>
+                <li><strong>Given:</strong> roots of $z^4 = 1$ ($R = 1, \phi = 0$) → angles $0°, 90°, 180°, 270°$ → $\{1, i, -1, -i\}$.</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Abraham de Moivre (1722) proved this link between powers and rotations.</p>
             </div>
           </div>
         </section>
@@ -108,7 +145,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#05–08)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#05–08: Complex Numbers &amp; Polar Form)</a>
             </div>
           </div>
         </section>
@@ -121,5 +158,47 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10.5, 'font-weight': opts.weight || 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-complex');
+      const angIn = document.getElementById('cx-ang'), rIn = document.getElementById('cx-r');
+      const angV = document.getElementById('cx-ang-val'), rV = document.getElementById('cx-r-val'), out = document.getElementById('cx-out');
+      function render() {
+        const d2 = +angIn.value, r2 = +rIn.value;
+        angV.textContent = `${d2}°`; rV.textContent = r2;
+        out.textContent = `z·w rotates by +${d2}°, scales ×${r2}`;
+        svg.innerHTML = '';
+        const cx = 270, cy = 108, S = 38;
+        svgEl(svg, 'line', { x1: 90, y1: cy, x2: 450, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+        svgEl(svg, 'line', { x1: cx, y1: 14, x2: cx, y2: 196, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+        svgText(svg, 456, cy + 4, 'Re', { size: 10, color: 'var(--text-muted)', anchor: 'start' });
+        svgText(svg, cx + 10, 20, 'Im', { size: 10, color: 'var(--text-muted)', anchor: 'start' });
+        // Starting z = 1.2 + 0.6i
+        const zx = 1.2, zy = 0.6;
+        const a2 = (d2 * Math.PI) / 180;
+        const wx = r2 * (zx * Math.cos(a2) - zy * Math.sin(a2));
+        const wy = r2 * (zx * Math.sin(a2) + zy * Math.cos(a2));
+        // Unit-ish guide circle for z
+        const r1 = Math.hypot(zx, zy);
+        svgEl(svg, 'circle', { cx, cy, r: r1 * S, fill: 'none', stroke: 'var(--grid)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' });
+        // Draw z
+        svgEl(svg, 'line', { x1: cx, y1: cy, x2: cx + zx * S, y2: cy - zy * S, stroke: 'var(--c1)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+        svgEl(svg, 'circle', { cx: cx + zx * S, cy: cy - zy * S, r: 5, fill: 'var(--c1)' });
+        svgText(svg, cx + zx * S + 8, cy - zy * S - 6, 'z', { color: 'var(--c1)', anchor: 'start' });
+        // Draw z*w
+        svgEl(svg, 'line', { x1: cx, y1: cy, x2: cx + wx * S, y2: cy - wy * S, stroke: 'var(--c2)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+        svgEl(svg, 'circle', { cx: cx + wx * S, cy: cy - wy * S, r: 5, fill: 'var(--c2)' });
+        svgText(svg, cx + wx * S + (wx >= 0 ? 8 : -8), cy - wy * S - 6, `z·w`, { color: 'var(--c2)', anchor: wx >= 0 ? 'start' : 'end' });
+      }
+      [angIn, rIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+  </script>
 </body>
 </html>

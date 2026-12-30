@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>38 · ODE Integrators</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#euler">1. Explicit vs Implicit Euler</a></li>
+        <li><a href="#euler">1. Explicit, Symplectic &amp; Implicit Euler</a></li>
         <li><a href="#verlet">2. Verlet &amp; RK4</a></li>
+        <li><a href="#compare">3. Live Stability Comparison</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -37,18 +41,18 @@
         <header class="hero">
           <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
           <h1>ODE Integrators</h1>
-          <p class="subtitle">Stepping $\dot{x} = f(x, t)$ forward in time without blowing up energy.</p>
+          <p class="subtitle">Stepping $\dot{x} = f(x, t)$ forward in discrete steps $\Delta t$ — and why explicit Euler spirals out on springs.</p>
         </header>
 
         <section class="topic" id="euler">
-          <h2 class="topic-title"><span class="num">01</span> Explicit vs Implicit Euler</h2>
+          <h2 class="topic-title"><span class="num">01</span> Explicit, Symplectic &amp; Implicit Euler</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Explicit (forward) Euler:</strong> $x_{n+1} = x_n + \Delta t \cdot f(x_n)$ — simple, cheap, but adds energy and can explode for stiff systems.</li>
-                <li><strong>Implicit (backward) Euler:</strong> $x_{n+1} = x_n + \Delta t \cdot f(x_{n+1})$ — very stable, requires solving an equation each step.</li>
-                <li><strong>Symplectic Euler:</strong> update velocity first, then use the <em>new</em> velocity to update position (conserves energy well).</li>
+                <li><strong>Explicit (forward) Euler:</strong> $x_{n+1} = x_n + \Delta t \cdot f(x_n)$ — uses the slope at the <em>start</em> of the step. Simple, $O(\Delta t)$, but injects fake energy into oscillators and explodes for stiff systems!</li>
+                <li><strong>Symplectic (semi-implicit) Euler:</strong> $v_{n+1} = v_n + \Delta t \cdot a(x_n)$, then $x_{n+1} = x_n + \Delta t \cdot v_{n+1}$ — just one line swapped, yet conserves energy bounds on springs &amp; orbits.</li>
+                <li><strong>Implicit (backward) Euler:</strong> $x_{n+1} = x_n + \Delta t \cdot f(x_{n+1})$ — unconditionally stable (damps stiff systems), requires solving an equation each step.</li>
               </ul>
             </div>
           </div>
@@ -60,9 +64,27 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Verlet:</strong> $x_{n+1} = 2x_n - x_{n-1} + a_n \Delta t^2$ (time-reversible, great for particles/cloth).</li>
-                <li><strong>RK4:</strong> samples 4 slopes across each step for high accuracy ($O(\Delta t^4)$ error).</li>
+                <li><strong>Verlet:</strong> $x_{n+1} = 2x_n - x_{n-1} + a(x_n)\Delta t^2$ — $O(\Delta t^2)$, time-reversible, ideal for particles and cloth.</li>
+                <li><strong>RK4 (Runge–Kutta 4):</strong> takes a weighted average of 4 slope samples ($k_1, k_2, k_3, k_4$) across each step → $O(\Delta t^4)$ accuracy:
+                  $x_{n+1} = x_n + \frac{\Delta t}{6}(k_1 + 2k_2 + 2k_3 + k_4)$.</li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="compare">
+          <h2 class="topic-title"><span class="num">03</span> Live Stability: Spring Oscillator ($\ddot{x} = -x$)</h2>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> start at $(x_0, v_0) = (1, 0)$ (true phase-space orbit is the dashed unit circle).</p>
+              <figure class="diagram">
+                <svg id="svg-ode" viewBox="0 0 540 190" aria-label="Phase space comparison of explicit vs symplectic Euler"></svg>
+                <div class="controls">
+                  <label><strong>step Δt =</strong> <input type="range" id="od-dt" min="0.05" max="0.45" step="0.05" value="0.25" /><span class="readout" id="od-dt-val">0.25</span></label>
+                  <span class="readout" id="od-out">Red: Explicit spirals out · Green: Symplectic stays bounded</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -75,5 +97,41 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-ode');
+      const dtIn = document.getElementById('od-dt'), dtV = document.getElementById('od-dt-val');
+      function render() {
+        const dt = +dtIn.value;
+        dtV.textContent = dt.toFixed(2);
+        svg.innerHTML = '';
+        const cx = 270, cy = 96, S = 44;
+        const px = x => cx + x * S, py = v => cy - v * S;
+        // Exact unit circle
+        svgEl(svg, 'circle', { cx, cy, r: S, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+        // Explicit Euler (24 steps)
+        let x = 1, v = 0, d1 = `M ${px(x)} ${py(v)}`;
+        for (let i = 0; i < 24; i++) {
+          const nx = x + dt * v, nv = v - dt * x;
+          x = nx; v = nv;
+          if (Math.hypot(x, v) > 4.5) break;
+          d1 += ` L ${px(x).toFixed(1)} ${py(v).toFixed(1)}`;
+        }
+        svgEl(svg, 'path', { d: d1, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.2 });
+        // Symplectic Euler (32 steps)
+        x = 1; v = 0; let d2 = `M ${px(x)} ${py(v)}`;
+        for (let i = 0; i < 32; i++) {
+          v = v - dt * x;
+          x = x + dt * v;
+          d2 += ` L ${px(x).toFixed(1)} ${py(v).toFixed(1)}`;
+        }
+        svgEl(svg, 'path', { d: d2, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 2.2 });
+      }
+      dtIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

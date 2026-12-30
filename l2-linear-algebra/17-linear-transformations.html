@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,8 +28,9 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#def">1. Linear Map Definition</a></li>
-        <li><a href="#matrix">2. Columns Are Where Basis Lands</a></li>
-        <li><a href="#ker-im">3. Kernel &amp; Image</a></li>
+        <li><a href="#matrix">2. Columns = Where Basis Lands</a></li>
+        <li><a href="#change">3. Change of Basis (P⁻¹AP)</a></li>
+        <li><a href="#ker-im">4. Kernel &amp; Image</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,7 +46,7 @@
             <span class="badge badge-muted">Alg 1M</span>
           </div>
           <h1>Linear Transformations</h1>
-          <p class="subtitle">Matrices as functions that keep grid lines parallel, evenly spaced, and pinned at the origin.</p>
+          <p class="subtitle">Functions that keep grid lines parallel, evenly spaced, and pinned at the origin — every single one is a matrix.</p>
         </header>
 
         <section class="topic" id="def">
@@ -50,40 +54,65 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$T: V \to W$ is <strong>linear</strong> if for all vectors $u, v$ and scalars $c$:</p>
+              <p>$T: V \to W$ is <strong>linear</strong> if for all $u, v \in V$ and scalars $c \in F$:</p>
               <ul>
-                <li>$T(u + v) = T(u) + T(v)$ (preserves addition).</li>
-                <li>$T(cu) = c \cdot T(u)$ (preserves scaling).</li>
+                <li><strong>Additivity:</strong> $T(u + v) = T(u) + T(v)$.</li>
+                <li><strong>Homogeneity:</strong> $T(cu) = c \cdot T(u)$.</li>
+                <li>Always satisfies $T(\mathbf{0}) = \mathbf{0}$ (the origin never moves).</li>
+                <li><strong>Examples:</strong> rotation, reflection, shear, scaling, projection, and differentiation $f \mapsto f'$!</li>
+                <li><strong>Non-example:</strong> translation $T(x) = x + (1, 0)$ (moves the origin — that's <em>affine</em>, not linear).</li>
               </ul>
-              <p>Always satisfies $T(0) = 0$.</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="matrix">
-          <h2 class="topic-title"><span class="num">02</span> Columns Are Where Basis Lands</h2>
+          <h2 class="topic-title"><span class="num">02</span> Columns Are Where the Basis Lands</h2>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>A matrix $A$ is completely determined by where it sends the basis vectors $e_1, e_2, \dots$:</p>
+              <p>Because $T(xe_1 + ye_2) = x\,T(e_1) + y\,T(e_2)$, knowing where the basis vectors land tells you where <strong>every</strong> vector lands!</p>
               <ul>
-                <li>Column 1 = $T(e_1)$ (where $(1, 0)$ lands).</li>
-                <li>Column 2 = $T(e_2)$ (where $(0, 1)$ lands).</li>
-                <li><strong>Change of basis:</strong> $A' = P^{-1} A P$ describes the exact same map in a new coordinate system.</li>
+                <li>Column 1 of $[T]$ = ${\color{#2563eb}T(e_1)}$ (where $(1, 0)$ lands).</li>
+                <li>Column 2 of $[T]$ = ${\color{#dc2626}T(e_2)}$ (where $(0, 1)$ lands).</li>
+                <li><strong>Given:</strong> counterclockwise rotation by angle $\theta$ sends $e_1 \to (\cos\theta, \sin\theta)$ and $e_2 \to (-\sin\theta, \cos\theta)$:
+                  $$R_\theta = \begin{pmatrix} {\color{#2563eb}\cos\theta} & {\color{#dc2626}-\sin\theta} \\ {\color{#2563eb}\sin\theta} & {\color{#dc2626}\cos\theta} \end{pmatrix}$$
+                </li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-rot" viewBox="0 0 540 190" aria-label="2D rotation transforming the grid"></svg>
+                <div class="controls">
+                  <label><strong>rotate θ =</strong> <input type="range" id="rt-ang" min="0" max="360" step="15" value="45" /><span class="readout" id="rt-ang-val">45°</span></label>
+                  <span class="readout" id="rt-out">T(e₁) = (0.71, 0.71)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="change">
+          <h2 class="topic-title"><span class="num">03</span> Change of Basis ($P^{-1} A P$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Two matrices $A$ and $B$ are <strong>similar</strong> if $B = P^{-1} A P$ for an invertible matrix $P$ (columns of $P$ = new basis vectors).</p>
+              <ul>
+                <li><strong>Read right-to-left:</strong> translate from new basis → standard ($P$), apply the map ($A$), translate back to new basis ($P^{-1}$).</li>
+                <li>Similar matrices share the same $\det$, $\text{tr}$, rank, and eigenvalues — they are the <em>exact same linear map</em> in different coordinates.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="ker-im">
-          <h2 class="topic-title"><span class="num">03</span> Kernel &amp; Image</h2>
+          <h2 class="topic-title"><span class="num">04</span> Kernel &amp; Image</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Kernel $\ker(T)$:</strong> all inputs squashed to $0$ ($T(v) = 0$).</li>
-                <li><strong>Image $\text{Im}(T)$:</strong> all outputs $T$ can actually reach.</li>
-                <li>$\dim(\ker T) + \dim(\text{Im}\, T) = \dim(V)$ (Rank–Nullity Theorem).</li>
+                <li><strong>Kernel $\ker(T) = \{v \in V : T(v) = \mathbf{0}\}$:</strong> everything squashed to zero ($T$ is injective $\iff \ker T = \{\mathbf{0}\}$).</li>
+                <li><strong>Image $\text{Im}(T) = \{T(v) : v \in V\}$:</strong> every output $T$ reaches ($T$ is surjective $\iff \text{Im}\,T = W$).</li>
+                <li><strong>Rank–Nullity:</strong> $\dim(\ker T) + \dim(\text{Im}\,T) = \dim(V)$.</li>
               </ul>
             </div>
           </div>
@@ -107,5 +136,35 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-rot');
+      const angIn = document.getElementById('rt-ang'), angV = document.getElementById('rt-ang-val'), out = document.getElementById('rt-out');
+      function render() {
+        const deg = +angIn.value, th = (deg * Math.PI) / 180;
+        const c = Math.cos(th), s = Math.sin(th);
+        angV.textContent = `${deg}°`;
+        out.textContent = `T(e₁) = (${c.toFixed(2)}, ${s.toFixed(2)})`;
+        svg.innerHTML = '';
+        const ox = 270, oy = 96, S = 52;
+        const px = x => ox + x * S, py = y => oy - y * S;
+        // Original faint square
+        svgEl(svg, 'rect', { x: px(0), y: py(1), width: S, height: S, fill: 'none', stroke: 'var(--grid)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' });
+        // Rotated square
+        const pts = `${px(0)},${py(0)} ${px(c)},${py(s)} ${px(c - s)},${py(s + c)} ${px(-s)},${py(c)}`;
+        svgEl(svg, 'polygon', { points: pts, fill: 'var(--accent-soft)', stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        // Rotated basis vectors
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: px(c), y2: py(s), stroke: 'var(--c1)', 'stroke-width': 3.2, 'stroke-linecap': 'round' });
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: px(-s), y2: py(c), stroke: 'var(--c2)', 'stroke-width': 3.2, 'stroke-linecap': 'round' });
+        svgEl(svg, 'circle', { cx: px(c), cy: py(s), r: 4.5, fill: 'var(--c1)' });
+        svgEl(svg, 'circle', { cx: px(-s), cy: py(c), r: 4.5, fill: 'var(--c2)' });
+        svgEl(svg, 'circle', { cx: ox, cy: oy, r: 3.5, fill: 'var(--heading)' });
+      }
+      angIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,9 +28,11 @@
       <h2>08 · Trigonometry</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#unit-circle">1. Unit Circle (cos &amp; sin)</a></li>
-        <li><a href="#radians">2. Radians</a></li>
-        <li><a href="#identities">3. Core Identities</a></li>
+        <li><a href="#unit-circle">1. Unit Circle (cos, sin, tan)</a></li>
+        <li><a href="#radians">2. Radians &amp; Special Angles</a></li>
+        <li><a href="#waves">3. Unrolling into Waves</a></li>
+        <li><a href="#identities">4. Core Identities</a></li>
+        <li><a href="#triangles">5. Law of Sines &amp; Cosines</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -44,22 +49,23 @@
             <span class="badge badge-muted">Prep Ch. 8</span>
           </div>
           <h1>Trigonometry</h1>
-          <p class="subtitle">A point spinning around a circle of radius 1 — its x and y coordinates are cos and sin.</p>
+          <p class="subtitle">A point spinning around a circle of radius 1 — its horizontal shadow is $\cos$, its vertical height is $\sin$, and unrolling time gives waves.</p>
         </header>
 
         <section class="topic" id="unit-circle">
-          <h2 class="topic-title"><span class="num">01</span> Unit Circle ($\cos$ &amp; $\sin$)</h2>
+          <h2 class="topic-title"><span class="num">01</span> Unit Circle ($\cos$, $\sin$, $\tan$)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>On a circle of radius $1$ centered at $(0, 0)$, at angle $\theta$ from the positive $x$-axis:</p>
+              <p>On a circle of radius $1$ centered at $(0, 0)$, rotate counterclockwise by angle $\theta$ from $(1, 0)$:</p>
               <ul>
-                <li>${\color{#2563eb}\cos(\theta)}$: the <strong>$x$-coordinate</strong> (horizontal).</li>
-                <li>${\color{#dc2626}\sin(\theta)}$: the <strong>$y$-coordinate</strong> (vertical).</li>
-                <li>$\tan(\theta) = \dfrac{{\color{#dc2626}\sin(\theta)}}{{\color{#2563eb}\cos(\theta)}}$ (the slope).</li>
+                <li>${\color{#2563eb}\cos(\theta)}$: the <strong>$x$-coordinate</strong> (horizontal position, always in $[-1, 1]$).</li>
+                <li>${\color{#dc2626}\sin(\theta)}$: the <strong>$y$-coordinate</strong> (vertical height, always in $[-1, 1]$).</li>
+                <li>${\color{#16a34a}\tan(\theta)} = \dfrac{{\color{#dc2626}\sin(\theta)}}{{\color{#2563eb}\cos(\theta)}}$: the <strong>slope</strong> of the radius line (undefined when $\cos\theta = 0$, i.e., $90°, 270°$).</li>
+                <li><strong>Right-triangle link:</strong> scale the triangle by hypotenuse $H$ → $\cos\theta = \frac{\text{adjacent}}{H}$, $\sin\theta = \frac{\text{opposite}}{H}$, $\tan\theta = \frac{\text{opposite}}{\text{adjacent}}$.</li>
               </ul>
               <figure class="diagram">
-                <svg id="svg-trig" viewBox="0 0 540 210" aria-label="Interactive unit circle showing cos and sin"></svg>
+                <svg id="svg-trig" viewBox="0 0 540 215" aria-label="Interactive unit circle synced with sine wave"></svg>
                 <div class="controls">
                   <label><strong>θ =</strong> <input type="range" id="tr-ang" min="0" max="360" step="5" value="45" /><span class="readout" id="tr-ang-val">45°</span></label>
                   <span class="readout" id="tr-out">cos = 0.71, sin = 0.71</span>
@@ -70,28 +76,67 @@
         </section>
 
         <section class="topic" id="radians">
-          <h2 class="topic-title"><span class="num">02</span> Radians</h2>
+          <h2 class="topic-title"><span class="num">02</span> Radians &amp; Special Angles</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>Angle in radians = <strong>arc length</strong> on the unit circle (full circle $= 2\pi$).</p>
+              <p>Angle in <strong>radians</strong> = <strong>arc length</strong> walked on the unit circle (full circumference $= 2\pi \cdot 1 = 2\pi$).</p>
               <ul>
-                <li>$180° = \pi$ rad · $90° = \pi/2$ · $60° = \pi/3$ · $45° = \pi/4$ · $30° = \pi/6$.</li>
+                <li>Conversion: $\text{rad} = \text{deg} \cdot \dfrac{\pi}{180}$.</li>
+                <li><strong>Key table (from 45–45–90 and 30–60–90 triangles):</strong>
+                  <table style="width:100%; border-collapse:collapse; margin-top:0.35rem; font-size:0.9rem;">
+                    <thead><tr style="border-bottom:1px solid var(--border); text-align:left;"><th style="padding:0.3rem;">Angle</th><th style="padding:0.3rem;">$0°$ ($0$)</th><th style="padding:0.3rem;">$30°$ ($\pi/6$)</th><th style="padding:0.3rem;">$45°$ ($\pi/4$)</th><th style="padding:0.3rem;">$60°$ ($\pi/3$)</th><th style="padding:0.3rem;">$90°$ ($\pi/2$)</th></tr></thead>
+                    <tbody>
+                      <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.3rem; color:var(--c2);">$\sin\theta$</td><td style="padding:0.3rem;">$0$</td><td style="padding:0.3rem;">$1/2$</td><td style="padding:0.3rem;">$\sqrt{2}/2$</td><td style="padding:0.3rem;">$\sqrt{3}/2$</td><td style="padding:0.3rem;">$1$</td></tr>
+                      <tr><td style="padding:0.3rem; color:var(--c1);">$\cos\theta$</td><td style="padding:0.3rem;">$1$</td><td style="padding:0.3rem;">$\sqrt{3}/2$</td><td style="padding:0.3rem;">$\sqrt{2}/2$</td><td style="padding:0.3rem;">$1/2$</td><td style="padding:0.3rem;">$0$</td></tr>
+                    </tbody>
+                  </table>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="waves">
+          <h2 class="topic-title"><span class="num">03</span> Unrolling into Waves</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>As the point keeps spinning past $360°$ ($2\pi$), ${\color{#2563eb}\cos\theta}$ and ${\color{#dc2626}\sin\theta}$ repeat every $2\pi$ (shown directly on the right half of the widget above).</p>
+              <ul>
+                <li><strong>Period:</strong> $2\pi$ for $\sin, \cos$; $\pi$ for $\tan$.</li>
+                <li><strong>Symmetry:</strong> $\cos(-\theta) = \cos\theta$ (even), $\sin(-\theta) = -\sin\theta$ (odd).</li>
+                <li><strong>Phase shift:</strong> $\sin(\theta + \pi/2) = \cos\theta$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="identities">
-          <h2 class="topic-title"><span class="num">03</span> Core Identities</h2>
+          <h2 class="topic-title"><span class="num">04</span> Core Identities</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Pythagorean:</strong> ${\color{#2563eb}\cos^2\theta} + {\color{#dc2626}\sin^2\theta} = 1$ &nbsp;<em>(Pythagoras on the unit circle)</em></li>
+                <li><strong>Pythagorean:</strong> ${\color{#2563eb}\cos^2\theta} + {\color{#dc2626}\sin^2\theta} = 1$ &nbsp;<em>(Pythagoras on the radius-$1$ triangle; divide by $\cos^2\theta$ to get $1 + \tan^2\theta = 1/\cos^2\theta$)</em></li>
                 <li><strong>Angle sum:</strong> $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$</li>
                 <li><strong>Angle sum:</strong> $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$</li>
-                <li><strong>Double angle:</strong> $\sin(2\theta) = 2\sin\theta\cos\theta$ · $\cos(2\theta) = \cos^2\theta - \sin^2\theta$</li>
+                <li><strong>Double angle (set $\alpha = \beta = \theta$):</strong> $\sin(2\theta) = 2\sin\theta\cos\theta$ · $\cos(2\theta) = \cos^2\theta - \sin^2\theta$</li>
+                <li><strong>Half-angle / power reduction:</strong> $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$ · $\sin^2\theta = \dfrac{1 - \cos 2\theta}{2}$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="triangles">
+          <h2 class="topic-title"><span class="num">05</span> Law of Sines &amp; Law of Cosines</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>For <strong>any</strong> triangle with sides $a, b, c$ opposite angles $\alpha, \beta, \gamma$:</p>
+              <ul>
+                <li><strong>Law of Sines:</strong> $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma} = 2R$ &nbsp;<em>($R$ = circumcircle radius)</em></li>
+                <li><strong>Law of Cosines:</strong> $c^2 = a^2 + b^2 - 2ab\cos\gamma$ &nbsp;<em>(generalizes Pythagoras: when $\gamma = 90°$, $\cos 90° = 0$)</em></li>
               </ul>
             </div>
           </div>
@@ -120,7 +165,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
     function svgText(p, x, y, text, opts = {}) {
-      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 11, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10.5, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
       t.textContent = text; return t;
     }
     (function () {
@@ -128,20 +173,38 @@
       const angIn = document.getElementById('tr-ang'), angV = document.getElementById('tr-ang-val'), out = document.getElementById('tr-out');
       function render() {
         const deg = +angIn.value, rad = (deg * Math.PI) / 180;
-        const cx = 270, cy = 105, R = 76;
+        const cx = 130, cy = 108, R = 72;
         const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
         angV.textContent = `${deg}°`;
-        out.textContent = `cos = ${Math.cos(rad).toFixed(2)}, sin = ${Math.sin(rad).toFixed(2)}`;
+        const cosV = Math.cos(rad), sinV = Math.sin(rad);
+        out.textContent = `cos = ${cosV.toFixed(2)}, sin = ${sinV.toFixed(2)}`;
         svg.innerHTML = '';
-        svgEl(svg, 'line', { x1: cx - R - 26, y1: cy, x2: cx + R + 26, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.4 });
-        svgEl(svg, 'line', { x1: cx, y1: cy - R - 20, x2: cx, y2: cy + R + 20, stroke: 'var(--axis)', 'stroke-width': 1.4 });
-        svgEl(svg, 'circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.8 });
+        // Left: unit circle
+        svgEl(svg, 'line', { x1: cx - R - 20, y1: cy, x2: cx + R + 20, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'line', { x1: cx, y1: cy - R - 20, x2: cx, y2: cy + R + 20, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.6 });
         svgEl(svg, 'line', { x1: cx, y1: cy, x2: px, y2: cy, stroke: 'var(--c1)', 'stroke-width': 3 });
         svgEl(svg, 'line', { x1: px, y1: cy, x2: px, y2: py, stroke: 'var(--c2)', 'stroke-width': 3 });
         svgEl(svg, 'line', { x1: cx, y1: cy, x2: px, y2: py, stroke: 'var(--heading)', 'stroke-width': 2.2 });
+        svgText(svg, (cx + px) / 2, cy + 15, 'cos', { color: 'var(--c1)', size: 9.5 });
+        // Right: unrolled sine wave
+        const wx0 = 250, wx1 = 505, ww = wx1 - wx0;
+        svgEl(svg, 'line', { x1: wx0, y1: cy, x2: wx1, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'line', { x1: wx0, y1: cy - R - 10, x2: wx0, y2: cy + R + 10, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        let wd = '';
+        for (let d = 0; d <= 360; d += 4) {
+          const x = wx0 + (d / 360) * ww, y = cy - R * Math.sin((d * Math.PI) / 180);
+          wd += (d === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+        svgEl(svg, 'path', { d: wd, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.2, 'stroke-opacity': 0.55 });
+        const wx = wx0 + (deg / 360) * ww;
+        // Projection connector
+        svgEl(svg, 'line', { x1: px, y1: py, x2: wx, y2: py, stroke: 'var(--c2)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' });
         svgEl(svg, 'circle', { cx: px, cy: py, r: 5, fill: 'var(--c2)' });
-        svgText(svg, (cx + px) / 2, cy + 16, 'cos', { color: 'var(--c1)' });
-        svgText(svg, px + (Math.cos(rad) >= 0 ? 18 : -18), (cy + py) / 2 + 4, 'sin', { color: 'var(--c2)' });
+        svgEl(svg, 'circle', { cx: wx, cy: py, r: 5, fill: 'var(--c2)' });
+        svgEl(svg, 'line', { x1: wx, y1: cy, x2: wx, y2: py, stroke: 'var(--c2)', 'stroke-width': 2.5 });
+        svgText(svg, wx0 + ww * 0.5, cy + R + 20, 'sin(θ)  0 → 2π', { color: 'var(--c2)', size: 10 });
+        svgText(svg, cx, cy + R + 20, 'unit circle', { color: 'var(--text-muted)', size: 10 });
       }
       angIn.addEventListener('input', render);
       render();

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>40 · Sparse Solvers</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#gs">1. Jacobi &amp; Gauss–Seidel</a></li>
-        <li><a href="#cg">2. Conjugate Gradient (CG)</a></li>
+        <li><a href="#why">1. Why Iterative Solvers?</a></li>
+        <li><a href="#gs">2. Jacobi &amp; Gauss–Seidel</a></li>
+        <li><a href="#cg">3. Conjugate Gradient (CG)</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -37,29 +41,44 @@
         <header class="hero">
           <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
           <h1>Sparse Linear Solvers</h1>
-          <p class="subtitle">Solving huge $Ax = b$ systems iteratively when most entries of $A$ are zero.</p>
+          <p class="subtitle">Solving million-variable $Ax = b$ systems iteratively when $99.9\%$ of the matrix is zero.</p>
         </header>
 
+        <section class="topic" id="why">
+          <h2 class="topic-title"><span class="num">01</span> Why Not Row Reduction / $A^{-1}$?</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>On a mesh or grid with $n$ nodes, each node only touches a few neighbors → $A$ is <strong>sparse</strong> (almost all zeros). Inverting $A$ destroys sparsity ("fill-in") and costs $O(n^3)$ — iterative solvers only multiply $A \cdot v$ in $O(n)$!</p>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="gs">
-          <h2 class="topic-title"><span class="num">01</span> Jacobi &amp; Gauss–Seidel</h2>
+          <h2 class="topic-title"><span class="num">02</span> Jacobi &amp; Gauss–Seidel</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
+              <p>Rewrite row $i$ of $Ax = b$ to isolate $x_i$: $x_i = \dfrac{1}{a_{ii}}\left(b_i - \sum_{j \ne i} a_{ij} x_j\right)$.</p>
               <ul>
-                <li><strong>Jacobi:</strong> solve row $i$ for $x_i$ using the <em>previous</em> iteration's values (easy to parallelize).</li>
-                <li><strong>Gauss–Seidel:</strong> same update, but immediately reuses each <em>newly computed</em> $x_i$ (converges faster).</li>
+                <li><strong>Jacobi:</strong> compute every new $x_i^{(k+1)}$ using only old values $x^{(k)}$ (trivial to run in parallel).</li>
+                <li><strong>Gauss–Seidel:</strong> immediately reuse each freshly updated $x_j^{(k+1)}$ for $j &lt; i$ (usually converges ~2× faster than Jacobi).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="cg">
-          <h2 class="topic-title"><span class="num">02</span> Conjugate Gradient (CG)</h2>
+          <h2 class="topic-title"><span class="num">03</span> Conjugate Gradient (CG)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>For symmetric positive definite (SPD) $A$, solving $Ax = b$ is the same as minimizing the bowl $f(x) = \frac{1}{2}x^T A x - b^T x$.</p>
-              <p>CG steps along $A$-orthogonal (<em>conjugate</em>) directions so it never undoes progress from earlier steps.</p>
+              <p>When $A$ is <strong>symmetric positive definite (SPD)</strong> (from <a href="../l2-linear-algebra/19-spectral-theorem-psd.html#psd">19 · PD</a>), solving $Ax = b$ is identical to finding the bottom of the quadratic bowl:</p>
+              <p>$\phi(x) = \frac{1}{2} x^T A x - b^T x \;\implies\; \nabla \phi(x) = Ax - b = \mathbf{0}$.</p>
+              <ul>
+                <li>Plain steepest descent zigzags across elongated bowls.</li>
+                <li><strong>CG</strong> picks $A$-orthogonal (<em>conjugate</em>) search directions ($p_i^T A p_j = 0$) so each step solves one full axis permanently — guaranteed exact answer in at most $n$ steps (and much faster with a preconditioner!).</li>
+              </ul>
             </div>
           </div>
         </section>

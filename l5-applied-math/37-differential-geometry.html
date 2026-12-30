@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>37 · Differential Geometry</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#curvature">1. Curvature</a></li>
-        <li><a href="#meshes">2. Discrete Triangle Meshes</a></li>
+        <li><a href="#curve">1. Curve Curvature &amp; Frenet Frame</a></li>
+        <li><a href="#surface">2. Surface Curvature (H &amp; K)</a></li>
+        <li><a href="#meshes">3. Discrete Triangle Meshes</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -37,32 +41,54 @@
         <header class="hero">
           <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
           <h1>Differential Geometry</h1>
-          <p class="subtitle">Measuring how sharply curves and surfaces bend — smoothly and on triangle meshes.</p>
+          <p class="subtitle">Measuring how sharply curves and surfaces bend — smoothly and on discrete triangle meshes.</p>
         </header>
 
-        <section class="topic" id="curvature">
-          <h2 class="topic-title"><span class="num">01</span> Curvature</h2>
+        <section class="topic" id="curve">
+          <h2 class="topic-title"><span class="num">01</span> Curve Curvature &amp; Osculating Circle</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
+              <p>$\kappa = \dfrac{1}{R} = \dfrac{\|r'(t) \times r''(t)\|}{\|r'(t)\|^3}$ &nbsp;<em>($R$ = radius of best-fitting tangent circle)</em></p>
               <ul>
-                <li><strong>Curve curvature $\kappa$:</strong> $\kappa = 1/R$ (reciprocal of the radius of the best-fitting osculating circle).</li>
-                <li><strong>Principal curvatures $\kappa_1, \kappa_2$:</strong> steepest and flattest bending directions on a surface.</li>
-                <li><strong>Mean curvature:</strong> $H = \frac{\kappa_1 + \kappa_2}{2}$ (drives soap films &amp; smoothing).</li>
-                <li><strong>Gaussian curvature:</strong> $K = \kappa_1 \cdot \kappa_2$ (positive = sphere/bowl, zero = cylinder/plane, negative = saddle).</li>
+                <li>Straight line ($R = \infty$): $\kappa = 0$.</li>
+                <li>Tight circle (small $R$, e.g. $R = 0.5$): high curvature $\kappa = 2$.</li>
+                <li><strong>Frenet frame $(T, N, B)$:</strong> unit tangent $T$, principal normal $N$ (points toward bend), binormal $B = T \times N$.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="meshes">
-          <h2 class="topic-title"><span class="num">02</span> Discrete Triangle Meshes</h2>
+        <section class="topic" id="surface">
+          <h2 class="topic-title"><span class="num">02</span> Surface Curvature ($H$ &amp; $K$)</h2>
           <div class="block">
-            <div class="block-label">Intuition</div>
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>At any point on a smooth surface, let ${\color{#2563eb}\kappa_1}$ (steepest bend) and ${\color{#dc2626}\kappa_2}$ (flattest bend) be the two perpendicular <strong>principal curvatures</strong>:</p>
+              <ul>
+                <li><strong>Mean curvature:</strong> $H = \dfrac{{\color{#2563eb}\kappa_1} + {\color{#dc2626}\kappa_2}}{2}$ (drives soap films &amp; mesh smoothing).</li>
+                <li><strong>Gaussian curvature:</strong> $K = {\color{#2563eb}\kappa_1} \cdot {\color{#dc2626}\kappa_2}$:
+                  <ul>
+                    <li>$K &gt; 0$: sphere / bowl ($\kappa_1, \kappa_2$ same sign).</li>
+                    <li>$K = 0$: plane or cylinder (at least one $\kappa = 0$ — rolls flat without stretching!).</li>
+                    <li>$K &lt; 0$: saddle (opposite signs).</li>
+                  </ul>
+                </li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Gauss's <em>Theorema Egregium</em> (1827): $K$ is intrinsic — an ant living on the surface can measure $K$ without ever leaving 2D!</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="meshes">
+          <h2 class="topic-title"><span class="num">03</span> Discrete Triangle Meshes</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Vertex angle defect:</strong> $K_i = 2\pi - \sum \theta_j$ (sum of angles around a flat vertex is $2\pi$; any missing angle is curvature).</li>
-                <li><strong>Euler characteristic:</strong> $V - E + F = 2$ for any closed sphere-like mesh.</li>
+                <li><strong>Angle defect (discrete Gaussian curvature):</strong> $K_i = 2\pi - \sum \theta_j$ around vertex $i$.</li>
+                <li><strong>Given (corner of a cube):</strong> 3 right-angle squares meet → $K_i = 2\pi - 3(\pi/2) = \pi/2$ (positive curvature!).</li>
+                <li><strong>Discrete Gauss–Bonnet:</strong> $\sum K_i = 2\pi \chi$, where $\chi = V - E + F$ (Euler characteristic $= 2$ for any closed sphere-like mesh).</li>
               </ul>
             </div>
           </div>

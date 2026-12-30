@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -30,6 +33,7 @@
         <li><a href="#transformations">3. Graph Transformations</a></li>
         <li><a href="#composition">4. Composition</a></li>
         <li><a href="#inverse">5. Inverse Functions</a></li>
+        <li><a href="#parity">6. Even &amp; Odd Symmetry</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -46,7 +50,7 @@
             <span class="badge badge-muted">Prep Ch. 4</span>
           </div>
           <h1>Functions &amp; Graphs</h1>
-          <p class="subtitle">A machine that turns every allowed input into exactly one output — and how its picture moves.</p>
+          <p class="subtitle">A rule that assigns every allowed input to exactly one output — plus how shifting, chaining, and reversing it works.</p>
         </header>
 
         <section class="topic" id="function">
@@ -56,10 +60,11 @@
             <div class="block-body">
               <p>$f: {\color{#2563eb}A} \to {\color{#dc2626}B}$, written ${\color{#dc2626}y} = f({\color{#2563eb}x})$.</p>
               <ul>
-                <li><strong>Inputs:</strong> ${\color{#2563eb}x}$ from set ${\color{#2563eb}A}$ (<em>domain</em>).</li>
-                <li><strong>Output:</strong> exactly <strong>one</strong> ${\color{#dc2626}y}$ in set ${\color{#dc2626}B}$ (<em>codomain</em>).</li>
-                <li><strong>Vertical line test:</strong> a graph is a function if every vertical line crosses it at most once.</li>
+                <li><strong>Inputs:</strong> ${\color{#2563eb}x} \in {\color{#2563eb}A}$ (<em>domain</em> — every allowed input).</li>
+                <li><strong>Output:</strong> <strong>exactly one</strong> ${\color{#dc2626}y} \in {\color{#dc2626}B}$ (<em>codomain</em> — target set).</li>
+                <li><strong>Vertical line test:</strong> a curve in the plane is a function $\iff$ every vertical line hits it at most once (otherwise one input $x$ would map to two outputs $y$).</li>
               </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Leonhard Euler (1734) introduced the notation $f(x)$.</p>
             </div>
           </div>
           <div class="block">
@@ -68,7 +73,7 @@
               <p><strong>Given:</strong> $f({\color{#2563eb}x}) = {\color{#2563eb}x}^2$.</p>
               <ul>
                 <li>Plug in ${\color{#2563eb}3}$ → $f({\color{#2563eb}3}) = {\color{#dc2626}9}$.</li>
-                <li>Plug in ${\color{#2563eb}-3}$ → $f({\color{#2563eb}-3}) = {\color{#dc2626}9}$ (two inputs may share an output — allowed!).</li>
+                <li>Plug in ${\color{#2563eb}-3}$ → $f({\color{#2563eb}-3}) = {\color{#dc2626}9}$. Allowed! Two inputs may share one output — what's forbidden is one input giving two outputs (like a circle $x^2 + y^2 = 1$).</li>
               </ul>
             </div>
           </div>
@@ -80,18 +85,25 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Domain:</strong> all allowed inputs ${\color{#2563eb}x}$ (avoid dividing by $0$, taking $\sqrt{\text{negative}}$ in $\mathbb{R}$, or $\log(\le 0)$).</li>
-                <li><strong>Range (image):</strong> all outputs ${\color{#dc2626}y}$ the function actually produces.</li>
+                <li><strong>Domain:</strong> all real inputs ${\color{#2563eb}x}$ for which $f({\color{#2563eb}x})$ is defined. Check three bans:
+                  <ul>
+                    <li>No dividing by $0$ (from <a href="../l0-bedrock/00-operations-and-units.html#division">00 · ÷ 0</a>).</li>
+                    <li>No even root of a negative number ($\sqrt{\text{negative}} \notin \mathbb{R}$).</li>
+                    <li>No $\log$ of a number $\le 0$ (see <a href="07-exponentials-and-logarithms.html">07 · Logs</a>).</li>
+                  </ul>
+                </li>
+                <li><strong>Range (image):</strong> the set of all outputs ${\color{#dc2626}y}$ that actually appear.</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p><strong>Given:</strong> $f({\color{#2563eb}x}) = \dfrac{1}{{\color{#2563eb}x} - 2}$.</p>
+              <p><strong>Given:</strong> $f({\color{#2563eb}x}) = \dfrac{\sqrt{{\color{#2563eb}x} + 1}}{{\color{#2563eb}x} - 2}$.</p>
               <ul>
-                <li>Denominator is $0$ when ${\color{#2563eb}x} = 2$ → domain is ${\color{#2563eb}x \ne 2}$.</li>
-                <li>Can never output $0$ → range is ${\color{#dc2626}y \ne 0}$.</li>
+                <li>Inside $\sqrt{\phantom{x}}$: $x + 1 \ge 0 \;\to\; x \ge -1$.</li>
+                <li>Denominator: $x - 2 \ne 0 \;\to\; x \ne 2$.</li>
+                <li><strong>Domain:</strong> $[-1, 2) \cup (2, \infty)$.</li>
               </ul>
             </div>
           </div>
@@ -102,20 +114,22 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$g({\color{#2563eb}x}) = f({\color{#2563eb}x} - h) + k$</p>
+              <p>$g({\color{#2563eb}x}) = a \cdot f({\color{#2563eb}x} - {\color{#2563eb}h}) + {\color{#dc2626}k}$</p>
               <ul>
-                <li>$h$: shifts the graph <strong>right</strong> by $h$ (left if $h &lt; 0$).</li>
-                <li>$k$: shifts the graph <strong>up</strong> by $k$ (down if $k &lt; 0$).</li>
+                <li>${\color{#2563eb}h}$: shifts <strong>right</strong> by $h$ (why opposite sign? To make $x - h = 0$, you must plug in $x = +h$).</li>
+                <li>${\color{#dc2626}k}$: shifts <strong>up</strong> by $k$.</li>
+                <li>$a$: stretches vertically by $|a|$ (and flips upside down if $a &lt; 0$).</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Interactive</div>
             <div class="block-body">
-              <p><strong>Given:</strong> $g(x) = (x - h)^2 + k$ compared to $f(x) = x^2$.</p>
+              <p><strong>Given:</strong> $g(x) = a(x - 2)^2 + 1$ compared to the dashed parent curve $f(x) = x^2$.</p>
               <figure class="diagram">
-                <svg id="svg-shift" viewBox="0 0 540 190" aria-label="Shifting parabola (x - h)^2 + k"></svg>
+                <svg id="svg-shift" viewBox="0 0 540 195" aria-label="Shifting and scaling parabola a(x - h)^2 + k"></svg>
                 <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="fn-a" min="-2" max="2" step="0.5" value="1" /><span class="readout" id="fn-a-val">1</span></label>
                   <label><strong>h =</strong> <input type="range" id="fn-h" min="-3" max="3" step="1" value="2" /><span class="readout" id="fn-h-val">2</span></label>
                   <label><strong>k =</strong> <input type="range" id="fn-k" min="-3" max="3" step="1" value="1" /><span class="readout" id="fn-k-val">1</span></label>
                   <span class="readout" id="fn-out">vertex (2, 1)</span>
@@ -130,8 +144,8 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$(g \circ f)({\color{#2563eb}x}) = g\big(f({\color{#2563eb}x})\big)$ — feed $f$'s output into $g$'s input.</p>
-              <p><strong>Given:</strong> $f(x) = x + 1$, $g(x) = x^2$.</p>
+              <p>$(g \circ f)({\color{#2563eb}x}) = g\big(f({\color{#2563eb}x})\big)$ — read right-to-left: run $f$ first, feed its output into $g$.</p>
+              <p><strong>Given:</strong> $f(x) = x + 1$, $g(x) = x^2$, input ${\color{#2563eb}x = 3}$.</p>
               <ul>
                 <li>$(g \circ f)(3) = g(f(3)) = g(4) = {\color{#16a34a}16}$.</li>
                 <li>$(f \circ g)(3) = f(g(3)) = f(9) = {\color{#dc2626}10}$ — order matters!</li>
@@ -145,12 +159,35 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$f^{-1}$ undoes $f$: $f^{-1}(f({\color{#2563eb}x})) = {\color{#2563eb}x}$.</p>
+              <p>$f^{-1}$ undoes $f$: $f^{-1}\big(f({\color{#2563eb}x})\big) = {\color{#2563eb}x}$.</p>
               <ul>
-                <li>Exists only when $f$ is <strong>one-to-one</strong> (each output comes from a unique input).</li>
-                <li>Graph of $f^{-1}$ is the mirror reflection of $f$ across the line $y = x$.</li>
+                <li><strong>Condition:</strong> exists $\iff$ $f$ is <strong>one-to-one</strong> (every horizontal line crosses the graph at most once — no two inputs share the same output).</li>
+                <li><strong>Not a reciprocal!</strong> $f^{-1}(x)$ means "undo $f$", not $1/f(x)$.</li>
+                <li><strong>Geometry:</strong> swapping $x$ and $y$ mirrors the graph across the line $y = x$.</li>
               </ul>
-              <p><strong>Given:</strong> $f(x) = 2x + 3 \;\to\; f^{-1}(y) = \dfrac{y - 3}{2}$.</p>
+              <p><strong>Given:</strong> $f(x) = 2x + 3$. Solve for $x$ to undo it:</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{aligned}
+              y &= 2x + 3 \\
+              y - 3 &= 2x \;\to\; x = \frac{y - 3}{2} \;\implies\; f^{-1}(x) = {\color{#16a34a}\frac{x - 3}{2}}
+              \end{aligned}$$</div>
+              <figure class="diagram">
+                <svg id="svg-inv" viewBox="0 0 540 190" aria-label="Reflection of f(x)=2x+3 and its inverse across y=x"></svg>
+                <figcaption>Blue: f(x) = 2x + 3 · Red: f⁻¹(x) = (x − 3)/2 · Dashed: mirror line y = x.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="parity">
+          <h2 class="topic-title"><span class="num">06</span> Even &amp; Odd Symmetry</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Even:</strong> $f(-x) = f(x)$ — symmetric across the $y$-axis (example: $x^2$, $\cos x$).</li>
+                <li><strong>Odd:</strong> $f(-x) = -f(x)$ — symmetric by $180°$ rotation around $(0, 0)$ (example: $x^3$, $\sin x$).</li>
+                <li>Most functions are neither (example: $x^2 + x$).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -177,34 +214,62 @@
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10.5, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+
+    // Parabola shift & scale widget
     (function () {
       const svg = document.getElementById('svg-shift');
-      const hIn = document.getElementById('fn-h'), kIn = document.getElementById('fn-k');
-      const hV = document.getElementById('fn-h-val'), kV = document.getElementById('fn-k-val'), out = document.getElementById('fn-out');
+      const aIn = document.getElementById('fn-a'), hIn = document.getElementById('fn-h'), kIn = document.getElementById('fn-k');
+      const aV = document.getElementById('fn-a-val'), hV = document.getElementById('fn-h-val'), kV = document.getElementById('fn-k-val'), out = document.getElementById('fn-out');
       function render() {
-        const h = +hIn.value, k = +kIn.value;
-        hV.textContent = h; kV.textContent = k;
+        const a = +aIn.value, h = +hIn.value, k = +kIn.value;
+        aV.textContent = a; hV.textContent = h; kV.textContent = k;
         out.textContent = `vertex (${h}, ${k})`;
         svg.innerHTML = '';
-        const cx = 270, cy = 132, s = 26;
+        const cx = 270, cy = 128, sx = 30, sy = 20;
         svgEl(svg, 'line', { x1: 60, y1: cy, x2: 480, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.5 });
-        svgEl(svg, 'line', { x1: cx, y1: 16, x2: cx, y2: 174, stroke: 'var(--axis)', 'stroke-width': 1.5 });
-        function curve(dx, dy, color, dash) {
-          let d = '';
-          for (let x = -5; x <= 5; x += 0.15) {
-            const y = (x - dx) * (x - dx) + dy;
-            if (y > 4.6) continue;
-            const px = cx + x * s, py = cy - y * (s * 0.72);
-            d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+        svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 182, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        function curve(amp, dx, dy, color, dash) {
+          let d = '', started = false;
+          for (let x = -6; x <= 6; x += 0.1) {
+            const y = amp * (x - dx) * (x - dx) + dy;
+            if (y > 5.6 || y < -2.6) { started = false; continue; }
+            const px = cx + x * sx, py = cy - y * sy;
+            d += (started ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+            started = true;
           }
-          svgEl(svg, 'path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-dasharray': dash || '' });
+          if (d) svgEl(svg, 'path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-dasharray': dash || '' });
         }
-        curve(0, 0, 'var(--text-muted)', '4 4');
-        curve(h, k, 'var(--c1)');
-        svgEl(svg, 'circle', { cx: cx + h * s, cy: cy - k * (s * 0.72), r: 5, fill: 'var(--c2)' });
+        curve(1, 0, 0, 'var(--text-muted)', '4 4');
+        curve(a, h, k, 'var(--c1)');
+        svgEl(svg, 'circle', { cx: cx + h * sx, cy: cy - k * sy, r: 5, fill: 'var(--c2)' });
+        svgText(svg, cx + h * sx + 8, cy - k * sy - 8, `(${h},${k})`, { color: 'var(--c2)', anchor: 'start' });
       }
-      [hIn, kIn].forEach(el => el.addEventListener('input', render));
+      [aIn, hIn, kIn].forEach(el => el.addEventListener('input', render));
       render();
+    })();
+
+    // Inverse reflection diagram
+    (function () {
+      const svg = document.getElementById('svg-inv');
+      const cx = 270, cy = 105, s = 18;
+      const px = x => cx + x * s, py = y => cy - y * s;
+      svgEl(svg, 'line', { x1: 100, y1: cy, x2: 440, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+      svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 178, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+      svgEl(svg, 'line', { x1: px(-5), y1: py(-5), x2: px(5), y2: py(5), stroke: 'var(--text-muted)', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' });
+      // f(x) = 2x + 3
+      svgEl(svg, 'line', { x1: px(-3.5), y1: py(-4), x2: px(1), y2: py(5), stroke: 'var(--c1)', 'stroke-width': 2.5 });
+      // f^-1(x) = (x - 3)/2
+      svgEl(svg, 'line', { x1: px(-4), y1: py(-3.5), x2: px(5), y2: py(1), stroke: 'var(--c2)', 'stroke-width': 2.5 });
+      // Sample reflected point pair: (0, 3) <-> (3, 0)
+      svgEl(svg, 'line', { x1: px(0), y1: py(3), x2: px(3), y2: py(0), stroke: 'var(--c3)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+      svgEl(svg, 'circle', { cx: px(0), cy: py(3), r: 4.5, fill: 'var(--c1)' });
+      svgEl(svg, 'circle', { cx: px(3), cy: py(0), r: 4.5, fill: 'var(--c2)' });
+      svgText(svg, px(0) - 8, py(3) - 6, '(0,3)', { color: 'var(--c1)', anchor: 'end' });
+      svgText(svg, px(3) + 8, py(0) + 14, '(3,0)', { color: 'var(--c2)', anchor: 'start' });
     })();
   </script>
 </body>

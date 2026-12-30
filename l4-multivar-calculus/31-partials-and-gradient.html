@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -39,10 +42,10 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Partials &amp; Gradient</h1>
-          <p class="subtitle">The arrow that always points straight uphill — perpendicular to every contour line.</p>
+          <p class="subtitle">Slicing a 3D landscape along one axis at a time — and combining them into the arrow pointing straight uphill.</p>
         </header>
 
         <section class="topic" id="partial">
@@ -50,7 +53,13 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\dfrac{\partial f}{\partial x}$: differentiate with respect to $x$ while holding all other variables <strong>constant</strong>.</p>
+              <p>$\dfrac{\partial f}{\partial x}$ (also written $f_x$): differentiate with respect to $x$ while freezing all other variables as <strong>constants</strong>.</p>
+              <p><strong>Given:</strong> $f(x, y) = x^2 y + 3y^2$.</p>
+              <ul>
+                <li>$f_x = 2xy$ (freeze $y$ → $(3y^2)' = 0$).</li>
+                <li>$f_y = x^2 + 6y$ (freeze $x$).</li>
+                <li><strong>Clairaut's symmetry theorem:</strong> for smooth functions, mixed partials are equal: $f_{xy} = f_{yx}$ (here both equal $2x$!).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -60,11 +69,16 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\nabla f = \left(\dfrac{\partial f}{\partial x},\; \dfrac{\partial f}{\partial y},\; \dfrac{\partial f}{\partial z}\right)$</p>
+              <p>$\nabla f(x, y, z) = \left({\color{#2563eb}\dfrac{\partial f}{\partial x}},\; {\color{#2563eb}\dfrac{\partial f}{\partial y}},\; {\color{#2563eb}\dfrac{\partial f}{\partial z}}\right)$</p>
               <ul>
-                <li>Points in the direction of <strong>steepest ascent</strong>.</li>
-                <li>Always perpendicular to the level set $f = c$.</li>
+                <li><strong>Direction:</strong> points in the exact direction of <strong>steepest uphill climb</strong> ($-\nabla f$ points steepest downhill!).</li>
+                <li><strong>Length $\|\nabla f\|$:</strong> the steepness (maximum slope).</li>
+                <li><strong>Perpendicular rule:</strong> $\nabla f$ is always $90°$ to the level set $f = c$ (walking along a contour has $0$ height change).</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-grad" viewBox="0 0 540 175" aria-label="Gradient arrows perpendicular to circular contour lines"></svg>
+                <figcaption>For f(x, y) = x² + y², ∇f = (2x, 2y) radiates straight outward, perpendicular to every circle.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -74,7 +88,11 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$D_u f = \nabla f \cdot u$ &nbsp;<em>(for a unit direction vector $\|u\| = 1$)</em> — slope of the surface when walking in direction $u$.</p>
+              <p>$D_u f = \nabla f \cdot u = \|\nabla f\|\cos\theta$ &nbsp;<em>(for a <strong>unit</strong> vector $\|u\| = 1$!)</em></p>
+              <ul>
+                <li><strong>Why unit length matters?</strong> If you don't normalize $u$ to length $1$, you double-count slope by your walking speed!</li>
+                <li>Max slope = $+\|\nabla f\|$ when $\theta = 0°$ (along $\nabla f$). Zero slope when $\theta = 90°$ (along the contour).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -84,7 +102,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Partials &amp; Gradient</a>
             </div>
           </div>
         </section>
@@ -97,5 +115,22 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-grad');
+      const cx = 270, cy = 88;
+      [24, 48, 72].forEach(r => svgEl(svg, 'circle', { cx, cy, r, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 1.5, 'stroke-opacity': 0.6 }));
+      for (let a = 0; a < 360; a += 45) {
+        const rad = (a * Math.PI) / 180;
+        const x1 = cx + 48 * Math.cos(rad), y1 = cy - 48 * Math.sin(rad);
+        const x2 = cx + 70 * Math.cos(rad), y2 = cy - 70 * Math.sin(rad);
+        svgEl(svg, 'line', { x1, y1, x2, y2, stroke: 'var(--c2)', 'stroke-width': 2.4 });
+        svgEl(svg, 'circle', { cx: x2, cy: y2, r: 2.8, fill: 'var(--c2)' });
+      }
+      svgEl(svg, 'circle', { cx, cy, r: 3.5, fill: 'var(--heading)' });
+    })();
+  </script>
 </body>
 </html>

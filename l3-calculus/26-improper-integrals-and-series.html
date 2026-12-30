@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,8 +28,8 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#improper">1. Improper Integrals</a></li>
-        <li><a href="#series">2. Infinite Series Convergence</a></li>
-        <li><a href="#taylor">3. Taylor Series</a></li>
+        <li><a href="#series">2. Infinite Series &amp; Convergence Tests</a></li>
+        <li><a href="#taylor">3. Power &amp; Taylor Series</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -38,11 +41,11 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Layer 3 · Calculus</span>
-            <span class="badge badge-muted">Calc 1</span>
+            <span class="badge">Layer 3 · Single-Variable Calculus</span>
+            <span class="badge badge-muted">Calc 1 (104003)</span>
           </div>
           <h1>Improper Integrals &amp; Series</h1>
-          <p class="subtitle">When an infinite region or infinite sum still adds up to a finite number — and approximating any smooth function with polynomials.</p>
+          <p class="subtitle">When an infinitely long tail still adds up to a finite number — and building smooth functions out of infinite polynomials.</p>
         </header>
 
         <section class="topic" id="improper">
@@ -50,39 +53,52 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\int_a^\infty f(x)\,dx = \lim_{M \to \infty} \int_a^M f(x)\,dx$</p>
+              <p>$\displaystyle\int_a^\infty f(x)\,dx = \lim_{M \to \infty} \int_a^M f(x)\,dx$ &nbsp;<em>(same limit idea for vertical asymptotes)</em></p>
               <ul>
-                <li><strong>Converges</strong> if the limit is a finite number; otherwise <strong>diverges</strong>.</li>
-                <li>$p$-integral rule: $\int_1^\infty \frac{1}{x^p}\,dx$ converges $\iff p &gt; 1$.</li>
+                <li><strong>$p$-integral rule:</strong> $\displaystyle\int_1^\infty \frac{1}{x^p}\,dx$ <strong>converges $\iff p &gt; 1$</strong>.</li>
+                <li><strong>Given ($p = 2$):</strong> $\displaystyle\int_1^\infty \frac{1}{x^2}\,dx = \lim_{M\to\infty}\left[-\frac{1}{x}\right]_1^M = 0 - (-1) = {\color{#16a34a}1}$ (finite!).</li>
+                <li><strong>Given ($p = 1$):</strong> $\displaystyle\int_1^\infty \frac{1}{x}\,dx = \lim_{M\to\infty} \ln M = {\color{#dc2626}\infty}$ (diverges!).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="series">
-          <h2 class="topic-title"><span class="num">02</span> Infinite Series Convergence</h2>
+          <h2 class="topic-title"><span class="num">02</span> Infinite Series &amp; Convergence Tests</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\sum_{n=1}^\infty a_n = \lim_{N \to \infty} S_N$ (limit of partial sums).</p>
+              <p>$\displaystyle\sum_{n=1}^\infty a_n = \lim_{N \to \infty} S_N$, where $S_N = a_1 + \dots + a_N$ is the $N$-th partial sum.</p>
               <ul>
-                <li><strong>Necessary condition:</strong> if $\sum a_n$ converges, then $a_n \to 0$ (not sufficient — the harmonic series $\sum 1/n$ diverges!).</li>
-                <li>$p$-series rule: $\sum \frac{1}{n^p}$ converges $\iff p &gt; 1$.</li>
+                <li><strong>Zero-tail check:</strong> if $\sum a_n$ converges, then $a_n \to 0$. (Converse is <strong>false</strong>: harmonic series $\sum 1/n$ has $1/n \to 0$ yet diverges!)</li>
+                <li><strong>Geometric series</strong> (from <a href="../l1-algebra/03-sequences-and-induction.html#geom-sum">03 · Geometric Sum</a>): $\sum a_1 r^{n-1}$ converges $\iff |r| &lt; 1$.</li>
+                <li><strong>$p$-series:</strong> $\sum 1/n^p$ converges $\iff p &gt; 1$.</li>
+                <li><strong>Ratio test:</strong> let $L = \lim |a_{n+1}/a_n|$. $L &lt; 1$ converges · $L &gt; 1$ diverges · $L = 1$ inconclusive.</li>
+                <li><strong>Alternating series (Leibniz):</strong> $\sum (-1)^n b_n$ converges if $b_n &gt; 0$ decreases monotonically to $0$ (example: $1 - \frac{1}{2} + \frac{1}{3} - \dots = \ln 2$).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="taylor">
-          <h2 class="topic-title"><span class="num">03</span> Taylor Series</h2>
+          <h2 class="topic-title"><span class="num">03</span> Power &amp; Taylor Series</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$f(x) = \displaystyle\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x - a)^n$</p>
+              <p>$f(x) = \displaystyle\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x - a)^n$ — matches $f$'s height, slope, concavity, and every higher derivative at $a$.</p>
               <ul>
-                <li>Matches the value, slope, curvature, and all higher derivatives of $f$ at $a$.</li>
-                <li>$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$</li>
+                <li>$e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dots$</li>
+                <li>$\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dots$</li>
+                <li>$\cos x = 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dots$</li>
+                <li><strong>Euler's formula link:</strong> plug $x = i\theta$ into $e^x$ to get $e^{i\theta} = \cos\theta + i\sin\theta$!</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-taylor" viewBox="0 0 540 190" aria-label="Taylor polynomial approximations of sin(x)"></svg>
+                <div class="controls">
+                  <label><strong>terms k =</strong> <input type="range" id="ty-k" min="1" max="5" step="1" value="2" /><span class="readout" id="ty-k-val">2</span></label>
+                  <span class="readout" id="ty-out">degree 3 approximation of sin(x)</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -92,7 +108,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003) — Improper Integrals &amp; Series</a>
             </div>
           </div>
         </section>
@@ -105,5 +121,40 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+    (function () {
+      const svg = document.getElementById('svg-taylor');
+      const kIn = document.getElementById('ty-k'), kV = document.getElementById('ty-k-val'), out = document.getElementById('ty-out');
+      function render() {
+        const k = +kIn.value;
+        kV.textContent = k;
+        out.textContent = `degree ${2 * k - 1} approximation of sin(x)`;
+        svg.innerHTML = '';
+        const cx = 270, cy = 95, sx = 44, sy = 44;
+        const px = x => cx + x * sx, py = y => cy - y * sy;
+        svgEl(svg, 'line', { x1: 40, y1: cy, x2: 500, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 178, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        // True sin(x)
+        let d0 = '';
+        for (let x = -4.6; x <= 4.6; x += 0.1) d0 += (d0 ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(Math.sin(x)).toFixed(1);
+        svgEl(svg, 'path', { d: d0, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' });
+        // Taylor poly
+        let d1 = '', st = false;
+        for (let x = -4.6; x <= 4.6; x += 0.08) {
+          let y = 0;
+          for (let j = 0; j < k; j++) { const p = 2 * j + 1; y += (j % 2 === 0 ? 1 : -1) * Math.pow(x, p) / fact(p); }
+          if (Math.abs(y) > 2.2) { st = false; continue; }
+          d1 += (st ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);
+          st = true;
+        }
+        svgEl(svg, 'path', { d: d1, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.6 });
+      }
+      kIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

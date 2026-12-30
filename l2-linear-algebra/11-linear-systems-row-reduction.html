@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,11 @@
       <h2>11 · Row Reduction</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#ops">1. Three Elementary Row Operations</a></li>
-        <li><a href="#ref">2. Row Echelon Form (REF)</a></li>
-        <li><a href="#cases">3. Solution Counts</a></li>
+        <li><a href="#aug">1. Augmented Matrix [A | b]</a></li>
+        <li><a href="#ops">2. Three Elementary Row Operations</a></li>
+        <li><a href="#ref">3. Row Echelon Form (REF &amp; RREF)</a></li>
+        <li><a href="#worked">4. Worked Elimination Example</a></li>
+        <li><a href="#cases">5. Solution Counts &amp; Homogeneous</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,51 +47,83 @@
             <span class="badge badge-muted">Alg 1M #15–19</span>
           </div>
           <h1>Linear Systems &amp; Row Reduction</h1>
-          <p class="subtitle">Solving $Ax = b$ by systematically clearing below each leading pivot.</p>
+          <p class="subtitle">Turning any system $Ax = b$ into a staircase matrix where the answer — or contradiction — jumps straight off the page.</p>
         </header>
 
-        <section class="topic" id="ops">
-          <h2 class="topic-title"><span class="num">01</span> Three Elementary Row Operations</h2>
+        <section class="topic" id="aug">
+          <h2 class="topic-title"><span class="num">01</span> Augmented Matrix $[A \mid b]$</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>These 3 moves never change the solution set of $Ax = b$:</p>
+              <p>Drop the variable names and pack the coefficients and right-hand side into one table $[A \mid b]$.</p>
+              <p><strong>Given:</strong> $\begin{cases} x + 2y = 5 \\ 2x + 5y = 12 \end{cases} \;\longrightarrow\; \left(\begin{array}{cc|c} 1 & 2 & 5 \\ 2 & 5 & 12 \end{array}\right)$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="ops">
+          <h2 class="topic-title"><span class="num">02</span> Three Elementary Row Operations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>These 3 reversible moves never add or lose solutions:</p>
               <ul>
-                <li><strong>Swap</strong> two rows ($R_i \leftrightarrow R_j$).</li>
-                <li><strong>Scale</strong> a row by a nonzero number ($R_i \leftarrow c R_i$, $c \ne 0$).</li>
-                <li><strong>Add a multiple</strong> of one row to another ($R_i \leftarrow R_i + c R_j$).</li>
+                <li><strong>Swap</strong> two rows: $R_i \leftrightarrow R_j$ (just reordering the equations).</li>
+                <li><strong>Scale</strong> a row by a nonzero number: $R_i \leftarrow c R_i$ ($c \ne 0$; why ban $c = 0$? Multiplying by $0$ erases the equation).</li>
+                <li><strong>Add a multiple</strong> of one row to another: $R_i \leftarrow R_i + c R_j$ (exact elimination from <a href="../l1-algebra/04-equations-and-inequalities.html#systems">04 · 2×2 Systems</a>).</li>
               </ul>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Carl Friedrich Gauss popularized this elimination algorithm (known earlier in the Chinese <em>Nine Chapters</em>, ~200 BCE).</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Carl Friedrich Gauss popularized this algorithm; an earlier version appears in China's <em>Nine Chapters on the Mathematical Art</em> (~200 BCE).</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="ref">
-          <h2 class="topic-title"><span class="num">02</span> Row Echelon Form (REF)</h2>
+          <h2 class="topic-title"><span class="num">03</span> Row Echelon Form (REF &amp; RREF)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>The first nonzero entry in each row is a <strong>pivot</strong> (leading entry).</li>
-                <li>Each pivot sits strictly to the right of the pivot above it (staircase shape).</li>
-                <li>All-zero rows sit at the bottom.</li>
-                <li><strong>Rank:</strong> the number of pivots = number of independent equations.</li>
+                <li><strong>Pivot (leading entry):</strong> the first nonzero entry in a nonzero row.</li>
+                <li><strong>REF (staircase):</strong> every pivot sits strictly right of the pivot above it; all-zero rows sit at the bottom.</li>
+                <li><strong>RREF (fully reduced):</strong> every pivot equals $1$, and is the <strong>only</strong> nonzero entry in its column.</li>
+                <li><strong>Rank $\text{rank}(A)$:</strong> total number of pivots in $A$.</li>
               </ul>
             </div>
           </div>
         </section>
 
+        <section class="topic" id="worked">
+          <h2 class="topic-title"><span class="num">04</span> Worked Elimination Example</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> solve $\left(\begin{array}{cc|c} {\color{#2563eb}1} & 2 & 5 \\ 2 & 5 & 12 \end{array}\right)$.</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              \left(\begin{array}{cc|c} {\color{#2563eb}1} & 2 & 5 \\ 2 & 5 & 12 \end{array}\right)
+              &\xrightarrow{R_2 \leftarrow R_2 - 2R_1}
+              \left(\begin{array}{cc|c} {\color{#2563eb}1} & 2 & 5 \\ 0 & {\color{#dc2626}1} & 2 \end{array}\right) && \text{\small (REF: } y = 2\text{)} \\
+              &\xrightarrow{R_1 \leftarrow R_1 - 2R_2}
+              \left(\begin{array}{cc|c} {\color{#2563eb}1} & 0 & {\color{#16a34a}1} \\ 0 & {\color{#dc2626}1} & {\color{#16a34a}2} \end{array}\right) && \text{\small (RREF: } x = {\color{#16a34a}1},\; y = {\color{#16a34a}2}\text{)}
+              \end{aligned}$$</div>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="cases">
-          <h2 class="topic-title"><span class="num">03</span> Solution Counts</h2>
+          <h2 class="topic-title"><span class="num">05</span> Solution Counts &amp; Homogeneous Systems</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>0 solutions (inconsistent):</strong> row like $(0\;\;0\;\mid\;{\color{#dc2626}5})$ appears ($0 = 5$ is impossible).</li>
-                <li><strong>1 unique solution:</strong> no contradiction and <strong>every</strong> variable has a pivot (no free variables).</li>
-                <li><strong>Infinitely many solutions:</strong> no contradiction and at least one <strong>free variable</strong> (column without a pivot).</li>
-                <li><strong>Homogeneous ($Ax = 0$):</strong> always has at least the trivial solution $x = 0$.</li>
+                <li><strong>0 solutions (inconsistent):</strong> a contradiction row $(0\;\;0\;\mid\;{\color{#dc2626}c})$ with $c \ne 0$ appears ($0 = c$ is impossible).</li>
+                <li><strong>1 unique solution:</strong> no contradiction, and <strong>every</strong> variable column has a pivot (no free variables).</li>
+                <li><strong>Infinitely many solutions:</strong> no contradiction, and at least one <strong>free variable</strong> (variable column without a pivot — set it to parameter $t \in \mathbb{R}$).</li>
+                <li><strong>Homogeneous ($Ax = 0$):</strong> never inconsistent! Always has the <em>trivial</em> solution $x = 0$, and has nontrivial solutions $\iff$ there is at least one free variable.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-ref-cases" viewBox="0 0 540 120" aria-label="Three outcomes of row reduction"></svg>
+                <figcaption>Reading the solution count straight from the reduced matrix [A | b].</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -96,7 +133,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#15–19)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#15–19: Systems &amp; Row Reduction)</a>
             </div>
           </div>
         </section>
@@ -109,5 +146,28 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 11, 'font-weight': opts.weight || 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-ref-cases');
+      const cards = [
+        { x: 20, col: 'var(--c2)', bg: 'var(--danger-bg)', title: '0 Solutions', r1: '1  2 | 3', r2: '0  0 | 5', note: '0 = 5 contradiction' },
+        { x: 194, col: 'var(--c3)', bg: 'var(--ok-bg)', title: '1 Solution', r1: '1  0 | 1', r2: '0  1 | 2', note: 'all columns pivot' },
+        { x: 368, col: 'var(--c1)', bg: 'var(--accent-soft)', title: '∞ Solutions', r1: '1  2 | 3', r2: '0  0 | 0', note: 'y free (t ∈ ℝ)' }
+      ];
+      cards.forEach(c => {
+        svgEl(svg, 'rect', { x: c.x, y: 12, width: 152, height: 96, rx: 9, fill: c.bg, stroke: c.col, 'stroke-width': 1.8 });
+        svgText(svg, c.x + 76, 32, c.title, { color: c.col, size: 11.5 });
+        svgText(svg, c.x + 76, 56, c.r1, { size: 11 });
+        svgText(svg, c.x + 76, 74, c.r2, { size: 11 });
+        svgText(svg, c.x + 76, 96, c.note, { color: 'var(--text-muted)', size: 9.5, weight: 500 });
+      });
+    })();
+  </script>
 </body>
 </html>

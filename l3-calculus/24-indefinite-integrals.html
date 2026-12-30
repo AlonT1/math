@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,10 @@
       <h2>24 · Indefinite Integrals</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#def">1. Antiderivative</a></li>
-        <li><a href="#tech">2. Substitution &amp; Parts</a></li>
+        <li><a href="#def">1. Antiderivative &amp; +C</a></li>
+        <li><a href="#sub">2. u-Substitution</a></li>
+        <li><a href="#parts">3. Integration by Parts</a></li>
+        <li><a href="#pf">4. Partial Fractions (Rationals)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -37,35 +42,71 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Layer 3 · Calculus</span>
-            <span class="badge badge-muted">Prep Ch. 14 · Calc 1</span>
+            <span class="badge">Layer 3 · Single-Variable Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 14 · Calc 1 (104003)</span>
           </div>
           <h1>Indefinite Integrals</h1>
-          <p class="subtitle">Undoing the derivative — finding the family of functions whose slope is $f(x)$.</p>
+          <p class="subtitle">Reversing the derivative — finding the whole family of functions $F(x) + C$ whose slope is $f(x)$.</p>
         </header>
 
         <section class="topic" id="def">
-          <h2 class="topic-title"><span class="num">01</span> Antiderivative</h2>
+          <h2 class="topic-title"><span class="num">01</span> Antiderivative &amp; $+C$</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <p>$\displaystyle\int f(x)\,dx = F(x) + C \;\iff\; F'(x) = f(x)$.</p>
               <ul>
-                <li><strong>$+ C$</strong> (<em>constant of integration</em>): shifting a curve up or down doesn't change its slope, so infinitely many antiderivatives exist.</li>
-                <li>Power rule: $\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C$ &nbsp;<em>($n \ne -1$)</em>.</li>
+                <li><strong>Why $+ C$?</strong> Shifting a graph vertically doesn't change its slope (derivative of a constant is $0$).</li>
+                <li><strong>Power rule:</strong> $\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C$ ($n \ne -1$) · for $n = -1$: $\int \frac{1}{x}\,dx = \ln|x| + C$.</li>
+                <li><strong>Basics:</strong> $\int e^x\,dx = e^x + C$ · $\int \cos x\,dx = \sin x + C$ · $\int \sin x\,dx = -\cos x + C$.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-plusc" viewBox="0 0 540 160" aria-label="Family of antiderivatives x^2 + C with same slope"></svg>
+                <figcaption>F(x) = x² + C for C = −1, 0, +1: different heights, identical slope 2x at every x.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sub">
+          <h2 class="topic-title"><span class="num">02</span> $u$-Substitution (Undoes Chain Rule)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>$\displaystyle\int f\big({\color{#2563eb}g(x)}\big){\color{#dc2626}g'(x)}\,dx = \int f({\color{#2563eb}u})\,{\color{#dc2626}du}$ &nbsp;<em>(set ${\color{#2563eb}u = g(x)}$, ${\color{#dc2626}du = g'(x)\,dx}$)</em></p>
+              <p><strong>Given:</strong> $\int {\color{#dc2626}2x}\,\cos({\color{#2563eb}x^2})\,dx$.</p>
+              <ul>
+                <li>Let ${\color{#2563eb}u = x^2}$ → ${\color{#dc2626}du = 2x\,dx}$.</li>
+                <li>Rewrite &amp; integrate: $\int \cos(u)\,du = \sin(u) + C = {\color{#16a34a}\sin(x^2) + C}$.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="tech">
-          <h2 class="topic-title"><span class="num">02</span> Substitution &amp; Parts</h2>
+        <section class="topic" id="parts">
+          <h2 class="topic-title"><span class="num">03</span> Integration by Parts (Undoes Product Rule)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
+              <p>$\displaystyle\int {\color{#2563eb}u}\,{\color{#dc2626}dv} = {\color{#2563eb}u}{\color{#dc2626}v} - \int {\color{#dc2626}v}\,{\color{#2563eb}du}$ &nbsp;<em>(from $(uv)' = u'v + uv'$)</em></p>
+              <p><strong>Given:</strong> $\int {\color{#2563eb}x}\,{\color{#dc2626}e^x\,dx}$.</p>
               <ul>
-                <li><strong>Substitution (undoes chain rule):</strong> let $u = g(x)$, $du = g'(x)\,dx$: $\int f(g(x))g'(x)\,dx = \int f(u)\,du$.</li>
-                <li><strong>Integration by parts (undoes product rule):</strong> $\int u\,dv = uv - \int v\,du$.</li>
+                <li>Pick ${\color{#2563eb}u = x}$ (simplifies when differentiated: $du = dx$) and ${\color{#dc2626}dv = e^x\,dx}$ ($v = e^x$).</li>
+                <li>Plug in: $x e^x - \int e^x\,dx = {\color{#16a34a}x e^x - e^x + C}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="pf">
+          <h2 class="topic-title"><span class="num">04</span> Partial Fractions (Rational Functions)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Split a complicated fraction into simple pieces you already know how to integrate ($\ln$ terms!).</p>
+              <p><strong>Given:</strong> $\dfrac{1}{x^2 - 1} = \dfrac{1}{(x - 1)(x + 1)} = \dfrac{1/2}{x - 1} - \dfrac{1/2}{x + 1}$.</p>
+              <ul>
+                <li>Integrate term-by-term: $\frac{1}{2}\ln|x - 1| - \frac{1}{2}\ln|x + 1| + C$.</li>
               </ul>
             </div>
           </div>
@@ -76,7 +117,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003) — Indefinite Integrals</a>
             </div>
           </div>
         </section>
@@ -89,5 +130,25 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-plusc');
+      const cx = 270, cy = 104, sx = 52, sy = 20;
+      const px = x => cx + x * sx, py = y => cy - y * sy;
+      svgEl(svg, 'line', { x1: 80, y1: cy, x2: 460, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 148, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      [[-1, 'var(--c2)'], [0, 'var(--c1)'], [1, 'var(--c3)']].forEach(([c, col]) => {
+        let d = '';
+        for (let x = -2.2; x <= 2.2; x += 0.08) {
+          const y = x * x + c;
+          if (y > 4.2) continue;
+          d += (d ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);
+        }
+        svgEl(svg, 'path', { d, fill: 'none', stroke: col, 'stroke-width': 2.4 });
+      });
+    })();
+  </script>
 </body>
 </html>

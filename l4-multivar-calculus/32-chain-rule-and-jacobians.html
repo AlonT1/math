@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,7 +27,7 @@
       <h2>32 · Chain Rule &amp; Jacobians</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#tangent">1. Tangent Plane</a></li>
+        <li><a href="#tangent">1. Tangent Plane &amp; Linear Approx</a></li>
         <li><a href="#jac">2. The Jacobian Matrix</a></li>
         <li><a href="#chain">3. Multivariable Chain Rule</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
@@ -39,32 +42,44 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Chain Rule &amp; Jacobians</h1>
-          <p class="subtitle">The best flat linear approximation to any curved map between spaces.</p>
+          <p class="subtitle">Zooming in on any curved map $F: \mathbb{R}^n \to \mathbb{R}^m$ until it acts like a single linear matrix $J_F$.</p>
         </header>
 
         <section class="topic" id="tangent">
-          <h2 class="topic-title"><span class="num">01</span> Tangent Plane</h2>
+          <h2 class="topic-title"><span class="num">01</span> Tangent Plane &amp; Linear Approximation</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$z \approx f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$ — the 2D version of a tangent line.</p>
+              <p>$z \approx f(a, b) + {\color{#2563eb}f_x(a, b)}(x - a) + {\color{#dc2626}f_y(a, b)}(y - b)$</p>
+              <ul>
+                <li>Exact 2D generalization of the 1D tangent line $y \approx f(a) + f'(a)(x - a)$.</li>
+                <li>Equivalently: $f(a + \Delta x, b + \Delta y) \approx f(a, b) + \nabla f(a, b) \cdot (\Delta x, \Delta y)$.</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="jac">
-          <h2 class="topic-title"><span class="num">02</span> The Jacobian Matrix</h2>
+          <h2 class="topic-title"><span class="num">02</span> The Jacobian Matrix ($J_F$)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>For $F: \mathbb{R}^n \to \mathbb{R}^m$, the <strong>Jacobian</strong> $J_F$ is the $m \times n$ matrix of all partial derivatives: $(J_F)_{ij} = \dfrac{\partial F_i}{\partial x_j}$.</p>
+              <p>For $F(x) = (F_1(x), \dots, F_m(x)): \mathbb{R}^n \to \mathbb{R}^m$, the <strong>Jacobian</strong> is the $m \times n$ matrix of every partial derivative:</p>
+              <p>$(J_F)_{ij} = \dfrac{\partial F_i}{\partial x_j}$ &nbsp;<em>(row $i$ = gradient $\nabla F_i^T$)</em></p>
               <ul>
-                <li>Locally, $F(x + h) \approx F(x) + J_F(x)\,h$.</li>
-                <li>$|\det J_F|$ = local area/volume scaling factor.</li>
+                <li><strong>Local linear approximation:</strong> $F(x + h) \approx F(x) + J_F(x)\,h$.</li>
+                <li><strong>Area/volume stretch:</strong> $|\det J_F|$ is the exact factor by which $F$ stretches tiny squares/cubes (used in <a href="34-multiple-integrals.html#coords">34 · Change of Variables</a>!).</li>
+                <li><strong>Given (polar map):</strong> $F(r, \theta) = (r\cos\theta,\; r\sin\theta)$:
+                  $$J_F = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} \;\implies\; \det J_F = r(\cos^2\theta + \sin^2\theta) = {\color{#16a34a}r}$$
+                </li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-jac" viewBox="0 0 540 120" aria-label="Polar rectangle area stretching by factor r"></svg>
+                <figcaption>A tiny (dr × dθ) rectangle in (r, θ) maps to a curved patch of area r · dr · dθ in (x, y).</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -74,7 +89,10 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$J_{G \circ F}(x) = J_G(F(x)) \cdot J_F(x)$ — composing maps simply multiplies their Jacobians.</p>
+              <p>$J_{G \circ F}(x) = J_G\big(F(x)\big) \cdot J_F(x)$ — composing two maps simply multiplies their Jacobian matrices!</p>
+              <ul>
+                <li><strong>Curve special case ($f(r(t))$):</strong> $\dfrac{d}{dt} f\big(r(t)\big) = \nabla f\big(r(t)\big) \cdot r'(t)$.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -84,7 +102,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Chain Rule &amp; Jacobians</a>
             </div>
           </div>
         </section>
@@ -97,5 +115,25 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-jac');
+      // Left: dr x dtheta box
+      svgEl(svg, 'rect', { x: 80, y: 36, width: 58, height: 48, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+      svgText(svg, 109, 64, 'dr·dθ', { color: 'var(--c1)' });
+      svgText(svg, 109, 104, '(r, θ) space', { color: 'var(--text-muted)', size: 9.5 });
+      svgText(svg, 235, 62, '─── J_F (×r) ───→', { color: 'var(--axis)', size: 11 });
+      // Right: scaled curved patch
+      svgEl(svg, 'path', { d: 'M 335 76 L 385 48 A 95 95 0 0 1 428 84 L 372 104 A 55 55 0 0 0 335 76 Z', fill: 'var(--danger-bg)', stroke: 'var(--c2)', 'stroke-width': 2 });
+      svgText(svg, 384, 80, 'r·dr·dθ', { color: 'var(--c2)' });
+      svgText(svg, 384, 114, '(x, y) space', { color: 'var(--text-muted)', size: 9.5 });
+    })();
+  </script>
 </body>
 </html>

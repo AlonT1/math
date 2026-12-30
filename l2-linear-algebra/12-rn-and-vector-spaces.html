@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,9 @@
       <h2>12 · Vector Spaces</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#rn">1. Vectors in ℝⁿ</a></li>
-        <li><a href="#def">2. Vector Space Definition</a></li>
-        <li><a href="#examples">3. Key Examples</a></li>
+        <li><a href="#rn">1. Vectors in ℝⁿ (Arrows &amp; Lists)</a></li>
+        <li><a href="#def">2. Abstract Vector Space Axioms</a></li>
+        <li><a href="#examples">3. Standard Examples</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,7 +45,7 @@
             <span class="badge badge-muted">Alg 1M #20–21</span>
           </div>
           <h1>ℝⁿ &amp; Vector Spaces</h1>
-          <p class="subtitle">Any collection of objects you can add together and scale — arrows, polynomials, matrices, functions.</p>
+          <p class="subtitle">Abstracting "arrows you can add and scale" so the exact same tools work on polynomials, matrices, and functions.</p>
         </header>
 
         <section class="topic" id="rn">
@@ -50,11 +53,18 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$v = (v_1, v_2, \dots, v_n) \in \mathbb{R}^n$ — an ordered list of $n$ real numbers.</p>
+              <p>$v = (v_1, v_2, \dots, v_n) \in \mathbb{R}^n$ — an ordered $n$-tuple of real numbers (drawn as an arrow from $(0, \dots, 0)$ to $v$).</p>
               <ul>
                 <li><strong>Addition (tip-to-tail):</strong> $(1, 2) + (3, -1) = (4, 1)$.</li>
-                <li><strong>Scalar scaling:</strong> $3 \cdot (1, 2) = (3, 6)$ (stretches the arrow by $3\times$).</li>
+                <li><strong>Scalar scaling:</strong> $c \cdot (v_1, v_2) = (cv_1, cv_2)$ — stretches by $|c|$ (and flips direction if $c &lt; 0$).</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-vecadd" viewBox="0 0 540 185" aria-label="Tip-to-tail vector addition u + v"></svg>
+                <div class="controls">
+                  <label><strong>scale c =</strong> <input type="range" id="va-c" min="-1" max="2" step="0.5" value="1" /><span class="readout" id="va-c-val">1</span></label>
+                  <span class="readout" id="va-out">u + 1·v = (4, 1)</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -64,26 +74,28 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>A <strong>vector space</strong> $V$ over a <a href="../l0-bedrock/01-sets-and-fields.html#fields">field</a> $F$ is a set with <strong>addition</strong> and <strong>scalar multiplication</strong> that stays closed inside $V$:</p>
+              <p>A <strong>vector space</strong> $(V, +, \cdot)$ over a <a href="../l0-bedrock/01-sets-and-fields.html#fields">field</a> $F$ is a set with vector addition $+$ and scalar multiplication $\cdot$ obeying:</p>
               <ul>
-                <li>$u, v \in V \implies u + v \in V$ (and has a zero vector $0 \in V$ and negatives $-v$).</li>
-                <li>$c \in F,\; v \in V \implies c \cdot v \in V$.</li>
-                <li>Addition is commutative/associative; scaling distributes over both vector and scalar addition.</li>
+                <li><strong>Closure:</strong> $u + v \in V$ and $c \cdot v \in V$ (never leaves $V$).</li>
+                <li><strong>Addition group:</strong> commutative ($u + v = v + u$), associative, zero vector $\mathbf{0} \in V$, additive inverse $-v \in V$.</li>
+                <li><strong>Scaling rules:</strong> $1 \cdot v = v$, $a(bv) = (ab)v$, $a(u + v) = au + av$, $(a + b)v = av + bv$.</li>
               </ul>
+              <p><strong>Consequence:</strong> $0_F \cdot v = \mathbf{0}$ and $(-1) \cdot v = -v$ automatically hold in <em>every</em> vector space.</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="examples">
-          <h2 class="topic-title"><span class="num">03</span> Key Examples</h2>
+          <h2 class="topic-title"><span class="num">03</span> Standard Examples (With Concrete Elements)</h2>
           <div class="block">
             <div class="block-label">Examples</div>
             <div class="block-body">
               <ul>
-                <li>$\mathbb{R}^n$: ordered $n$-tuples of real numbers (e.g., $(1, 2, 3)$).</li>
-                <li>$\mathbb{P}_n$: polynomials of degree $\le n$ (e.g., $2 + 3x - x^2$).</li>
-                <li>$M_{m \times n}$: all $m \times n$ matrices.</li>
-                <li>Continuous functions $C([a, b])$.</li>
+                <li>$\mathbb{R}^n$: ordered lists (example: $(1, -2, 3) \in \mathbb{R}^3$).</li>
+                <li>$\mathbb{P}_n$: polynomials of degree $\le n$ (example: $2 + 3x - x^2 \in \mathbb{P}_2$).</li>
+                <li>$M_{m \times n}$: $m \times n$ matrices (example: $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} \in M_{2 \times 2}$).</li>
+                <li>$C([a, b])$: continuous functions on $[a, b]$ (example: $f(x) = \sin x$).</li>
+                <li><strong>Not a vector space:</strong> positive numbers $\mathbb{R}_{&gt;0}$ under usual $+, \cdot$ (no $0$, no negatives).</li>
               </ul>
             </div>
           </div>
@@ -94,7 +106,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#20–21)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#20–21: ℝⁿ &amp; Vector Spaces)</a>
             </div>
           </div>
         </section>
@@ -107,5 +119,46 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10.5, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    function drawArrow(svg, x1, y1, x2, y2, col, dash) {
+      svgEl(svg, 'line', { x1, y1, x2, y2, stroke: col, 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-dasharray': dash || '' });
+      const ang = Math.atan2(y2 - y1, x2 - x1), L = 8;
+      if (Math.hypot(x2 - x1, y2 - y1) > 8) {
+        svgEl(svg, 'polygon', {
+          points: `${x2},${y2} ${x2 - L * Math.cos(ang - 0.45)},${y2 - L * Math.sin(ang - 0.45)} ${x2 - L * Math.cos(ang + 0.45)},${y2 - L * Math.sin(ang + 0.45)}`,
+          fill: col
+        });
+      }
+    }
+    (function () {
+      const svg = document.getElementById('svg-vecadd');
+      const cIn = document.getElementById('va-c'), cV = document.getElementById('va-c-val'), out = document.getElementById('va-out');
+      const u = [1, 2], v = [3, -1];
+      function render() {
+        const c = +cIn.value;
+        const sx = u[0] + c * v[0], sy = u[1] + c * v[1];
+        cV.textContent = c;
+        out.textContent = `u + ${c}·v = (${sx}, ${sy})`;
+        svg.innerHTML = '';
+        const ox = 230, oy = 115, S = 28;
+        const px = x => ox + x * S, py = y => oy - y * S;
+        svgEl(svg, 'line', { x1: 60, y1: oy, x2: 490, y2: oy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        svgEl(svg, 'line', { x1: ox, y1: 12, x2: ox, y2: 174, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+        drawArrow(svg, px(0), py(0), px(u[0]), py(u[1]), 'var(--c1)');
+        svgText(svg, px(0.4), py(1.3) - 6, 'u=(1,2)', { color: 'var(--c1)', anchor: 'end' });
+        drawArrow(svg, px(u[0]), py(u[1]), px(sx), py(sy), 'var(--c2)');
+        drawArrow(svg, px(0), py(0), px(sx), py(sy), 'var(--c3)', '5 3');
+        svgText(svg, px(sx) + (sx >= 0 ? 8 : -8), py(sy) - 6, `(${sx},${sy})`, { color: 'var(--c3)', anchor: sx >= 0 ? 'start' : 'end' });
+      }
+      cIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,9 +28,11 @@
       <h2>07 · Exponentials &amp; Logs</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#exp">1. Exponential Rules</a></li>
-        <li><a href="#log">2. Logarithms</a></li>
-        <li><a href="#log-rules">3. Log Rules</a></li>
+        <li><a href="#exp">1. Exponential Function &amp; Rules</a></li>
+        <li><a href="#e">2. The Natural Base e</a></li>
+        <li><a href="#log">3. Logarithms (Inverse of aˣ)</a></li>
+        <li><a href="#log-rules">4. Log Rules (Why They Work)</a></li>
+        <li><a href="#eqs">5. Solving Exp &amp; Log Equations</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -44,52 +49,118 @@
             <span class="badge badge-muted">Prep Ch. 7</span>
           </div>
           <h1>Exponentials &amp; Logarithms</h1>
-          <p class="subtitle">Repeated scaling and the question that undoes it: "how many times did we scale?"</p>
+          <p class="subtitle">Repeated scaling — and the inverse question that asks "how many scalings did it take?"</p>
         </header>
 
         <section class="topic" id="exp">
-          <h2 class="topic-title"><span class="num">01</span> Exponential Rules</h2>
+          <h2 class="topic-title"><span class="num">01</span> Exponential Function &amp; Rules</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$f(x) = {\color{#2563eb}a}^{\color{#dc2626}x}$ &nbsp;<em>(${\color{#2563eb}a} &gt; 0,\; {\color{#2563eb}a} \ne 1$)</em> — from <a href="../l0-bedrock/00-operations-and-units.html#exponents">00 · Exponents</a>, repeated scaling by ${\color{#2563eb}a}$.</p>
+              <p>$f({\color{#dc2626}x}) = {\color{#2563eb}a}^{\color{#dc2626}x}$ &nbsp;<em>(${\color{#2563eb}a} &gt; 0,\; {\color{#2563eb}a} \ne 1$)</em> — from <a href="../l0-bedrock/00-operations-and-units.html#exponents">00 · Exponents</a>.</p>
               <ul>
-                <li>${\color{#2563eb}a}^x \cdot {\color{#2563eb}a}^y = {\color{#2563eb}a}^{x+y}$ &nbsp;<em>(example: $2^2 \cdot 2^3 = 2^5 = 32$)</em></li>
-                <li>$\dfrac{{\color{#2563eb}a}^x}{{\color{#2563eb}a}^y} = {\color{#2563eb}a}^{x-y}$ &nbsp;<em>(example: $2^5 / 2^2 = 2^3 = 8$)</em></li>
-                <li>$({\color{#2563eb}a}^x)^y = {\color{#2563eb}a}^{x \cdot y}$ &nbsp;<em>(example: $(2^3)^2 = 2^6 = 64$)</em></li>
-                <li>${\color{#2563eb}a}^{-x} = \dfrac{1}{{\color{#2563eb}a}^x}$ &nbsp;<em>(example: $2^{-3} = \frac{1}{8}$)</em></li>
-                <li>${\color{#2563eb}a}^{1/n} = \sqrt[n]{{\color{#2563eb}a}}$ &nbsp;<em>(example: $8^{1/3} = 2$)</em></li>
+                <li><strong>Inputs:</strong> base ${\color{#2563eb}a}$, exponent ${\color{#dc2626}x} \in \mathbb{R}$ · <strong>Output:</strong> always strictly positive ($a^x &gt; 0$).</li>
+                <li>${\color{#2563eb}a} &gt; 1$: <strong>exponential growth</strong> (doubles, triples, explodes right).</li>
+                <li>$0 &lt; {\color{#2563eb}a} &lt; 1$: <strong>exponential decay</strong> (halves toward $0$, never hits $0$).</li>
+                <li><strong>Why ban ${\color{#2563eb}a} \le 0$?</strong> $(-2)^{1/2} = \sqrt{-2}$ isn't real. <strong>Why ban ${\color{#2563eb}a} = 1$?</strong> $1^x = 1$ is flat and has no inverse.</li>
               </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Rules</div>
+            <div class="block-body">
+              <ul>
+                <li>$a^x \cdot a^y = a^{x+y}$ &nbsp;<em>(example: $2^2 \cdot 2^3 = (2\cdot 2)(2\cdot 2\cdot 2) = 2^5 = 32$)</em></li>
+                <li>$a^x / a^y = a^{x-y}$ &nbsp;<em>(example: $2^5 / 2^2 = 2^3 = 8$)</em></li>
+                <li>$(a^x)^y = a^{x \cdot y}$ &nbsp;<em>(example: $(2^3)^2 = 8^2 = 64 = 2^6$)</em></li>
+                <li>$a^0 = 1$ · $a^{-x} = 1/a^x$ &nbsp;<em>(example: $2^{-3} = 1/8$)</em></li>
+                <li>$a^{m/n} = \sqrt[n]{a^m}$ &nbsp;<em>(example: $8^{2/3} = (\sqrt[3]{8})^2 = 2^2 = 4$)</em></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="e">
+          <h2 class="topic-title"><span class="num">02</span> The Natural Base $e$</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$e = \displaystyle\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.71828\dots$</p>
+              <ul>
+                <li><strong>Given:</strong> start with $1$, grow by $100\%$ divided into $n$ tiny compounding steps:
+                  <ul>
+                    <li>$n = 1$: $(1 + 1)^1 = 2$</li>
+                    <li>$n = 4$: $(1 + 1/4)^4 \approx 2.441$</li>
+                    <li>$n = 100$: $(1 + 1/100)^{100} \approx 2.705$</li>
+                    <li>$n \to \infty$: approaches $e \approx 2.71828\dots$</li>
+                  </ul>
+                </li>
+                <li>Special in calculus: $e^x$ is the <strong>only</strong> nonzero function whose slope equals its own height everywhere ($(e^x)' = e^x$).</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Jacob Bernoulli (1683) discovered $e$ via compound interest; Leonhard Euler named it $e$.</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="log">
-          <h2 class="topic-title"><span class="num">02</span> Logarithms</h2>
+          <h2 class="topic-title"><span class="num">03</span> Logarithms (Inverse of $a^x$)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <p>$\log_{\color{#2563eb}a}({\color{#16a34a}y}) = {\color{#dc2626}x} \;\iff\; {\color{#2563eb}a}^{\color{#dc2626}x} = {\color{#16a34a}y}$ &nbsp;<em>(${\color{#2563eb}a} &gt; 0,\; {\color{#2563eb}a} \ne 1,\; {\color{#16a34a}y} &gt; 0$)</em></p>
               <ul>
-                <li><strong>Intuition:</strong> a logarithm asks <em>"to what power ${\color{#dc2626}x}$ must I raise base ${\color{#2563eb}a}$ to get ${\color{#16a34a}y}$?"</em></li>
+                <li><strong>Inputs:</strong> base ${\color{#2563eb}a}$, result ${\color{#16a34a}y} &gt; 0$ · <strong>Output:</strong> exponent ${\color{#dc2626}x}$ ("how many times did we scale by $a$?").</li>
                 <li><strong>Given:</strong> $\log_{\color{#2563eb}2}({\color{#16a34a}8}) = {\color{#dc2626}3}$ because ${\color{#2563eb}2}^{\color{#dc2626}3} = {\color{#16a34a}8}$.</li>
-                <li>Natural log: $\ln(x) = \log_e(x)$, where $e \approx 2.718$.</li>
+                <li><strong>Given:</strong> $\log_{10}(1000) = 3$ · $\log_2(1/4) = -2$ · $\log_a(1) = 0$ (any base!).</li>
+                <li><strong>Domain:</strong> ${\color{#16a34a}y &gt; 0}$ only — because $a^x$ can never be $0$ or negative.</li>
+                <li><strong>Notation:</strong> $\ln(x) = \log_e(x)$ (<em>natural log</em>); $\log(x)$ usually means $\log_{10}(x)$ or $\ln(x)$.</li>
               </ul>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">John Napier (1614) introduced logarithms to turn huge multiplications into simple additions.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">John Napier (1614) invented logarithms to turn massive multiplications into simple additions.</p>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <p>Because $\log_a(x)$ is the <a href="05-functions-and-graphs.html#inverse">inverse</a> of $a^x$, their graphs are exact mirror reflections across the dashed line $y = x$. Default: $a = 2$.</p>
+              <figure class="diagram">
+                <svg id="svg-explog" viewBox="0 0 540 200" aria-label="Exponential a^x and logarithm log_a(x) reflected across y=x"></svg>
+                <div class="controls">
+                  <label><strong>base a =</strong> <input type="range" id="el-a" min="1.5" max="4" step="0.5" value="2" /><span class="readout" id="el-a-val">2</span></label>
+                  <span class="readout" id="el-out">2³ = 8  ↔  log₂(8) = 3</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="log-rules">
-          <h2 class="topic-title"><span class="num">03</span> Log Rules</h2>
+          <h2 class="topic-title"><span class="num">04</span> Log Rules (Why They Work)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
+              <p>Logs output <strong>exponents</strong>, so every log rule is just an exponent rule read backwards:</p>
               <ul>
-                <li>$\log_a(xy) = \log_a(x) + \log_a(y)$ &nbsp;<em>(multiplication → addition)</em></li>
-                <li>$\log_a(x/y) = \log_a(x) - \log_a(y)$ &nbsp;<em>(division → subtraction)</em></li>
-                <li>$\log_a(x^k) = k \cdot \log_a(x)$ &nbsp;<em>(powers drop out front)</em></li>
-                <li>Change of base: $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$</li>
+                <li>$\log_a(xy) = \log_a(x) + \log_a(y)$ &nbsp;<em>(since $a^u \cdot a^v = a^{u+v}$; example: $\log_2(4 \cdot 8) = 2 + 3 = 5$)</em></li>
+                <li>$\log_a(x/y) = \log_a(x) - \log_a(y)$ &nbsp;<em>(example: $\log_2(8 / 2) = 3 - 1 = 2$)</em></li>
+                <li>$\log_a(x^k) = k \cdot \log_a(x)$ &nbsp;<em>(example: $\log_2(8^2) = 2 \cdot 3 = 6$)</em></li>
+                <li><strong>Change of base:</strong> $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$ &nbsp;<em>(example: $\log_2(8) = \dfrac{\ln 8}{\ln 2} = 3$)</em></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="eqs">
+          <h2 class="topic-title"><span class="num">05</span> Solving Exponential &amp; Log Equations</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $3 \cdot 2^{\color{#2563eb}x} = 48$.</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{aligned}
+              2^{\color{#2563eb}x} &= \frac{48}{3} = 16 && \text{\small (isolate the power)} \\
+              {\color{#2563eb}x} &= \log_2(16) = {\color{#16a34a}4} && \text{\small (apply } \log_2 \text{ to both sides)}
+              \end{aligned}$$</div>
+              <ul>
+                <li><strong>Monotonicity trap for inequalities:</strong> if base ${\color{#2563eb}a &gt; 1}$, keep the sign ($2^x &lt; 8 \iff x &lt; 3$). If ${\color{#dc2626}0 &lt; a &lt; 1}$, <strong>flip the sign</strong> ($(1/2)^x &lt; 1/8 \iff x &gt; 3$).</li>
               </ul>
             </div>
           </div>
@@ -113,5 +184,59 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-explog');
+      const aIn = document.getElementById('el-a'), aV = document.getElementById('el-a-val'), out = document.getElementById('el-out');
+      function render() {
+        const a = +aIn.value;
+        aV.textContent = a;
+        const p3 = +(a * a * a).toFixed(1);
+        out.textContent = `${a}³ = ${p3}  ↔  log_${a}(${p3}) = 3`;
+        svg.innerHTML = '';
+        const cx = 240, cy = 128, s = 22;
+        const px = x => cx + x * s, py = y => cy - y * s;
+        svgEl(svg, 'line', { x1: 60, y1: cy, x2: 490, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 186, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        // y = x mirror
+        svgEl(svg, 'line', { x1: px(-2.5), y1: py(-2.5), x2: px(5.2), y2: py(5.2), stroke: 'var(--text-muted)', 'stroke-width': 1.3, 'stroke-dasharray': '5 4' });
+        // a^x
+        let d1 = '', st1 = false;
+        for (let x = -4; x <= 4; x += 0.08) {
+          const y = Math.pow(a, x);
+          if (y > 5.2) { st1 = false; continue; }
+          d1 += (st1 ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);
+          st1 = true;
+        }
+        svgEl(svg, 'path', { d: d1, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.5 });
+        // log_a(x)
+        let d2 = '', st2 = false;
+        for (let x = 0.06; x <= 10.5; x += 0.12) {
+          const y = Math.log(x) / Math.log(a);
+          if (y < -2.4 || y > 5.2) { st2 = false; continue; }
+          d2 += (st2 ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);
+          st2 = true;
+        }
+        svgEl(svg, 'path', { d: d2, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.5 });
+        // Anchor pair (0,1) <-> (1,0) and (1,a) <-> (a,1)
+        svgEl(svg, 'circle', { cx: px(0), cy: py(1), r: 4, fill: 'var(--c1)' });
+        svgEl(svg, 'circle', { cx: px(1), cy: py(0), r: 4, fill: 'var(--c2)' });
+        svgEl(svg, 'circle', { cx: px(1), cy: py(a), r: 4, fill: 'var(--c1)' });
+        svgEl(svg, 'circle', { cx: px(a), cy: py(1), r: 4, fill: 'var(--c2)' });
+        svgText(svg, px(1) - 10, py(a) - 6, `(1, ${a})`, { color: 'var(--c1)', anchor: 'end' });
+        svgText(svg, px(a) + 8, py(1) + 14, `(${a}, 1)`, { color: 'var(--c2)', anchor: 'start' });
+        svgText(svg, 95, 34, `y = ${a}ˣ`, { color: 'var(--c1)', anchor: 'start', size: 11 });
+        svgText(svg, 95, 50, `y = log_${a}(x)`, { color: 'var(--c2)', anchor: 'start', size: 11 });
+      }
+      aIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

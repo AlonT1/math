@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,10 @@
       <h2>20 · Limits &amp; Continuity</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#limit">1. Limit Intuition</a></li>
-        <li><a href="#eps-delta">2. ε–δ Definition</a></li>
-        <li><a href="#cont">3. Continuity</a></li>
+        <li><a href="#limit">1. Limit Intuition &amp; One-Sided</a></li>
+        <li><a href="#eps-delta">2. ε–δ Game</a></li>
+        <li><a href="#rules">3. Squeeze Theorem &amp; Key Limits</a></li>
+        <li><a href="#cont">4. Continuity &amp; Discontinuities</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -38,47 +42,77 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Layer 3 · Calculus</span>
-            <span class="badge badge-muted">Prep Ch. 12 · Calc 1</span>
+            <span class="badge">Layer 3 · Single-Variable Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 12 · Calc 1 (104003)</span>
           </div>
           <h1>Limits &amp; Continuity</h1>
-          <p class="subtitle">What value a function approaches as you get arbitrarily close — even if there's a hole at that exact spot.</p>
+          <p class="subtitle">Predicting where a curve is heading as you sneak up on $x = a$ — even if the exact point $x = a$ is missing.</p>
         </header>
 
         <section class="topic" id="limit">
-          <h2 class="topic-title"><span class="num">01</span> Limit Intuition</h2>
+          <h2 class="topic-title"><span class="num">01</span> Limit Intuition &amp; One-Sided Limits</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <p>$\displaystyle\lim_{{\color{#2563eb}x} \to a} f({\color{#2563eb}x}) = {\color{#dc2626}L}$</p>
               <ul>
-                <li>As ${\color{#2563eb}x}$ gets arbitrarily close to $a$ (from both left and right, without needing ${\color{#2563eb}x} = a$), $f({\color{#2563eb}x})$ gets arbitrarily close to ${\color{#dc2626}L}$.</li>
-                <li><strong>Given:</strong> $f(x) = \frac{x^2 - 1}{x - 1}$ is undefined at $x = 1$, yet as $x \to 1$, $f(x) \to {\color{#dc2626}2}$.</li>
+                <li><strong>Meaning:</strong> as ${\color{#2563eb}x}$ gets arbitrarily close to $a$ (<strong>without</strong> needing ${\color{#2563eb}x} = a$), $f({\color{#2563eb}x})$ gets arbitrarily close to ${\color{#dc2626}L}$.</li>
+                <li><strong>Both sides must agree:</strong> $\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L$.</li>
+                <li><strong>Given (a hole):</strong> $f(x) = \dfrac{x^2 - 1}{x - 1}$ is undefined at $x = 1$ (gives $0/0$!). Factor for $x \ne 1$:
+                  $\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1 \;\xrightarrow{x \to 1}\; {\color{#dc2626}2}$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="eps-delta">
-          <h2 class="topic-title"><span class="num">02</span> $\varepsilon$–$\delta$ Definition</h2>
+          <h2 class="topic-title"><span class="num">02</span> The $\varepsilon$–$\delta$ Game</h2>
           <div class="block">
-            <div class="block-label">Intuition</div>
+            <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>For every tolerance ${\color{#dc2626}\varepsilon} &gt; 0$ around ${\color{#dc2626}L}$, there exists a window ${\color{#2563eb}\delta} &gt; 0$ around $a$ such that:</p>
+              <p>For <strong>every</strong> output tolerance ${\color{#dc2626}\varepsilon &gt; 0}$ around $L$, there exists an input window ${\color{#2563eb}\delta &gt; 0}$ around $a$ such that:</p>
               <p>$0 &lt; |x - a| &lt; {\color{#2563eb}\delta} \;\implies\; |f(x) - L| &lt; {\color{#dc2626}\varepsilon}$.</p>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Augustin-Louis Cauchy and Karl Weierstrass (1800s) turned "gets close to" into this exact game.</p>
+              <ul>
+                <li><strong>Logic move:</strong> you pick ANY tiny target band ${\color{#dc2626}\varepsilon}$ on the $y$-axis; I win if I can narrow the $x$-axis band ${\color{#2563eb}\delta}$ so the entire curve inside $(a - \delta, a + \delta)$ stays inside $(L - \varepsilon, L + \varepsilon)$.</li>
+                <li><strong>Why $0 &lt; |x - a|$?</strong> Excludes $x = a$ itself — holes don't affect the limit!</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-eps" viewBox="0 0 540 190" aria-label="Epsilon-delta tolerance box around (a, L)"></svg>
+                <div class="controls">
+                  <label><strong>ε =</strong> <input type="range" id="ep-e" min="0.3" max="1.5" step="0.2" value="0.9" /><span class="readout" id="ep-e-val">0.9</span></label>
+                  <span class="readout" id="ep-out">matching δ = 0.45 (for f(x) = 2x)</span>
+                </div>
+              </figure>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Augustin-Louis Cauchy and Karl Weierstrass (1800s) replaced vague "infinitely small" talk with this exact $\varepsilon$–$\delta$ definition.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="rules">
+          <h2 class="topic-title"><span class="num">03</span> Squeeze Theorem &amp; Landmark Limits</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Squeeze (Sandwich) Theorem:</strong> if $g(x) \le f(x) \le h(x)$ near $a$, and $\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L$, then $\lim_{x \to a} f(x) = L$.</li>
+                <li><strong>Trig limit:</strong> $\displaystyle\lim_{x \to 0} \frac{\sin x}{x} = 1$ (in radians — basis of $(\sin x)' = \cos x$).</li>
+                <li><strong>Exponential limit:</strong> $\displaystyle\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e \approx 2.718$.</li>
+                <li><strong>Asymptotes:</strong> vertical when $f(x) \to \pm\infty$ as $x \to a$; horizontal when $f(x) \to L$ as $x \to \pm\infty$.</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="cont">
-          <h2 class="topic-title"><span class="num">03</span> Continuity</h2>
+          <h2 class="topic-title"><span class="num">04</span> Continuity &amp; Types of Discontinuities</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$f$ is <strong>continuous</strong> at $a$ if: $\displaystyle\lim_{x \to a} f(x) = f(a)$.</p>
+              <p>$f$ is <strong>continuous at $a$</strong> $\iff$ three checks hold: (1) $f(a)$ is defined, (2) $\lim_{x \to a} f(x)$ exists, and (3) $\displaystyle\lim_{x \to a} f(x) = f(a)$.</p>
               <ul>
-                <li>No hole, no jump, no vertical asymptote at $a$ — you can draw the graph through $a$ without lifting your pen.</li>
+                <li><strong>Removable (hole):</strong> limit exists, just disagrees with or misses $f(a)$ (example: $\frac{x^2 - 1}{x - 1}$ at $x = 1$).</li>
+                <li><strong>Jump:</strong> left and right limits exist, but disagree (example: step function at $x = 0$).</li>
+                <li><strong>Infinite (asymptote):</strong> explodes to $\pm\infty$ (example: $1/x$ at $x = 0$).</li>
               </ul>
             </div>
           </div>
@@ -89,7 +123,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003) — Limits &amp; Continuity</a>
             </div>
           </div>
         </section>
@@ -102,5 +136,39 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 10, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-eps');
+      const eIn = document.getElementById('ep-e'), eV = document.getElementById('ep-e-val'), out = document.getElementById('ep-out');
+      function render() {
+        const eps = +eIn.value, del = eps / 2;
+        eV.textContent = eps.toFixed(1);
+        out.textContent = `matching δ = ${del.toFixed(2)} (for f(x) = 2x near a = 1)`;
+        svg.innerHTML = '';
+        const a = 1, L = 2, ox = 160, oy = 152, sx = 110, sy = 36;
+        const px = x => ox + x * sx, py = y => oy - y * sy;
+        // Tolerance bands
+        svgEl(svg, 'rect', { x: 60, y: py(L + eps), width: 420, height: 2 * eps * sy, fill: 'var(--danger-bg)', stroke: 'var(--c2)', 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+        svgEl(svg, 'rect', { x: px(a - del), y: 12, width: 2 * del * sx, height: 158, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 1, 'stroke-dasharray': '4 3' });
+        svgEl(svg, 'line', { x1: 60, y1: oy, x2: 480, y2: oy, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+        svgEl(svg, 'line', { x1: ox, y1: 12, x2: ox, y2: 170, stroke: 'var(--axis)', 'stroke-width': 1.3 });
+        // Line f(x) = 2x
+        svgEl(svg, 'line', { x1: px(-0.5), y1: py(-1), x2: px(2.3), y2: py(4.6), stroke: 'var(--heading)', 'stroke-width': 2.5 });
+        svgEl(svg, 'circle', { cx: px(a), cy: py(L), r: 5.5, fill: 'var(--surface)', stroke: 'var(--c3)', 'stroke-width': 2.4 });
+        svgText(svg, 468, py(L + eps) + 12, `L+ε`, { color: 'var(--c2)', anchor: 'end' });
+        svgText(svg, 468, py(L - eps) - 4, `L−ε`, { color: 'var(--c2)', anchor: 'end' });
+        svgText(svg, px(a - del), 166, `a−δ`, { color: 'var(--c1)' });
+        svgText(svg, px(a + del), 166, `a+δ`, { color: 'var(--c1)' });
+      }
+      eIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,10 @@
       <h2>13 · Subspaces</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#subspace">1. Subspace Test</a></li>
-        <li><a href="#int-sum">2. Intersection &amp; Sum</a></li>
-        <li><a href="#direct">3. Direct Sum (U ⊕ W)</a></li>
+        <li><a href="#subspace">1. The 3-Step Subspace Test</a></li>
+        <li><a href="#examples">2. Examples &amp; Non-Examples</a></li>
+        <li><a href="#int-sum">3. Intersection vs Sum vs Union</a></li>
+        <li><a href="#direct">4. Direct Sum (U ⊕ W)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,46 +46,68 @@
             <span class="badge badge-muted">Alg 1M #22–25</span>
           </div>
           <h1>Subspaces &amp; Direct Sums</h1>
-          <p class="subtitle">Flat slices passing through the origin — and splitting a space cleanly with zero overlap.</p>
+          <p class="subtitle">Flat slices pinned at the origin — and splitting a whole space cleanly with zero overlap.</p>
         </header>
 
         <section class="topic" id="subspace">
-          <h2 class="topic-title"><span class="num">01</span> Subspace Test</h2>
+          <h2 class="topic-title"><span class="num">01</span> The 3-Step Subspace Test</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$W \subseteq V$ is a <strong>subspace</strong> if and only if 3 quick checks pass:</p>
+              <p>A subset $W \subseteq V$ is a <strong>subspace</strong> ($W \le V$) $\iff$ these 3 checks pass (you don't need to re-check all 8 vector space axioms — $W$ inherits them from $V$):</p>
               <ul>
-                <li>$0 \in W$ (passes through the origin).</li>
-                <li>Closed under addition: $u, v \in W \implies u + v \in W$.</li>
-                <li>Closed under scaling: $c \in F,\; u \in W \implies cu \in W$.</li>
+                <li><strong>1. Contains zero:</strong> $\mathbf{0} \in W$ (proves $W$ is non-empty and passes through the origin).</li>
+                <li><strong>2. Closed under $+$:</strong> $u, v \in W \implies u + v \in W$.</li>
+                <li><strong>3. Closed under scaling:</strong> $c \in F,\; u \in W \implies c \cdot u \in W$.</li>
               </ul>
-              <p><strong>Given:</strong> a line through $(0,0)$ in $\mathbb{R}^2$ is a subspace; a line $y = x + 1$ is <em>not</em> (misses $(0,0)$).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="examples">
+          <h2 class="topic-title"><span class="num">02</span> Examples &amp; Non-Examples</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>YES:</strong> line $y = 2x$ in $\mathbb{R}^2$ (passes through $(0, 0)$).</li>
+                <li><strong>NO:</strong> line $y = 2x + 1$ in $\mathbb{R}^2$ (misses $(0, 0)$!).</li>
+                <li><strong>YES:</strong> symmetric matrices $\{A \in M_n : A^T = A\}$.</li>
+                <li><strong>YES:</strong> solution set of a homogeneous system $\{x : Ax = 0\}$ (null space).</li>
+                <li><strong>NO:</strong> first quadrant $\{(x, y) : x \ge 0, y \ge 0\}$ (scaling by $c = -1$ leaves it).</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-sub" viewBox="0 0 540 165" aria-label="Subspace line through origin vs shifted line"></svg>
+                <figcaption>Blue: subspace y = 2x (passes through origin) · Red: not a subspace y = 2x + 1 (misses origin).</figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="int-sum">
-          <h2 class="topic-title"><span class="num">02</span> Intersection &amp; Sum</h2>
+          <h2 class="topic-title"><span class="num">03</span> Intersection vs Sum vs Union</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Intersection $U \cap W$:</strong> always a subspace (vectors in <em>both</em>).</li>
-                <li><strong>Sum $U + W = \{u + w : u \in U, w \in W\}$:</strong> always a subspace.</li>
-                <li><strong>Union $U \cup W$:</strong> usually <em>not</em> a subspace (adding a vector from $U$ and $W$ leaves the union).</li>
+                <li><strong>Intersection $U \cap W$:</strong> vectors in <em>both</em> $U$ and $W$ — <strong>always</strong> a subspace.</li>
+                <li><strong>Sum $U + W = \{u + w : u \in U,\; w \in W\}$:</strong> smallest subspace containing both $U$ and $W$ — <strong>always</strong> a subspace.</li>
+                <li><strong>Union $U \cup W$:</strong> almost <strong>never</strong> a subspace! Example: in $\mathbb{R}^2$, let $U = x$-axis, $W = y$-axis. $(1, 0) \in U$ and $(0, 1) \in W$, yet $(1, 0) + (0, 1) = (1, 1) \notin U \cup W$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="direct">
-          <h2 class="topic-title"><span class="num">03</span> Direct Sum ($U \oplus W$)</h2>
+          <h2 class="topic-title"><span class="num">04</span> Direct Sum ($U \oplus W$)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$V = U \oplus W$ means $V = U + W$ <strong>and</strong> $U \cap W = \{0\}$.</p>
-              <p><strong>Result:</strong> every vector $v \in V$ decomposes <strong>uniquely</strong> as $v = u + w$ ($u \in U, w \in W$).</p>
+              <p>$V = U \oplus W \;\iff\; V = U + W$ <strong>and</strong> $U \cap W = \{\mathbf{0}\}$.</p>
+              <ul>
+                <li><strong>Why it matters:</strong> every $v \in V$ splits <strong>uniquely</strong> as $v = u + w$ ($u \in U,\; w \in W$).</li>
+                <li><strong>Given:</strong> every square matrix $A$ splits uniquely into symmetric + skew-symmetric: $A = \frac{A + A^T}{2} + \frac{A - A^T}{2}$.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -91,7 +117,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#22–25)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#22–25: Subspaces &amp; Direct Sums)</a>
             </div>
           </div>
         </section>
@@ -104,5 +130,19 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-sub');
+      const cx = 270, cy = 96, s = 26;
+      const px = x => cx + x * s, py = y => cy - y * s;
+      svgEl(svg, 'line', { x1: 90, y1: cy, x2: 450, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      svgEl(svg, 'line', { x1: cx, y1: 14, x2: cx, y2: 152, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      svgEl(svg, 'line', { x1: px(-2.2), y1: py(-2.2), x2: px(3.2), y2: py(3.2), stroke: 'var(--c1)', 'stroke-width': 2.6 });
+      svgEl(svg, 'line', { x1: px(-3), y1: py(-1.8), x2: px(2.5), y2: py(3.7), stroke: 'var(--c2)', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' });
+      svgEl(svg, 'circle', { cx, cy, r: 5, fill: 'var(--c1)' });
+    })();
+  </script>
 </body>
 </html>

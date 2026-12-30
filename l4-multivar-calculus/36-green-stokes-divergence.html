@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,10 @@
       <h2>36 · Green, Stokes &amp; Divergence</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#green">1. Green's Theorem (2D)</a></li>
-        <li><a href="#stokes">2. Stokes' Theorem (3D Curl)</a></li>
-        <li><a href="#div">3. Divergence Theorem (3D Flux)</a></li>
+        <li><a href="#unity">1. One Theorem in 4 Dimensions</a></li>
+        <li><a href="#green">2. Green's Theorem (2D)</a></li>
+        <li><a href="#stokes">3. Stokes' Theorem (3D Curl)</a></li>
+        <li><a href="#div">4. Divergence Theorem (3D Flux)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -39,41 +43,70 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Green, Stokes &amp; Divergence</h1>
-          <p class="subtitle">One unifying idea: adding up local change inside a region equals what happens on its boundary.</p>
+          <p class="subtitle">Every single one says the same thing: adding up local change <em>inside</em> a region equals the net flow on its <em>boundary</em>.</p>
         </header>
 
+        <section class="topic" id="unity">
+          <h2 class="topic-title"><span class="num">01</span> One Theorem, Four Forms</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Split any region into tiny cells. Every interior wall gets crossed twice in opposite directions — so interior flows <strong>cancel completely</strong>, leaving only the outer boundary!</p>
+              <ul>
+                <li><strong>FTC (1D):</strong> $\int_a^b f' = f(b) - f(a)$</li>
+                <li><strong>Line Integral (1D curve):</strong> $\int_C \nabla \phi \cdot dr = \phi(B) - \phi(A)$</li>
+                <li><strong>Green / Stokes (2D surface):</strong> $\iint_S (\nabla \times F) \cdot d\mathbf{S} = \oint_{\partial S} F \cdot dr$</li>
+                <li><strong>Divergence (3D volume):</strong> $\iiint_E (\nabla \cdot F)\,dV = \iint_{\partial E} F \cdot d\mathbf{S}$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="green">
-          <h2 class="topic-title"><span class="num">01</span> Green's Theorem (2D)</h2>
+          <h2 class="topic-title"><span class="num">02</span> Green's Theorem (2D)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <p>$\displaystyle\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA$</p>
-              <p>Total circulation around the boundary $\partial D$ equals the sum of all tiny spins inside $D$.</p>
+              <ul>
+                <li>$\partial D$ must be positively oriented (counterclockwise — region $D$ stays on your left).</li>
+                <li><strong>Given:</strong> from <a href="35-line-and-surface-integrals.html#vector-line">35 · swirling field</a> $F = (-y, x)$ on unit disk $D$: $Q_x - P_y = 1 - (-1) = 2$, so $\iint_D 2\,dA = 2(\pi \cdot 1^2) = {\color{#16a34a}2\pi}$ — exact match!</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-green" viewBox="0 0 540 130" aria-label="Interior spins canceling leaving outer boundary circulation"></svg>
+                <figcaption>Shared inner edges cancel (opposite arrows) — only the outer boundary loop survives.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="stokes">
-          <h2 class="topic-title"><span class="num">02</span> Stokes' Theorem (3D Curl)</h2>
+          <h2 class="topic-title"><span class="num">03</span> Stokes' Theorem (3D Curl)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\oint_{\partial S} F \cdot dr = \iint_S (\nabla \times F) \cdot dS$</p>
-              <p>Green's Theorem lifted onto any curved 3D surface $S$.</p>
+              <p>$\displaystyle\oint_{\partial S} F \cdot dr = \iint_S (\nabla \times F) \cdot d\mathbf{S}$</p>
+              <ul>
+                <li>Green's Theorem lifted onto any curved 3D surface $S$ with boundary loop $\partial S$ (orientation follows right-hand rule: fingers along $\partial S$, thumb points along $\hat{n}$).</li>
+                <li><strong>Magic shortcut:</strong> any two surfaces sharing the same rim $\partial S$ give the exact same curl flux — pick the flattest cap!</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="div">
-          <h2 class="topic-title"><span class="num">03</span> Divergence Theorem (3D Flux)</h2>
+          <h2 class="topic-title"><span class="num">04</span> Divergence Theorem (Gauss, 3D Flux)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\iint_{\partial E} F \cdot dS = \iiint_E (\nabla \cdot F)\,dV$</p>
-              <p>Total flow leaving the closed surface $\partial E$ equals the sum of all sources/sinks inside volume $E$.</p>
+              <p>$\displaystyle\iint_{\partial E} F \cdot d\mathbf{S} = \iiint_E (\nabla \cdot F)\,dV$</p>
+              <ul>
+                <li>Closed surface $\partial E$ oriented <strong>outward</strong>.</li>
+                <li><strong>Given:</strong> $F = (x, y, z)$ leaving the unit ball $E$ ($R = 1$). Divergence $\nabla \cdot F = 1 + 1 + 1 = 3$ → Flux $= 3 \cdot \text{Vol}(E) = 3 \cdot \frac{4}{3}\pi(1)^3 = {\color{#16a34a}4\pi}$.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -83,7 +116,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Green, Stokes &amp; Divergence</a>
             </div>
           </div>
         </section>
@@ -96,5 +129,19 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-green');
+      // 2x2 grid of little CCW loops
+      [[190, 22], [270, 22], [190, 66], [270, 66]].forEach(([x, y]) => {
+        svgEl(svg, 'rect', { x, y, width: 72, height: 38, rx: 4, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+        svgEl(svg, 'circle', { cx: x + 36, cy: y + 19, r: 10, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.6 });
+      });
+      // Outer boundary bold green
+      svgEl(svg, 'rect', { x: 186, y: 18, width: 160, height: 90, rx: 6, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 3.2 });
+    })();
+  </script>
 </body>
 </html>

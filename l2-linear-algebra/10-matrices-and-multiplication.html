@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,9 +28,10 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#def">1. What Is a Matrix?</a></li>
-        <li><a href="#add-scale">2. Addition &amp; Scalar Multiplication</a></li>
+        <li><a href="#add-scale">2. Addition &amp; Scalar Scaling</a></li>
         <li><a href="#mul">3. Matrix Multiplication</a></li>
-        <li><a href="#transpose">4. Identity &amp; Transpose</a></li>
+        <li><a href="#props">4. Properties &amp; Non-Commutativity</a></li>
+        <li><a href="#transpose">5. Identity, Transpose &amp; Symmetric</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -43,7 +47,7 @@
             <span class="badge badge-muted">Alg 1M #11–14</span>
           </div>
           <h1>Matrices &amp; Multiplication</h1>
-          <p class="subtitle">Rectangular tables of numbers — and how multiplying them combines linear operations.</p>
+          <p class="subtitle">Rectangular grids of numbers — and the row-by-column rule that lets them compose linear transformations.</p>
         </header>
 
         <section class="topic" id="def">
@@ -51,11 +55,14 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>An ${\color{#2563eb}m} \times {\color{#dc2626}n}$ matrix $A$ is a grid of numbers with ${\color{#2563eb}m}$ <strong>rows</strong> and ${\color{#dc2626}n}$ <strong>columns</strong>.</p>
+              <p>$A \in M_{{\color{#2563eb}m} \times {\color{#dc2626}n}}(F)$ is a rectangular array of ${\color{#2563eb}m}$ <strong>rows</strong> and ${\color{#dc2626}n}$ <strong>columns</strong> of numbers from a <a href="../l0-bedrock/01-sets-and-fields.html#fields">field</a> $F$.</p>
               <ul>
-                <li>Entry $a_{ij}$ sits in row $i$, column $j$ (row always comes first).</li>
-                <li>Square matrix: $m = n$.</li>
+                <li>Entry $a_{ij}$ sits in <strong>row $i$</strong>, <strong>column $j$</strong> (row always comes first).</li>
+                <li><strong>Square matrix:</strong> $m = n$. <strong>Diagonal:</strong> entries $a_{11}, a_{22}, \dots, a_{nn}$.</li>
+                <li><strong>Trace:</strong> $\text{tr}(A) = \sum_{i=1}^n a_{ii}$ (sum of diagonal entries).</li>
+                <li><strong>Given:</strong> $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$ has size $2 \times 3$, and $a_{23} = 6$.</li>
               </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Arthur Cayley (1858) introduced matrix algebra as a shorthand for composing linear equations.</p>
             </div>
           </div>
         </section>
@@ -66,8 +73,9 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Addition:</strong> same-size matrices only — add matching entries: $(A + B)_{ij} = a_{ij} + b_{ij}$.</li>
-                <li><strong>Scalar multiplication:</strong> multiply every entry by $c$: $(cA)_{ij} = c \cdot a_{ij}$.</li>
+                <li><strong>Addition (same size only):</strong> $(A + B)_{ij} = a_{ij} + b_{ij}$ — add matching slots.</li>
+                <li><strong>Scalar multiplication:</strong> $(cA)_{ij} = c \cdot a_{ij}$ — scale every slot by $c$.</li>
+                <li><strong>Given:</strong> $2\begin{pmatrix} 1 & 3 \\ 0 & -2 \end{pmatrix} + \begin{pmatrix} 4 & 0 \\ 5 & 1 \end{pmatrix} = \begin{pmatrix} 6 & 6 \\ 5 & -3 \end{pmatrix}$.</li>
               </ul>
             </div>
           </div>
@@ -78,26 +86,53 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$(A)_{m \times {\color{#2563eb}k}} \cdot (B)_{{\color{#2563eb}k} \times n} = (AB)_{m \times n}$ — inner dimensions must match.</p>
+              <p>$A_{m \times {\color{#2563eb}k}} \cdot B_{{\color{#2563eb}k} \times n} = (AB)_{m \times n}$ &nbsp;<em>(inner dimensions ${\color{#2563eb}k}$ must match!)</em></p>
               <ul>
-                <li>Entry $(AB)_{ij}$ = <strong>row $i$ of $A$</strong> paired entry-by-entry with <strong>column $j$ of $B$</strong>, then summed.</li>
-                <li><strong>Order matters:</strong> in general, $AB \ne BA$.</li>
+                <li><strong>Inputs:</strong> $A$ ($m \times k$), $B$ ($k \times n$) · <strong>Output:</strong> matrix $AB$ of size $m \times n$.</li>
+                <li><strong>Rule for slot $(i, j)$:</strong> pair <strong>row $i$ of $A$</strong> with <strong>column $j$ of $B$</strong> entry-by-entry, multiply, and add: $(AB)_{ij} = \sum_{r=1}^k a_{ir} b_{rj}$.</li>
               </ul>
-              <p><strong>Given:</strong></p>
-              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{pmatrix} {\color{#2563eb}1} & {\color{#2563eb}2} \\ 3 & 4 \end{pmatrix} \begin{pmatrix} {\color{#dc2626}5} \\ {\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} {\color{#2563eb}1}\cdot{\color{#dc2626}5} + {\color{#2563eb}2}\cdot{\color{#dc2626}6} \\ 3\cdot{\color{#dc2626}5} + 4\cdot{\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} 17 \\ 39 \end{pmatrix}$$</div>
+              <p><strong>Given:</strong> $A = \begin{pmatrix} {\color{#2563eb}1} & {\color{#2563eb}2} \\ 3 & 4 \end{pmatrix}$, $B = \begin{pmatrix} {\color{#dc2626}5} \\ {\color{#dc2626}6} \end{pmatrix}$:</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{pmatrix} {\color{#2563eb}1} & {\color{#2563eb}2} \\ 3 & 4 \end{pmatrix} \begin{pmatrix} {\color{#dc2626}5} \\ {\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} {\color{#2563eb}1}\cdot{\color{#dc2626}5} + {\color{#2563eb}2}\cdot{\color{#dc2626}6} \\ 3\cdot{\color{#dc2626}5} + 4\cdot{\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} {\color{#16a34a}17} \\ {\color{#16a34a}39} \end{pmatrix}$$</div>
+              <figure class="diagram">
+                <svg id="svg-matmul" viewBox="0 0 540 145" aria-label="Interactive row by column matrix product diagram"></svg>
+                <div class="controls">
+                  <button class="toggle mm-btn active" data-row="0" type="button">Highlight Row 1</button>
+                  <button class="toggle mm-btn" data-row="1" type="button">Highlight Row 2</button>
+                  <span class="readout" id="mm-out">row 1 · col 1 = 1·5 + 2·6 = 17</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="props">
+          <h2 class="topic-title"><span class="num">04</span> Properties &amp; Why $AB \ne BA$</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Associative:</strong> $(AB)C = A(BC)$ (safe to regroup).</li>
+                <li><strong>Distributive:</strong> $A(B + C) = AB + AC$ and $(A + B)C = AC + BC$.</li>
+                <li><strong>NOT commutative in general:</strong> $AB \ne BA$ (even when both are square!).</li>
+                <li><strong>Zero-divisor surprise:</strong> you can have $AB = 0$ with $A \ne 0$ and $B \ne 0$:
+                  $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$.</li>
+                <li><strong>Cancellation fails:</strong> $AB = AC$ does <em>not</em> imply $B = C$ (unless $A$ is invertible).</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="transpose">
-          <h2 class="topic-title"><span class="num">04</span> Identity &amp; Transpose</h2>
+          <h2 class="topic-title"><span class="num">05</span> Identity, Transpose &amp; Symmetric</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Identity matrix $I$:</strong> $1$s on the diagonal, $0$s everywhere else ($AI = IA = A$).</li>
-                <li><strong>Transpose $A^T$:</strong> swap rows and columns ($(A^T)_{ij} = a_{ji}$).</li>
-                <li>Rule: $(AB)^T = B^T A^T$ (order reverses).</li>
+                <li><strong>Identity $I_n$:</strong> $1$s on the main diagonal, $0$s everywhere else → $A I = I A = A$.</li>
+                <li><strong>Transpose $A^T$:</strong> flip rows and columns ($(A^T)_{ij} = a_{ji}$). Size $m \times n$ becomes $n \times m$.</li>
+                <li><strong>Reverse rule:</strong> $(AB)^T = B^T A^T$ (like putting on socks then shoes, taking them off reverses the order).</li>
+                <li><strong>Symmetric:</strong> $A^T = A$ (mirrors across the main diagonal).</li>
+                <li><strong>Skew-symmetric:</strong> $A^T = -A$ (diagonal entries must be $0$).</li>
               </ul>
             </div>
           </div>
@@ -108,7 +143,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#11–14)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#11–14: Matrices &amp; Multiplication)</a>
             </div>
           </div>
         </section>
@@ -121,5 +156,47 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 13, 'font-weight': opts.weight || 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-matmul');
+      const out = document.getElementById('mm-out');
+      const btns = Array.from(document.querySelectorAll('.mm-btn'));
+      const A = [[1, 2], [3, 4]], B = [5, 6];
+      function render(row) {
+        svg.innerHTML = '';
+        btns.forEach(b => b.classList.toggle('active', +b.dataset.row === row));
+        const res = A[row][0] * B[0] + A[row][1] * B[1];
+        out.textContent = `row ${row + 1} · col 1 = ${A[row][0]}·${B[0]} + ${A[row][1]}·${B[1]} = ${res}`;
+        // Draw A
+        svgEl(svg, 'rect', { x: 70, y: 26, width: 110, height: 84, rx: 8, fill: 'var(--surface-alt)', stroke: 'var(--border)', 'stroke-width': 1.5 });
+        svgEl(svg, 'rect', { x: 76, y: row === 0 ? 32 : 70, width: 98, height: 34, rx: 6, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+        [[0,0],[0,1],[1,0],[1,1]].forEach(([r,c]) => {
+          svgText(svg, 100 + c * 50, r === 0 ? 54 : 92, `${A[r][c]}`, { color: r === row ? 'var(--c1)' : 'var(--text-muted)' });
+        });
+        svgText(svg, 125, 128, 'A (2×2)', { size: 10, color: 'var(--text-muted)' });
+        svgText(svg, 206, 73, '×', { size: 16, color: 'var(--axis)' });
+        // Draw B
+        svgEl(svg, 'rect', { x: 232, y: 26, width: 58, height: 84, rx: 8, fill: 'var(--danger-bg)', stroke: 'var(--c2)', 'stroke-width': 2 });
+        svgText(svg, 261, 54, '5', { color: 'var(--c2)' });
+        svgText(svg, 261, 92, '6', { color: 'var(--c2)' });
+        svgText(svg, 261, 128, 'B (2×1)', { size: 10, color: 'var(--text-muted)' });
+        svgText(svg, 316, 73, '=', { size: 16, color: 'var(--axis)' });
+        // Draw result
+        svgEl(svg, 'rect', { x: 342, y: 26, width: 128, height: 84, rx: 8, fill: 'var(--surface-alt)', stroke: 'var(--border)', 'stroke-width': 1.5 });
+        svgEl(svg, 'rect', { x: 348, y: row === 0 ? 32 : 70, width: 116, height: 34, rx: 6, fill: 'var(--ok-bg)', stroke: 'var(--c3)', 'stroke-width': 2 });
+        svgText(svg, 406, 54, row === 0 ? '1·5+2·6 = 17' : '17', { size: 11, color: row === 0 ? 'var(--c3)' : 'var(--text-muted)' });
+        svgText(svg, 406, 92, row === 1 ? '3·5+4·6 = 39' : '39', { size: 11, color: row === 1 ? 'var(--c3)' : 'var(--text-muted)' });
+        svgText(svg, 406, 128, 'AB (2×1)', { size: 10, color: 'var(--text-muted)' });
+      }
+      btns.forEach(b => b.addEventListener('click', () => render(+b.dataset.row)));
+      render(0);
+    })();
+  </script>
 </body>
 </html>

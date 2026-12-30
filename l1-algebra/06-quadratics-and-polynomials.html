@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,10 +28,11 @@
       <h2>06 · Quadratics &amp; Polynomials</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#quadratic">1. Quadratic Formula &amp; Discriminant</a></li>
-        <li><a href="#vieta">2. Vieta's Formulas</a></li>
-        <li><a href="#polynomials">3. Polynomials &amp; Degree</a></li>
-        <li><a href="#remainder">4. Remainder Theorem</a></li>
+        <li><a href="#complete">1. Completing the Square</a></li>
+        <li><a href="#quadratic">2. Quadratic Formula &amp; Discriminant</a></li>
+        <li><a href="#vieta">3. Vieta's Formulas</a></li>
+        <li><a href="#polynomials">4. Polynomials &amp; Degree</a></li>
+        <li><a href="#remainder">5. Polynomial Division &amp; Remainder</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -45,28 +49,47 @@
             <span class="badge badge-muted">Prep Ch. 5–6 · Alg 1M #09–10</span>
           </div>
           <h1>Quadratics &amp; Polynomials</h1>
-          <p class="subtitle">Roots of parabolas, the discriminant switch, and polynomial division.</p>
+          <p class="subtitle">Turning $ax^2 + bx + c$ into a shifted square, counting roots with $\Delta$, and dividing polynomials just like integers.</p>
         </header>
 
+        <section class="topic" id="complete">
+          <h2 class="topic-title"><span class="num">01</span> Completing the Square</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>A quadratic mixes $x^2$ and $x$. Completing the square packs both into a <strong>single</strong> $(x + p)^2$ (using <a href="02-arithmetic-algebra.html#identities">02 · $(a+b)^2$</a>) so you can simply take a square root.</p>
+              <p><strong>Given:</strong> $x^2 + 6x + 5 = 0$.</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              x^2 + 6x &= -5 && \text{\small (move constant right)} \\
+              x^2 + 6x + {\color{#dc2626}9} &= -5 + {\color{#dc2626}9} = 4 && \text{\small (add } (6/2)^2 = {\color{#dc2626}9} \text{ to both sides)} \\
+              (x + 3)^2 &= 4 \;\to\; x + 3 = \pm 2 \\
+              x &= {\color{#16a34a}-1} \;\text{ or }\; {\color{#16a34a}-5}
+              \end{aligned}$$</div>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Doing this exact same step on $ax^2 + bx + c = 0$ produces the quadratic formula below.</p>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="quadratic">
-          <h2 class="topic-title"><span class="num">01</span> Quadratic Formula &amp; Discriminant</h2>
+          <h2 class="topic-title"><span class="num">02</span> Quadratic Formula &amp; Discriminant</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <p>$a{\color{#2563eb}x}^2 + bx + c = 0 \;\implies\; {\color{#2563eb}x} = \dfrac{-b \pm \sqrt{{\color{#dc2626}\Delta}}}{2a}$, where ${\color{#dc2626}\Delta} = b^2 - 4ac$ (<em>discriminant</em>).</p>
               <ul>
-                <li>${\color{#dc2626}\Delta} &gt; 0$: <strong>2</strong> real roots (crosses the x-axis twice).</li>
-                <li>${\color{#dc2626}\Delta} = 0$: <strong>1</strong> repeated root (touches the x-axis once).</li>
-                <li>${\color{#dc2626}\Delta} &lt; 0$: <strong>0</strong> real roots (never touches the x-axis; 2 complex roots).</li>
+                <li><strong>Inputs:</strong> coefficients $a, b, c$ ($a \ne 0$) · <strong>Output:</strong> the root(s) $x$ where the parabola crosses $y = 0$.</li>
+                <li>${\color{#dc2626}\Delta} &gt; 0$: <strong>2 real roots</strong> (crosses $x$-axis twice).</li>
+                <li>${\color{#dc2626}\Delta} = 0$: <strong>1 repeated root</strong> (vertex touches $x$-axis once at $x = -b / 2a$).</li>
+                <li>${\color{#dc2626}\Delta} &lt; 0$: <strong>0 real roots</strong> (2 complex conjugate roots in <a href="09-complex-numbers-polar.html">09 · Complex Numbers</a>).</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Interactive</div>
             <div class="block-body">
-              <p><strong>Given:</strong> $x^2 - 4x + 3 = 0 \;\to\; \Delta = 16 - 12 = 4 &gt; 0$, roots at $x = 1, 3$.</p>
+              <p><strong>Given:</strong> $x^2 - 4x + 3 = 0$ ($a = 1,\; b = -4,\; c = 3$) → $\Delta = (-4)^2 - 4(1)(3) = 4 &gt; 0$.</p>
               <figure class="diagram">
-                <svg id="svg-quad" viewBox="0 0 540 185" aria-label="Quadratic roots and discriminant"></svg>
+                <svg id="svg-quad" viewBox="0 0 540 190" aria-label="Quadratic roots and discriminant"></svg>
                 <div class="controls">
                   <label><strong>c =</strong> <input type="range" id="qd-c" min="0" max="6" step="0.5" value="3" /><span class="readout" id="qd-c-val">3</span></label>
                   <span class="readout" id="qd-out">Δ = 4 → 2 roots: 1, 3</span>
@@ -77,44 +100,58 @@
         </section>
 
         <section class="topic" id="vieta">
-          <h2 class="topic-title"><span class="num">02</span> Vieta's Formulas</h2>
+          <h2 class="topic-title"><span class="num">03</span> Vieta's Formulas</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>For $a(x - {\color{#2563eb}r_1})(x - {\color{#dc2626}r_2}) = ax^2 + bx + c$:</p>
+              <p>Expand $a(x - {\color{#2563eb}r_1})(x - {\color{#dc2626}r_2}) = ax^2 - a({\color{#2563eb}r_1} + {\color{#dc2626}r_2})x + a{\color{#2563eb}r_1}{\color{#dc2626}r_2}$ and match coefficients with $ax^2 + bx + c$:</p>
               <ul>
                 <li>${\color{#2563eb}r_1} + {\color{#dc2626}r_2} = -\dfrac{b}{a}$</li>
                 <li>${\color{#2563eb}r_1} \cdot {\color{#dc2626}r_2} = \dfrac{c}{a}$</li>
               </ul>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">François Viète (1591) connected polynomial coefficients directly to sums and products of roots.</p>
-              <p><strong>Given:</strong> $x^2 - 5x + 6 = 0$ → sum $= 5$, product $= 6$ → roots are ${\color{#2563eb}2}$ and ${\color{#dc2626}3}$.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">François Viète (1591) connected polynomial coefficients directly to sums and products of roots.</p>
+              <p><strong>Given:</strong> $x^2 - 5x + 6 = 0$. Need two numbers with sum $= 5$ and product $= 6$ → ${\color{#2563eb}2}$ and ${\color{#dc2626}3}$.</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="polynomials">
-          <h2 class="topic-title"><span class="num">03</span> Polynomials &amp; Degree</h2>
+          <h2 class="topic-title"><span class="num">04</span> Polynomials &amp; Degree</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$ &nbsp;<em>($a_n \ne 0$)</em></p>
+              <p>$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$ &nbsp;<em>($a_n \ne 0$, exponents are non-negative integers $0, 1, 2, \dots$)</em></p>
               <ul>
-                <li><strong>Degree:</strong> $n$ — the highest power of $x$.</li>
-                <li>A polynomial of degree $n$ has at most $n$ real roots (and exactly $n$ roots in $\mathbb{C}$ counting multiplicity).</li>
+                <li><strong>Degree $\deg(P)$:</strong> $n$, the highest power of $x$.</li>
+                <li><strong>Leading coefficient:</strong> $a_n$ (controls whether ends go up or down as $x \to \pm\infty$).</li>
+                <li><strong>Root bound:</strong> a nonzero polynomial of degree $n$ has <strong>at most $n$ real roots</strong> (and exactly $n$ roots in $\mathbb{C}$ counting multiplicity — <em>Fundamental Theorem of Algebra</em>).</li>
+                <li>Examples: $3$ (deg $0$), $2x + 1$ (deg $1$), $x^2 - 5x + 6$ (deg $2$), $x^3 - 1$ (deg $3$).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="remainder">
-          <h2 class="topic-title"><span class="num">04</span> Remainder Theorem</h2>
+          <h2 class="topic-title"><span class="num">05</span> Polynomial Division &amp; Remainder Theorem</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>When dividing $P(x)$ by $(x - r)$: $P(x) = (x - r)Q(x) + {\color{#dc2626}R}$, where ${\color{#dc2626}R = P(r)}$.</p>
+              <p>Exact analog of integer division with remainder ($a = bq + r$ from <a href="02-arithmetic-algebra.html#division-poly">02 · Remainder</a>):</p>
+              <p>$P(x) = B(x) \cdot Q(x) + {\color{#dc2626}R(x)}$, with $\deg(R) &lt; \deg(B)$.</p>
               <ul>
+                <li><strong>Special case $B(x) = x - r$:</strong> plug in $x = r$ to kill $(x - r)Q(x)$ → ${\color{#dc2626}R = P(r)}$ (<em>Remainder Theorem</em>).</li>
                 <li><strong>Factor Theorem:</strong> $(x - r)$ divides $P(x)$ cleanly $\iff P(r) = 0$.</li>
-                <li><strong>Given:</strong> $P(x) = x^2 - 5x + 6$. Plug in $r = 2$: $P(2) = 4 - 10 + 6 = 0$ → $(x - 2)$ is a factor.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $P(x) = x^3 - 6x^2 + 11x - 6$. Test $r = 1$:</p>
+              <ul>
+                <li>$P(1) = 1 - 6 + 11 - 6 = 0$ → $(x - 1)$ is a factor!</li>
+                <li>Dividing by $(x - 1)$ gives $x^2 - 5x + 6 = (x - 2)(x - 3)$.</li>
+                <li>Fully factored: $P(x) = (x - 1)(x - 2)(x - 3)$ — roots are $1, 2, 3$.</li>
               </ul>
             </div>
           </div>
@@ -126,7 +163,7 @@
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
               <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 5–6</a>
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#09–10)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#09–10: Polynomials &amp; Roots)</a>
             </div>
           </div>
         </section>
@@ -143,6 +180,10 @@
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10.5, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
     (function () {
       const svg = document.getElementById('svg-quad');
       const cIn = document.getElementById('qd-c'), cV = document.getElementById('qd-c-val'), out = document.getElementById('qd-out');
@@ -150,23 +191,34 @@
         const c = +cIn.value, disc = 16 - 4 * c;
         cV.textContent = c;
         svg.innerHTML = '';
-        const ox = 160, oy = 128, sx = 46, sy = 22;
+        const ox = 165, oy = 132, sx = 50, sy = 22;
         svgEl(svg, 'line', { x1: 60, y1: oy, x2: 480, y2: oy, stroke: 'var(--axis)', 'stroke-width': 1.6 });
-        let d = '';
-        for (let x = -1; x <= 5; x += 0.08) {
+        svgEl(svg, 'line', { x1: ox, y1: 12, x2: ox, y2: 178, stroke: 'var(--axis)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
+        // Axis of symmetry x = 2
+        svgEl(svg, 'line', { x1: ox + 2 * sx, y1: 16, x2: ox + 2 * sx, y2: 174, stroke: 'var(--text-muted)', 'stroke-width': 1, 'stroke-dasharray': '4 4' });
+        let d = '', started = false;
+        for (let x = -1; x <= 5; x += 0.06) {
           const y = x * x - 4 * x + c;
-          if (y > 5 || y < -2.2) continue;
+          if (y > 5.3 || y < -2.3) { started = false; continue; }
           const px = ox + x * sx, py = oy - y * sy;
-          d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+          d += (started ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+          started = true;
         }
-        svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.6 });
+        if (d) svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.6 });
+        // Vertex at x = 2, y = c - 4
+        const vy = c - 4;
+        svgEl(svg, 'circle', { cx: ox + 2 * sx, cy: oy - vy * sy, r: 4, fill: 'var(--heading)' });
+        svgText(svg, ox + 2 * sx, oy - vy * sy + 16, `vertex (2, ${vy})`, { size: 9.5, color: 'var(--text-muted)' });
         if (disc > 0) {
           const r1 = (4 - Math.sqrt(disc)) / 2, r2 = (4 + Math.sqrt(disc)) / 2;
-          [r1, r2].forEach(r => svgEl(svg, 'circle', { cx: ox + r * sx, cy: oy, r: 5, fill: 'var(--c2)' }));
-          out.textContent = `Δ = ${disc.toFixed(1)} → 2 roots: ${r1.toFixed(2)}, ${r2.toFixed(2)}`;
+          [r1, r2].forEach(r => {
+            svgEl(svg, 'circle', { cx: ox + r * sx, cy: oy, r: 5, fill: 'var(--c2)' });
+            svgText(svg, ox + r * sx, oy - 10, Number.isInteger(r) ? `${r}` : r.toFixed(2), { color: 'var(--c2)' });
+          });
+          out.textContent = `Δ = ${disc.toFixed(1)} → 2 roots: ${Number.isInteger(r1) ? r1 : r1.toFixed(2)}, ${Number.isInteger(r2) ? r2 : r2.toFixed(2)}`;
         } else if (disc === 0) {
           svgEl(svg, 'circle', { cx: ox + 2 * sx, cy: oy, r: 5, fill: 'var(--c3)' });
-          out.textContent = `Δ = 0 → 1 root: 2`;
+          out.textContent = `Δ = 0 → 1 repeated root: 2`;
         } else {
           out.textContent = `Δ = ${disc.toFixed(1)} → 0 real roots`;
         }

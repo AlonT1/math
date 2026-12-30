@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,7 +28,8 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#double">1. Double &amp; Triple Integrals</a></li>
-        <li><a href="#coords">2. Change of Variables</a></li>
+        <li><a href="#fubini">2. Fubini &amp; Order of Integration</a></li>
+        <li><a href="#coords">3. Polar, Cylindrical &amp; Spherical</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -38,10 +42,10 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Multiple Integrals</h1>
-          <p class="subtitle">Adding up volume under a surface — or mass inside a 3D solid.</p>
+          <p class="subtitle">Adding up volume under a surface (2D) or total mass inside a solid (3D) — and picking the coordinates that match the symmetry.</p>
         </header>
 
         <section class="topic" id="double">
@@ -50,24 +54,36 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>$\iint_D f(x, y)\,dA$: signed volume under $z = f(x, y)$ over 2D region $D$.</li>
-                <li>$\iiint_E f(x, y, z)\,dV$: total of density $f$ over 3D solid $E$.</li>
-                <li><strong>Fubini's Theorem:</strong> integrate one variable at a time (inside out).</li>
+                <li><strong>Double integral:</strong> $\displaystyle\iint_D f(x, y)\,dA$ = signed volume under $z = f(x, y)$ above region $D$. (When $f = 1$, gives <strong>area</strong> of $D$!)</li>
+                <li><strong>Triple integral:</strong> $\displaystyle\iiint_E f(x, y, z)\,dV$ = total quantity of density $f$ inside solid $E$. (When $f = 1$, gives <strong>volume</strong> of $E$!)</li>
               </ul>
             </div>
           </div>
         </section>
 
+        <section class="topic" id="fubini">
+          <h2 class="topic-title"><span class="num">02</span> Fubini's Theorem (Iterated Integrals)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Slice the region into strips and integrate <strong>inside out</strong> — you can swap $dx\,dy \leftrightarrow dy\,dx$ (updating the limits to match the exact same region $D$).</p>
+              <p><strong>Given:</strong> integrate $f(x, y) = x + y$ over rectangle $[0, 2] \times [0, 1]$:</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\int_0^2 \left(\int_0^1 (x + y)\,dy\right) dx = \int_0^2 \left(x + \frac{1}{2}\right) dx = \left[\frac{x^2}{2} + \frac{x}{2}\right]_0^2 = 2 + 1 = {\color{#16a34a}3}$$</div>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="coords">
-          <h2 class="topic-title"><span class="num">02</span> Change of Variables</h2>
+          <h2 class="topic-title"><span class="num">03</span> Change of Variables (Never Forget the Jacobian!)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
+              <p>From <a href="32-chain-rule-and-jacobians.html#jac">32 · Jacobians</a>, multiply by $|\det J|$ whenever switching coordinates:</p>
               <ul>
-                <li><strong>Polar (2D):</strong> $dA = {\color{#2563eb}r}\,dr\,d\theta$.</li>
-                <li><strong>Cylindrical (3D):</strong> $dV = {\color{#2563eb}r}\,dr\,d\theta\,dz$.</li>
-                <li><strong>Spherical (3D):</strong> $dV = {\color{#2563eb}\rho^2 \sin\phi}\,d\rho\,d\phi\,d\theta$.</li>
-                <li>General rule: multiply by $|\det J|$ (the local volume-scaling factor).</li>
+                <li><strong>Polar (2D circles/disks):</strong> $x = r\cos\theta,\; y = r\sin\theta$, &nbsp; $dA = {\color{#2563eb}r}\,dr\,d\theta$.</li>
+                <li><strong>Cylindrical (3D tubes/cones):</strong> same as polar + $z$, &nbsp; $dV = {\color{#2563eb}r}\,dr\,d\theta\,dz$.</li>
+                <li><strong>Spherical (3D balls):</strong> $x = \rho\sin\phi\cos\theta,\; y = \rho\sin\phi\sin\theta,\; z = \rho\cos\phi$, &nbsp; $dV = {\color{#2563eb}\rho^2\sin\phi}\,d\rho\,d\phi\,d\theta$.</li>
+                <li><strong>Given (area of disk of radius $R$):</strong> $\displaystyle\int_0^{2\pi}\!\!\int_0^R {\color{#2563eb}r}\,dr\,d\theta = 2\pi \cdot \frac{R^2}{2} = {\color{#16a34a}\pi R^2}$.</li>
               </ul>
             </div>
           </div>
@@ -78,7 +94,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Multiple Integrals</a>
             </div>
           </div>
         </section>

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,7 +28,8 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#pbd">1. Position-Based Dynamics (PBD)</a></li>
-        <li><a href="#xpbd">2. XPBD (Compliance)</a></li>
+        <li><a href="#dist">2. Distance Constraint Example</a></li>
+        <li><a href="#xpbd">3. XPBD (Compliance)</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -37,7 +41,7 @@
         <header class="hero">
           <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
           <h1>Constraints (PBD / XPBD)</h1>
-          <p class="subtitle">Projecting positions directly onto $C(x) = 0$ for fast, unconditionally stable physics.</p>
+          <p class="subtitle">Projecting positions straight onto $C(x) = 0$ along $\nabla C$ — fast, controllable, and immune to spring explosions.</p>
         </header>
 
         <section class="topic" id="pbd">
@@ -45,19 +49,41 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>Instead of stiff forces, directly nudge positions $x$ to satisfy constraint $C(x) = 0$:</p>
-              <p>$\Delta x = -w \dfrac{C(x)}{\sum w_j \|\nabla C_j\|^2} \nabla C$ &nbsp;<em>($w = 1/m$, inverse mass)</em></p>
+              <p>Each constraint is a scalar error function $C(x)$ (satisfied when $C(x) = 0$). Move positions directly along the steepest error gradient $\nabla C$ (weighted by inverse mass $w_i = 1/m_i$):</p>
+              <p>$\Delta x_i = -w_i \dfrac{C(x)}{\sum_j w_j \|\nabla_{x_j} C\|^2}\,\nabla_{x_i} C$</p>
+              <ul>
+                <li><strong>Heavier mass</strong> → smaller $w_i$ → moves less. <strong>Pinned point</strong> ($m = \infty \implies w = 0$) → moves $0$.</li>
+                <li>After projecting positions, update velocity from actual displacement: $v = (x_{\text{new}} - x_{\text{old}}) / \Delta t$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="dist">
+          <h2 class="topic-title"><span class="num">02</span> Distance Constraint Example</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> keep two particles $x_1, x_2$ at rest length $L_0$:</p>
+              <ul>
+                <li>Constraint: $C(x_1, x_2) = \|x_1 - x_2\| - L_0$.</li>
+                <li>Unit gradient: $n = \dfrac{x_1 - x_2}{\|x_1 - x_2\|}$ ($\nabla_{x_1} C = n$, $\nabla_{x_2} C = -n$).</li>
+                <li>Corrections: $\Delta x_1 = -\dfrac{w_1}{w_1 + w_2}\,C\,n$ · $\Delta x_2 = +\dfrac{w_2}{w_1 + w_2}\,C\,n$.</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="xpbd">
-          <h2 class="topic-title"><span class="num">02</span> XPBD (Compliance)</h2>
+          <h2 class="topic-title"><span class="num">03</span> XPBD (Extended PBD with Compliance)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>Adds physical compliance $\tilde{\alpha} = \alpha / \Delta t^2$ so stiffness no longer depends on iteration count or substep size:</p>
-              <p>$\Delta \lambda = \dfrac{-C - \tilde{\alpha}\lambda}{\sum w_j \|\nabla C_j\|^2 + \tilde{\alpha}}$</p>
+              <p>Plain PBD stiffness depends on iteration count and step size $\Delta t$. <strong>XPBD</strong> adds physical compliance $\alpha = 1/k$ (scaled to $\tilde{\alpha} = \alpha / \Delta t^2$) and tracks a Lagrange multiplier $\lambda$:</p>
+              <p>$\Delta \lambda = \dfrac{-C(x) - \tilde{\alpha}\lambda}{\sum_j w_j \|\nabla_{x_j} C\|^2 + \tilde{\alpha}}$ &nbsp;·&nbsp; $\Delta x_i = w_i \Delta \lambda\,\nabla_{x_i} C$</p>
+              <ul>
+                <li>When $\alpha = 0$ (infinite stiffness): recovers exact rigid PBD.</li>
+              </ul>
             </div>
           </div>
         </section>

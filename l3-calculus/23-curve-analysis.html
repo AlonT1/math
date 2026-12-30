@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -26,6 +29,7 @@
       <ul class="toc" id="toc">
         <li><a href="#first">1. First Derivative (Slope &amp; Extrema)</a></li>
         <li><a href="#second">2. Second Derivative (Concavity)</a></li>
+        <li><a href="#worked">3. Worked Example: x³ − 3x</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -37,11 +41,11 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Layer 3 · Calculus</span>
-            <span class="badge badge-muted">Prep Ch. 13 · Calc 1</span>
+            <span class="badge">Layer 3 · Single-Variable Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 13 · Calc 1 (104003)</span>
           </div>
           <h1>Curve Analysis</h1>
-          <p class="subtitle">Using the first and second derivatives to locate peaks, valleys, and bending points.</p>
+          <p class="subtitle">Decoding every peak, valley, flat spot, and bend of a function directly from $f'$ and $f''$.</p>
         </header>
 
         <section class="topic" id="first">
@@ -50,9 +54,10 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>$f'(x) &gt; 0$: curve is <strong>increasing</strong>.</li>
-                <li>$f'(x) &lt; 0$: curve is <strong>decreasing</strong>.</li>
-                <li>$f'(c) = 0$: <strong>critical point</strong> (candidate for local max/min — slope is flat).</li>
+                <li>$f'(x) &gt; 0$: curve goes <strong>up</strong> (increasing).</li>
+                <li>$f'(x) &lt; 0$: curve goes <strong>down</strong> (decreasing).</li>
+                <li><strong>Critical point:</strong> $f'(c) = 0$ or $f'(c)$ undefined — candidate for a local peak or valley.</li>
+                <li><strong>First-derivative test:</strong> slope flips $+ \to -$ = <strong>local max</strong> · flips $- \to +$ = <strong>local min</strong> · doesn't flip = saddle/shelf (like $x^3$ at $0$).</li>
               </ul>
             </div>
           </div>
@@ -64,10 +69,33 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>$f''(x) &gt; 0$: <strong>concave up</strong> (cup shape ∪ — a critical point is a local <strong>min</strong>).</li>
-                <li>$f''(x) &lt; 0$: <strong>concave down</strong> (cap shape ∩ — a critical point is a local <strong>max</strong>).</li>
-                <li><strong>Inflection point:</strong> where concavity changes sign ($f''$ flips between $+$ and $-$).</li>
+                <li>$f''(x) &gt; 0$: <strong>concave up</strong> (cup $\cup$ — holds water; critical point is a local <strong>min</strong>).</li>
+                <li>$f''(x) &lt; 0$: <strong>concave down</strong> (cap $\cap$ — spills water; critical point is a local <strong>max</strong>).</li>
+                <li><strong>Inflection point:</strong> where concavity <strong>changes sign</strong> ($f''$ flips between $+$ and $-$).</li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="worked">
+          <h2 class="topic-title"><span class="num">03</span> Worked Example: $f(x) = x^3 - 3x$</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <ul>
+                <li>$f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1) = 0 \;\implies\;$ critical points at $x = -1$ and $x = 1$.</li>
+                <li>$f''(x) = 6x$:
+                  <ul>
+                    <li>At $x = -1$: $f''(-1) = -6 &lt; 0$ → <strong>local max</strong> at $(-1, 2)$.</li>
+                    <li>At $x = 1$: $f''(1) = +6 &gt; 0$ → <strong>local min</strong> at $(1, -2)$.</li>
+                    <li>At $x = 0$: $f''$ flips $- \to +$ → <strong>inflection point</strong> at $(0, 0)$.</li>
+                  </ul>
+                </li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-curve" viewBox="0 0 540 190" aria-label="Plot of x^3 - 3x marking max, min, and inflection"></svg>
+                <figcaption>f(x) = x³ − 3x: local max (−1, 2), inflection (0, 0), local min (1, −2).</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -77,7 +105,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003) — Curve Analysis</a>
             </div>
           </div>
         </section>
@@ -90,5 +118,33 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 10, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-curve');
+      const cx = 270, cy = 96, sx = 68, sy = 26;
+      const px = x => cx + x * sx, py = y => cy - y * sy;
+      svgEl(svg, 'line', { x1: 60, y1: cy, x2: 480, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 180, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+      let d = '';
+      for (let x = -2.1; x <= 2.1; x += 0.05) {
+        const y = x * x * x - 3 * x;
+        if (Math.abs(y) > 3.2) continue;
+        d += (d ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);
+      }
+      svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.6 });
+      svgEl(svg, 'circle', { cx: px(-1), cy: py(2), r: 5, fill: 'var(--c2)' });
+      svgText(svg, px(-1), py(2) - 10, 'max (-1,2)', { color: 'var(--c2)' });
+      svgEl(svg, 'circle', { cx: px(0), cy: py(0), r: 5, fill: 'var(--c3)' });
+      svgText(svg, px(0) + 12, py(0) - 8, 'inflection', { color: 'var(--c3)', anchor: 'start' });
+      svgEl(svg, 'circle', { cx: px(1), cy: py(-2), r: 5, fill: 'var(--c2)' });
+      svgText(svg, px(1), py(-2) + 16, 'min (1,-2)', { color: 'var(--c2)' });
+    })();
+  </script>
 </body>
 </html>

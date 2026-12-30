@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,8 +28,9 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#line">1. Parametric Line</a></li>
-        <li><a href="#plane">2. Plane Equation</a></li>
-        <li><a href="#dist">3. Distances</a></li>
+        <li><a href="#plane">2. Plane Equation &amp; Normal</a></li>
+        <li><a href="#intersections">3. Intersections &amp; Relations</a></li>
+        <li><a href="#dist">4. Distance Formulas</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,7 +46,7 @@
             <span class="badge badge-muted">Prep Ch. 10 · Calc 2 #08–13</span>
           </div>
           <h1>Lines &amp; Planes in 3D</h1>
-          <p class="subtitle">A line is a point plus a direction; a plane is a point plus a perpendicular normal.</p>
+          <p class="subtitle">A line is a starting point plus a direction; a plane is a starting point plus a perpendicular normal.</p>
         </header>
 
         <section class="topic" id="line">
@@ -52,33 +56,55 @@
             <div class="block-body">
               <p>$p(t) = {\color{#2563eb}p_0} + t{\color{#dc2626}d}$ &nbsp;<em>($t \in \mathbb{R}$)</em></p>
               <ul>
-                <li>${\color{#2563eb}p_0}$: starting point on the line.</li>
-                <li>${\color{#dc2626}d}$: direction vector along the line.</li>
+                <li>${\color{#2563eb}p_0} = (x_0, y_0, z_0)$: starting point on the line.</li>
+                <li>${\color{#dc2626}d} = (a, b, c)$: direction vector (slope in 3D).</li>
+                <li><strong>Given:</strong> line through $(1, 2, 3)$ in direction $(4, -1, 0)$ → $p(t) = (1 + 4t,\; 2 - t,\; 3)$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="plane">
-          <h2 class="topic-title"><span class="num">02</span> Plane Equation</h2>
+          <h2 class="topic-title"><span class="num">02</span> Plane Equation &amp; Normal</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>${\color{#2563eb}n} \cdot (p - p_0) = 0 \;\iff\; ax + by + cz = d$</p>
+              <p>${\color{#2563eb}n} \cdot (p - p_0) = 0 \;\iff\; {\color{#2563eb}a}x + {\color{#2563eb}b}y + {\color{#2563eb}c}z = d$</p>
               <ul>
-                <li>${\color{#2563eb}n} = (a, b, c)$ (<em>normal vector</em>): perpendicular to the plane.</li>
+                <li>${\color{#2563eb}n} = (a, b, c)$ (<em>normal vector</em>): perpendicular to every vector lying flat inside the plane!</li>
+                <li><strong>Building a plane from 3 points $P, Q, R$:</strong> take $n = (Q - P) \times (R - P)$, then plug in $P$ to get $d = n \cdot P$.</li>
+                <li><strong>Given:</strong> normal $(2, -1, 3)$ through $(1, 0, 2)$ → $2x - y + 3z = 2(1) - 0 + 3(2) = 8$.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-plane" viewBox="0 0 540 165" aria-label="3D plane with perpendicular normal vector n"></svg>
+                <figcaption>Every vector p − p₀ lying inside the plane makes a 90° angle with the normal n.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="intersections">
+          <h2 class="topic-title"><span class="num">03</span> Intersections &amp; Relations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Line ∩ Plane:</strong> substitute $p(t) = p_0 + td$ into $n \cdot p = d$ and solve for the single number $t$. (If $n \cdot d = 0$, the line is parallel to or inside the plane.)</li>
+                <li><strong>Plane ∩ Plane:</strong> two non-parallel planes cross in a <strong>line</strong> with direction $d = n_1 \times n_2$.</li>
+                <li><strong>Two lines in 3D:</strong> intersecting, parallel, identical, or <strong>skew</strong> (neither parallel nor crossing!).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="dist">
-          <h2 class="topic-title"><span class="num">03</span> Distances</h2>
+          <h2 class="topic-title"><span class="num">04</span> Distance Formulas</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>Point $q$ to plane $ax + by + cz + d = 0$: $\dfrac{|aq_x + bq_y + cq_z + d|}{\sqrt{a^2 + b^2 + c^2}}$.</li>
+                <li><strong>Point $q$ to plane $n \cdot p = d$:</strong> $\dfrac{|n \cdot q - d|}{\|n\|} = \dfrac{|aq_x + bq_y + cq_z - d|}{\sqrt{a^2 + b^2 + c^2}}$.</li>
+                <li><strong>Point $q$ to line $p_0 + td$:</strong> $\dfrac{\|(q - p_0) \times d\|}{\|d\|}$ (parallelogram area divided by base length = height!).</li>
               </ul>
             </div>
           </div>
@@ -89,7 +115,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#08–13)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004, #08–13: Lines &amp; Planes)</a>
             </div>
           </div>
         </section>
@@ -102,5 +128,27 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-plane');
+      svgEl(svg, 'polygon', { points: '120,118 220,74 430,74 330,118', fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+      // Normal vector rising from p0
+      svgEl(svg, 'line', { x1: 270, y1: 96, x2: 270, y2: 24, stroke: 'var(--c2)', 'stroke-width': 3.2 });
+      svgEl(svg, 'polygon', { points: '270,18 264,30 276,30', fill: 'var(--c2)' });
+      // In-plane vector p - p0
+      svgEl(svg, 'line', { x1: 270, y1: 96, x2: 345, y2: 96, stroke: 'var(--c3)', 'stroke-width': 2.6 });
+      svgEl(svg, 'rect', { x: 270, y: 84, width: 12, height: 12, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 1.4 });
+      svgEl(svg, 'circle', { cx: 270, cy: 96, r: 4.5, fill: 'var(--heading)' });
+      svgText(svg, 282, 34, 'n = (a,b,c)', { color: 'var(--c2)', anchor: 'start' });
+      svgText(svg, 256, 110, 'p₀', { color: 'var(--heading)' });
+      svgText(svg, 354, 100, 'p − p₀', { color: 'var(--c3)', anchor: 'start' });
+    })();
+  </script>
 </body>
 </html>

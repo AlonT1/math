@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,10 @@
       <h2>14 · Span &amp; Independence</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#span">1. Linear Combinations &amp; Span</a></li>
-        <li><a href="#indep">2. Linear Independence</a></li>
+        <li><a href="#combo">1. Linear Combinations &amp; Span</a></li>
+        <li><a href="#member">2. Checking Membership in Span</a></li>
+        <li><a href="#indep">3. Linear Independence</a></li>
+        <li><a href="#test">4. Practical Test (Row Reduction)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -41,34 +46,68 @@
             <span class="badge badge-muted">Alg 1M #26–31</span>
           </div>
           <h1>Span &amp; Linear Independence</h1>
-          <p class="subtitle">Everywhere you can reach with a set of vectors — and whether any of them are redundant.</p>
+          <p class="subtitle">Everywhere a set of vectors can reach — and whether any vector in the set is just a redundant combination of the others.</p>
         </header>
 
-        <section class="topic" id="span">
+        <section class="topic" id="combo">
           <h2 class="topic-title"><span class="num">01</span> Linear Combinations &amp; Span</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\text{Span}\{v_1, \dots, v_k\} = \{c_1 v_1 + \dots + c_k v_k : c_i \in F\}$</p>
+              <p>$\text{Span}\{v_1, \dots, v_k\} = \big\{{\color{#2563eb}c_1} v_1 + {\color{#2563eb}c_2} v_2 + \dots + {\color{#2563eb}c_k} v_k \;:\; {\color{#2563eb}c_i} \in F\big\}$</p>
               <ul>
-                <li><strong>Span:</strong> every vector you can build by scaling and adding $v_1, \dots, v_k$.</li>
-                <li>1 nonzero vector in $\mathbb{R}^2$ spans a <strong>line</strong>; 2 non-parallel vectors span the whole <strong>plane</strong> $\mathbb{R}^2$.</li>
+                <li><strong>Linear combination:</strong> scale each vector by a scalar $c_i$ and add them up.</li>
+                <li><strong>Span:</strong> the set of <em>all</em> vectors reachable by linear combinations of $v_1, \dots, v_k$ (always a <a href="13-subspaces-and-direct-sums.html">subspace</a>!).</li>
+                <li><strong>Geometry in $\mathbb{R}^3$:</strong> 1 nonzero vector spans a <strong>line</strong> · 2 non-parallel vectors span a <strong>plane</strong> · 3 non-coplanar vectors span all of $\mathbb{R}^3$.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-span" viewBox="0 0 540 180" aria-label="Span of two vectors in R2"></svg>
+                <div class="controls">
+                  <label><strong>c₁ =</strong> <input type="range" id="sp-c1" min="-2" max="2" step="0.5" value="1" /><span class="readout" id="sp-c1-val">1</span></label>
+                  <label><strong>c₂ =</strong> <input type="range" id="sp-c2" min="-2" max="2" step="0.5" value="1" /><span class="readout" id="sp-c2-val">1</span></label>
+                  <span class="readout" id="sp-out">1·(2,0) + 1·(1,1.5) = (3, 1.5)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="member">
+          <h2 class="topic-title"><span class="num">02</span> Checking If $w \in \text{Span}\{v_1, \dots, v_k\}$</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Asking "$w \in \text{Span}\{v_1, \dots, v_k\}$?" is identical to asking: <em>"Does the linear system $[v_1 \;\cdots\; v_k \mid w]$ have at least one solution?"</em></p>
+              <p><strong>Given:</strong> is $w = (5, 3)$ in $\text{Span}\{(1, 0), (0, 1)\}$? Yes: $5(1, 0) + 3(0, 1) = (5, 3)$.</p>
             </div>
           </div>
         </section>
 
         <section class="topic" id="indep">
-          <h2 class="topic-title"><span class="num">02</span> Linear Independence</h2>
+          <h2 class="topic-title"><span class="num">03</span> Linear Independence</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$v_1, \dots, v_k$ are <strong>linearly independent</strong> if:</p>
-              <p>$c_1 v_1 + \dots + c_k v_k = 0 \;\implies\; c_1 = c_2 = \dots = c_k = 0$.</p>
+              <p>Vectors $\{v_1, \dots, v_k\}$ are <strong>linearly independent</strong> if:</p>
+              <p>$c_1 v_1 + c_2 v_2 + \dots + c_k v_k = \mathbf{0} \;\implies\; c_1 = c_2 = \dots = c_k = 0$.</p>
               <ul>
-                <li><strong>Intuition:</strong> no vector in the set is redundant — none can be built from the others.</li>
-                <li><strong>Dependent example:</strong> $(1, 2)$ and $(2, 4)$ — the second is just $2 \times$ the first.</li>
-                <li>Any set containing the zero vector $0$ is automatically <strong>dependent</strong>.</li>
+                <li><strong>Intuition:</strong> the <em>only</em> way to return to the origin is to set every weight $c_i = 0$ — no vector is redundant.</li>
+                <li><strong>Dependent example:</strong> $\{(1, 2),\; (2, 4)\}$ — because $2(1, 2) - 1(2, 4) = (0, 0)$ (weights aren't all $0$).</li>
+                <li><strong>Instant red flags:</strong> any set containing $\mathbf{0}$ is dependent; any set of $&gt; n$ vectors in $\mathbb{R}^n$ is dependent.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="test">
+          <h2 class="topic-title"><span class="num">04</span> Practical Test (Row Reduction)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Stack the vectors as <strong>columns</strong> of a matrix $A = [v_1 \;\cdots\; v_k]$ and <a href="11-linear-systems-row-reduction.html">row-reduce</a> $A$:</p>
+              <ul>
+                <li><strong>Every column has a pivot</strong> (no free variables) → <strong>independent</strong>.</li>
+                <li><strong>At least one column lacks a pivot</strong> → <strong>dependent</strong>.</li>
               </ul>
             </div>
           </div>
@@ -79,7 +118,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#26–31)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#26–31: Span &amp; Linear Independence)</a>
             </div>
           </div>
         </section>
@@ -92,5 +131,50 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 10, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    function arrow(svg, x1, y1, x2, y2, col, dash) {
+      svgEl(svg, 'line', { x1, y1, x2, y2, stroke: col, 'stroke-width': 2.6, 'stroke-dasharray': dash || '' });
+      const ang = Math.atan2(y2 - y1, x2 - x1), L = 8;
+      if (Math.hypot(x2 - x1, y2 - y1) > 8) {
+        svgEl(svg, 'polygon', { points: `${x2},${y2} ${x2 - L * Math.cos(ang - 0.45)},${y2 - L * Math.sin(ang - 0.45)} ${x2 - L * Math.cos(ang + 0.45)},${y2 - L * Math.sin(ang + 0.45)}`, fill: col });
+      }
+    }
+    (function () {
+      const svg = document.getElementById('svg-span');
+      const c1In = document.getElementById('sp-c1'), c2In = document.getElementById('sp-c2');
+      const c1V = document.getElementById('sp-c1-val'), c2V = document.getElementById('sp-c2-val'), out = document.getElementById('sp-out');
+      const v1 = [2, 0], v2 = [1, 1.5];
+      function render() {
+        const c1 = +c1In.value, c2 = +c2In.value;
+        const rx = c1 * v1[0] + c2 * v2[0], ry = c1 * v1[1] + c2 * v2[1];
+        c1V.textContent = c1; c2V.textContent = c2;
+        out.textContent = `${c1}·(2,0) + ${c2}·(1,1.5) = (${rx}, ${ry})`;
+        svg.innerHTML = '';
+        const ox = 270, oy = 100, S = 26;
+        const px = x => ox + x * S, py = y => oy - y * S;
+        // Faint tilted grid of Span{v1, v2}
+        for (let k = -3; k <= 3; k++) {
+          svgEl(svg, 'line', { x1: px(-6 + k * v2[0]), y1: py(k * v2[1]), x2: px(6 + k * v2[0]), y2: py(k * v2[1]), stroke: 'var(--grid)', 'stroke-width': 1 });
+          svgEl(svg, 'line', { x1: px(k * v1[0] - 3 * v2[0]), y1: py(-3 * v2[1]), x2: px(k * v1[0] + 3 * v2[0]), y2: py(3 * v2[1]), stroke: 'var(--grid)', 'stroke-width': 1 });
+        }
+        arrow(svg, px(0), py(0), px(v1[0]), py(v1[1]), 'var(--c1)');
+        arrow(svg, px(0), py(0), px(v2[0]), py(v2[1]), 'var(--c2)');
+        // Parallelogram dashed + resultant
+        svgEl(svg, 'line', { x1: px(c1 * v1[0]), y1: py(c1 * v1[1]), x2: px(rx), y2: py(ry), stroke: 'var(--c2)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' });
+        svgEl(svg, 'line', { x1: px(c2 * v2[0]), y1: py(c2 * v2[1]), x2: px(rx), y2: py(ry), stroke: 'var(--c1)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' });
+        arrow(svg, px(0), py(0), px(rx), py(ry), 'var(--c3)');
+        svgEl(svg, 'circle', { cx: px(rx), cy: py(ry), r: 5, fill: 'var(--c3)' });
+        svgText(svg, px(rx) + (rx >= 0 ? 8 : -8), py(ry) - 6, `(${rx},${ry})`, { color: 'var(--c3)', anchor: rx >= 0 ? 'start' : 'end' });
+      }
+      [c1In, c2In].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+  </script>
 </body>
 </html>

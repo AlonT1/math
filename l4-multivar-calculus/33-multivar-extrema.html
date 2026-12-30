@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,7 +27,7 @@
       <h2>33 · Multivar Extrema</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#hessian">1. Critical Points &amp; Hessian</a></li>
+        <li><a href="#hessian">1. Critical Points &amp; Hessian Test</a></li>
         <li><a href="#lagrange">2. Lagrange Multipliers</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
@@ -38,22 +41,23 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Multivar Extrema</h1>
-          <p class="subtitle">Finding peaks, valleys, and saddles — with or without constraints.</p>
+          <p class="subtitle">Finding mountain peaks, bowl bottoms, and mountain passes (saddles) — both freely and under constraints.</p>
         </header>
 
         <section class="topic" id="hessian">
-          <h2 class="topic-title"><span class="num">01</span> Critical Points &amp; Hessian</h2>
+          <h2 class="topic-title"><span class="num">01</span> Critical Points &amp; Hessian Test</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>At a critical point, $\nabla f = 0$ (flat in every direction). Classify it using the symmetric <strong>Hessian</strong> matrix $H_{ij} = \dfrac{\partial^2 f}{\partial x_i \partial x_j}$:</p>
+              <p>At a critical point, $\nabla f = \mathbf{0}$ (flat tangent plane). Classify it using the symmetric <strong>Hessian</strong> matrix $H = \begin{pmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{pmatrix}$ (see <a href="../l2-linear-algebra/19-spectral-theorem-psd.html#psd">19 · PD / PSD</a>):</p>
               <ul>
-                <li>All eigenvalues $&gt; 0$ (PD): local <strong>minimum</strong> (bowl).</li>
-                <li>All eigenvalues $&lt; 0$ (ND): local <strong>maximum</strong> (cap).</li>
-                <li>Mixed signs ($+$ and $-$): <strong>saddle point</strong>.</li>
+                <li><strong>$D = \det(H) = f_{xx}f_{yy} - f_{xy}^2 &gt; 0$ and $f_{xx} &gt; 0$</strong> (PD): local <strong>minimum</strong> (bowl $\cup$).</li>
+                <li><strong>$D &gt; 0$ and $f_{xx} &lt; 0$</strong> (ND): local <strong>maximum</strong> (cap $\cap$).</li>
+                <li><strong>$D &lt; 0$</strong> (indefinite): <strong>saddle point</strong> (up one way, down another!).</li>
+                <li><strong>$D = 0$:</strong> inconclusive — inspect directly.</li>
               </ul>
             </div>
           </div>
@@ -64,11 +68,18 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>Optimize $f(x)$ subject to the constraint $g(x) = c$ by solving:</p>
-              <p>$\nabla f = \lambda \nabla g$ &nbsp;and&nbsp; $g(x) = c$.</p>
+              <p>Maximize/minimize $f(x, y)$ subject to staying on the curve $g(x, y) = c$:</p>
+              <p>${\color{#2563eb}\nabla f} = \lambda\,{\color{#dc2626}\nabla g}$ &nbsp;and&nbsp; $g(x, y) = c$.</p>
               <ul>
-                <li><strong>Intuition:</strong> at the optimum, the level curve of $f$ is tangent to the constraint curve $g = c$, so their gradients point along the same line.</li>
+                <li><strong>Geometric intuition:</strong> at the highest point along the trail $g = c$, the trail merely <em>grazes</em> (is tangent to) a contour line of $f$ — so their perpendicular gradients point along the exact same line!</li>
+                <li><strong>Given:</strong> maximize $f(x, y) = xy$ on the circle $g(x, y) = x^2 + y^2 = 8$.
+                  $\nabla f = (y, x) = \lambda (2x, 2y) \;\implies\; y = \pm x \;\implies\; (\pm 2, \pm 2)$. Max $= 4$ at $(2, 2), (-2, -2)$.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-lag" viewBox="0 0 540 180" aria-label="Lagrange multiplier contour tangent to constraint circle"></svg>
+                <figcaption>At the optimum (2, 2), the level curve f = 4 kisses the constraint circle x² + y² = 8 — both gradients align.</figcaption>
+              </figure>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Joseph-Louis Lagrange (1788) introduced the multiplier $\lambda$ to turn constrained optimization into pure algebra.</p>
             </div>
           </div>
         </section>
@@ -78,7 +89,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Extrema &amp; Lagrange</a>
             </div>
           </div>
         </section>
@@ -91,5 +102,25 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-lag');
+      const cx = 270, cy = 92, S = 22;
+      const px = x => cx + x * S, py = y => cy - y * S;
+      svgEl(svg, 'line', { x1: 110, y1: cy, x2: 430, y2: cy, stroke: 'var(--grid)', 'stroke-width': 1.2 });
+      svgEl(svg, 'line', { x1: cx, y1: 12, x2: cx, y2: 172, stroke: 'var(--grid)', 'stroke-width': 1.2 });
+      // Constraint circle x^2 + y^2 = 8 (r = 2.828)
+      svgEl(svg, 'circle', { cx, cy, r: Math.sqrt(8) * S, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.4 });
+      // Level curve xy = 4 (first quadrant branch)
+      let d = '';
+      for (let x = 0.7; x <= 5; x += 0.1) { const y = 4 / x; if (y > 3.6) continue; d += (d ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1); }
+      svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.4 });
+      // Tangent point (2,2) + collinear gradients
+      svgEl(svg, 'line', { x1: px(2), y1: py(2), x2: px(3.2), y2: py(3.2), stroke: 'var(--c3)', 'stroke-width': 2.8 });
+      svgEl(svg, 'circle', { cx: px(2), cy: py(2), r: 5, fill: 'var(--c3)' });
+    })();
+  </script>
 </body>
 </html>

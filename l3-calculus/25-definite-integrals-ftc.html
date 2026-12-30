@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>25 · Definite Integrals &amp; FTC</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#riemann">1. Signed Area (Riemann Sum)</a></li>
+        <li><a href="#riemann">1. Signed Area (Riemann Sums)</a></li>
         <li><a href="#ftc">2. Fundamental Theorem of Calculus</a></li>
+        <li><a href="#props">3. Key Properties</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -37,32 +41,59 @@
       <article>
         <header class="hero">
           <div class="badge-row">
-            <span class="badge">Layer 3 · Calculus</span>
-            <span class="badge badge-muted">Prep Ch. 14 · Calc 1</span>
+            <span class="badge">Layer 3 · Single-Variable Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 14 · Calc 1 (104003)</span>
           </div>
           <h1>Definite Integrals &amp; FTC</h1>
-          <p class="subtitle">Adding up infinitely thin rectangles under a curve — and the shortcut that turns it into subtraction.</p>
+          <p class="subtitle">Adding up thinner and thinner rectangles under a curve — and the magic theorem that collapses the sum to $F(b) - F(a)$.</p>
         </header>
 
         <section class="topic" id="riemann">
-          <h2 class="topic-title"><span class="num">01</span> Signed Area (Riemann Sum)</h2>
+          <h2 class="topic-title"><span class="num">01</span> Signed Area (Riemann Sums)</h2>
           <div class="block">
-            <div class="block-label">Intuition</div>
+            <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\int_a^b f(x)\,dx$ = signed area between $y = f(x)$ and the $x$-axis from $a$ to $b$ (positive above, negative below).</p>
-              <p>Built by slicing $[a, b]$ into thin rectangles of width $\Delta x$ and taking the limit as $\Delta x \to 0$.</p>
+              <p>$\displaystyle\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i)\,\Delta x$ &nbsp;<em>($\Delta x = \frac{b - a}{n}$)</em></p>
+              <ul>
+                <li><strong>Signed area:</strong> region <em>above</em> the $x$-axis adds $+$ area; region <em>below</em> adds $-$ area.</li>
+                <li><strong>Given:</strong> approximate $\int_0^3 x^2\,dx$ with $n$ left rectangles (exact answer $= 9$).</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-riemann" viewBox="0 0 540 190" aria-label="Riemann rectangles approximating integral of x^2 from 0 to 3"></svg>
+                <div class="controls">
+                  <label><strong>rectangles n =</strong> <input type="range" id="rm-n" min="2" max="24" step="1" value="6" /><span class="readout" id="rm-n-val">6</span></label>
+                  <span class="readout" id="rm-out">sum = 6.88  (exact = 9.00)</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="ftc">
-          <h2 class="topic-title"><span class="num">02</span> Fundamental Theorem of Calculus</h2>
+          <h2 class="topic-title"><span class="num">02</span> Fundamental Theorem of Calculus (FTC)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$ &nbsp;<em>(where $F'(x) = f(x)$)</em></p>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Isaac Newton and Gottfried Wilhelm Leibniz (late 1600s) proved that area and slope are exact inverses.</p>
-              <p><strong>Given:</strong> $\displaystyle\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9$.</p>
+              <ul>
+                <li><strong>FTC Part 1:</strong> if $A(x) = \int_a^x f(t)\,dt$ is accumulated area, then $A'(x) = f(x)$ (the rate area grows equals the current height).</li>
+                <li><strong>FTC Part 2 (evaluation):</strong> if $F'(x) = f(x)$, then $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$.</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Isaac Newton and Gottfried Wilhelm Leibniz (late 1600s) unified slopes and areas as exact inverses.</p>
+              <p><strong>Given:</strong> $\displaystyle\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = \frac{27}{3} - \frac{0}{3} = {\color{#16a34a}9}$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="props">
+          <h2 class="topic-title"><span class="num">03</span> Key Properties</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Split interval:</strong> $\int_a^b f = \int_a^c f + \int_c^b f$.</li>
+                <li><strong>Reverse limits:</strong> $\int_b^a f = -\int_a^b f$ (walking backward flips the sign).</li>
+                <li><strong>Even / odd on $[-a, a]$:</strong> even → $2\int_0^a f$; odd → $0$ (left and right cancel).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -72,7 +103,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003) — Definite Integrals &amp; FTC</a>
             </div>
           </div>
         </section>
@@ -85,5 +116,33 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-riemann');
+      const nIn = document.getElementById('rm-n'), nV = document.getElementById('rm-n-val'), out = document.getElementById('rm-out');
+      function render() {
+        const n = +nIn.value, dx = 3 / n;
+        nV.textContent = n;
+        svg.innerHTML = '';
+        const x0 = 90, y0 = 160, sx = 120, sy = 15;
+        const px = x => x0 + x * sx, py = y => y0 - y * sy;
+        let sum = 0;
+        for (let i = 0; i < n; i++) {
+          const x = i * dx, h = x * x;
+          sum += h * dx;
+          svgEl(svg, 'rect', { x: px(x), y: py(h), width: dx * sx, height: h * sy, fill: 'var(--c1)', 'fill-opacity': 0.25, stroke: 'var(--c1)', 'stroke-width': 1 });
+        }
+        let d = '';
+        for (let x = 0; x <= 3.01; x += 0.05) d += (d ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(x * x).toFixed(1);
+        svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c2)', 'stroke-width': 2.5 });
+        svgEl(svg, 'line', { x1: 70, y1: y0, x2: 470, y2: y0, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        out.textContent = `left sum = ${sum.toFixed(2)}  (exact = 9.00)`;
+      }
+      nIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

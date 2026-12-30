@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -25,8 +28,8 @@
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
         <li><a href="#eigen">1. Eigenvalues &amp; Eigenvectors</a></li>
-        <li><a href="#diag">2. Diagonalization</a></li>
-        <li><a href="#inner">3. Inner Products &amp; Orthogonality</a></li>
+        <li><a href="#diag">2. Diagonalization (A = PDP⁻¹)</a></li>
+        <li><a href="#inner">3. Inner Products &amp; Gram–Schmidt</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,7 +45,7 @@
             <span class="badge badge-muted">Alg 1M · Alg B #01–03</span>
           </div>
           <h1>Eigenvalues &amp; Inner Products</h1>
-          <p class="subtitle">Directions that only stretch without rotating — and measuring lengths and angles in any space.</p>
+          <p class="subtitle">Special directions that only stretch without rotating — and defining length, angle, and perpendicularity in any vector space.</p>
         </header>
 
         <section class="topic" id="eigen">
@@ -50,40 +53,58 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$A{\color{#2563eb}v} = {\color{#dc2626}\lambda} {\color{#2563eb}v}$ &nbsp;<em>(${\color{#2563eb}v} \ne 0$)</em></p>
+              <p>$A{\color{#2563eb}v} = {\color{#dc2626}\lambda} {\color{#2563eb}v}$ &nbsp;<em>(${\color{#2563eb}v} \ne \mathbf{0}$)</em></p>
               <ul>
-                <li>${\color{#2563eb}v}$ (<em>eigenvector</em>): a direction that stays on its own line when $A$ acts on it.</li>
-                <li>${\color{#dc2626}\lambda}$ (<em>eigenvalue</em>): how much $A$ stretches ${\color{#2563eb}v}$.</li>
-                <li>Found by solving the characteristic equation: $\det(A - {\color{#dc2626}\lambda} I) = 0$.</li>
+                <li>${\color{#2563eb}v}$ (<em>eigenvector</em>, German <em>eigen</em> = "own"): a nonzero arrow that stays on its own line when $A$ hits it.</li>
+                <li>${\color{#dc2626}\lambda}$ (<em>eigenvalue</em>): the stretch factor along ${\color{#2563eb}v}$.</li>
+                <li><strong>How to find them:</strong> rewrite as $(A - {\color{#dc2626}\lambda} I){\color{#2563eb}v} = \mathbf{0}$. For a nonzero ${\color{#2563eb}v}$ to exist, the matrix must collapse space → solve $\det(A - {\color{#dc2626}\lambda} I) = 0$ (<em>characteristic polynomial</em>).</li>
+                <li><strong>Fast checks:</strong> $\sum \lambda_i = \text{tr}(A)$ and $\prod \lambda_i = \det(A)$.</li>
+              </ul>
+              <p><strong>Given:</strong> $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{aligned}
+              \det\begin{pmatrix} 2-\lambda & 1 \\ 1 & 2-\lambda \end{pmatrix} &= (2 - \lambda)^2 - 1 = 0 \\
+              2 - \lambda &= \pm 1 \;\implies\; {\color{#dc2626}\lambda_1 = 3},\;\; {\color{#dc2626}\lambda_2 = 1}
+              \end{aligned}$$</div>
+              <ul>
+                <li>For $\lambda_1 = 3$: $v_1 = (1, 1)$ (check: $A(1, 1) = (3, 3) = 3(1, 1)$).</li>
+                <li>For $\lambda_2 = 1$: $v_2 = (1, -1)$ (check: $A(1, -1) = (1, -1) = 1(1, -1)$).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="diag">
-          <h2 class="topic-title"><span class="num">02</span> Diagonalization</h2>
+          <h2 class="topic-title"><span class="num">02</span> Diagonalization ($A = P D P^{-1}$)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$A = P D P^{-1}$ where $D = \text{diag}(\lambda_1, \dots, \lambda_n)$ and columns of $P$ are eigenvectors.</p>
+              <p>If an $n \times n$ matrix $A$ has $n$ linearly independent eigenvectors $v_1, \dots, v_n$, pack them as columns of $P$ and their eigenvalues on the diagonal of $D$:</p>
+              <p>$A = P D P^{-1}$, where $D = \text{diag}(\lambda_1, \dots, \lambda_n)$.</p>
               <ul>
-                <li>Power shortcut: $A^k = P D^k P^{-1}$ (just raise each diagonal $\lambda_i$ to power $k$).</li>
+                <li><strong>Power superpower:</strong> $A^k = P D^k P^{-1}$ — instead of multiplying $A$ by itself $100$ times, just raise each diagonal entry $\lambda_i^{100}$!</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="inner">
-          <h2 class="topic-title"><span class="num">03</span> Inner Products &amp; Orthogonality</h2>
+          <h2 class="topic-title"><span class="num">03</span> Inner Products, Orthogonality &amp; Gram–Schmidt</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\langle u, v \rangle$: generalizes the dot product ($u \cdot v = \sum u_i v_i$ in $\mathbb{R}^n$).</p>
+              <p>An <strong>inner product</strong> $\langle u, v \rangle$ generalizes the dot product ($u \cdot v = \sum u_i v_i$ in $\mathbb{R}^n$, $\sum u_i \overline{v_i}$ in $\mathbb{C}^n$):</p>
               <ul>
-                <li><strong>Length (norm):</strong> $\|v\| = \sqrt{\langle v, v \rangle}$.</li>
+                <li><strong>Norm (length):</strong> $\|v\| = \sqrt{\langle v, v \rangle}$.</li>
                 <li><strong>Orthogonal (perpendicular):</strong> $\langle u, v \rangle = 0$.</li>
-                <li><strong>Cauchy–Schwarz:</strong> $|\langle u, v \rangle| \le \|u\|\,\|v\|$.</li>
+                <li><strong>Orthonormal:</strong> mutually orthogonal <em>and</em> every vector has length $1$ ($\langle e_i, e_j \rangle = \delta_{ij}$).</li>
+                <li><strong>Cauchy–Schwarz inequality:</strong> $|\langle u, v \rangle| \le \|u\|\,\|v\|$.</li>
+                <li><strong>Orthogonal projection of $v$ onto $u$:</strong> $\text{proj}_u(v) = \dfrac{\langle v, u \rangle}{\langle u, u \rangle} u$.</li>
+                <li><strong>Gram–Schmidt:</strong> turn any basis into an orthonormal basis by subtracting each vector's projection onto the earlier ones, then dividing by length.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-proj" viewBox="0 0 540 165" aria-label="Orthogonal projection of v onto u"></svg>
+                <figcaption>Subtracting projᵤ(v) leaves the perpendicular component (dashed green) — the exact move inside Gram–Schmidt.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -93,7 +114,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Technion Linear Algebra B (#01–03)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Technion Linear Algebra B (#01–03: Inner Product Spaces)</a>
             </div>
           </div>
         </section>
@@ -106,5 +127,27 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 11, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-proj');
+      const ox = 130, oy = 128;
+      // u horizontal, v angled, projection foot directly underneath v's tip
+      svgEl(svg, 'line', { x1: ox, y1: oy, x2: 430, y2: oy, stroke: 'var(--c1)', 'stroke-width': 3 });
+      svgEl(svg, 'line', { x1: ox, y1: oy, x2: 310, y2: 32, stroke: 'var(--c2)', 'stroke-width': 3 });
+      svgEl(svg, 'line', { x1: 310, y1: 32, x2: 310, y2: oy, stroke: 'var(--c3)', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
+      svgEl(svg, 'rect', { x: 298, y: oy - 12, width: 12, height: 12, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 1.4 });
+      svgEl(svg, 'circle', { cx: 310, cy: oy, r: 4.5, fill: 'var(--c1)' });
+      svgText(svg, 220, oy + 18, 'proj_u(v)', { color: 'var(--c1)' });
+      svgText(svg, 444, oy + 4, 'u', { color: 'var(--c1)', anchor: 'start' });
+      svgText(svg, 205, 70, 'v', { color: 'var(--c2)' });
+      svgText(svg, 322, 82, 'v − proj_u(v)', { color: 'var(--c3)', anchor: 'start' });
+    })();
+  </script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>30 · Multivar Limits</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#paths">1. Approach From Every Path</a></li>
-        <li><a href="#cont">2. Continuity in ℝⁿ</a></li>
+        <li><a href="#topo">1. Open Balls &amp; Boundary</a></li>
+        <li><a href="#paths">2. Path Test (Proving DNE)</a></li>
+        <li><a href="#prove">3. Proving a Limit Exists</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -41,29 +45,50 @@
             <span class="badge badge-muted">Calc 2 #23–25+</span>
           </div>
           <h1>Multivariable Limits</h1>
-          <p class="subtitle">In 2D or 3D, a limit only exists if every single direction and curved path agrees on the same value.</p>
+          <p class="subtitle">On a line you only approach from left or right — in 2D/3D, every single curve into $(a, b)$ must agree on the same limit.</p>
         </header>
 
-        <section class="topic" id="paths">
-          <h2 class="topic-title"><span class="num">01</span> Approach From Every Path</h2>
+        <section class="topic" id="topo">
+          <h2 class="topic-title"><span class="num">01</span> Open Balls, Interior &amp; Boundary</h2>
           <div class="block">
-            <div class="block-label">Intuition</div>
+            <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>On a line (1D), you only approach $a$ from the left or right. In a plane (2D), you can approach $(0,0)$ along <strong>infinitely many paths</strong> (lines, parabolas, spirals).</p>
               <ul>
-                <li>If <strong>two different paths</strong> give different limits → the limit <strong>does not exist</strong>.</li>
-                <li>Checking only straight lines is not enough — sometimes a curved path $y = x^2$ reveals a mismatch.</li>
+                <li><strong>Open ball $B_\delta(a)$:</strong> $\{x \in \mathbb{R}^n : \|x - a\| &lt; \delta\}$ (replaces the 1D open interval $(a - \delta, a + \delta)$).</li>
+                <li><strong>Open set:</strong> every point sits inside a tiny open ball contained in the set. <strong>Closed set:</strong> contains its entire boundary.</li>
+                <li><strong>Compact set (Heine–Borel in $\mathbb{R}^n$):</strong> closed <strong>and</strong> bounded — guarantees continuous functions reach a max and min!</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="cont">
-          <h2 class="topic-title"><span class="num">02</span> Continuity in $\mathbb{R}^n$</h2>
+        <section class="topic" id="paths">
+          <h2 class="topic-title"><span class="num">02</span> Path Test (Proving a Limit Does Not Exist)</h2>
           <div class="block">
-            <div class="block-label">Definition</div>
+            <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>$\displaystyle\lim_{x \to a} f(x) = f(a)$ — same rule as 1D, using Euclidean distance $\|x - a\| &lt; \delta$.</p>
+              <p>If <strong>two different paths</strong> approaching $(0, 0)$ give different values, the limit <strong>does not exist (DNE)</strong>.</p>
+              <p><strong>Given:</strong> $\displaystyle\lim_{(x,y)\to(0,0)} \frac{xy}{x^2 + y^2}$.</p>
+              <ul>
+                <li>Along $y = 0$ (the $x$-axis): $\dfrac{0}{x^2} = {\color{#2563eb}0}$.</li>
+                <li>Along $y = x$ (diagonal): $\dfrac{x^2}{2x^2} = {\color{#dc2626}\frac{1}{2}}$.</li>
+                <li>${\color{#2563eb}0} \ne {\color{#dc2626}\frac{1}{2}}$ → limit <strong>DNE</strong>!</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-paths" viewBox="0 0 540 165" aria-label="Different paths approaching origin in 2D"></svg>
+                <figcaption>Unlike 1D (only left and right), infinitely many curves approach (0, 0) — even one disagreement kills the limit.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="prove">
+          <h2 class="topic-title"><span class="num">03</span> Proving a Limit Exists (Polar / Squeeze)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Testing paths can <em>never</em> prove a limit exists — you must bound $|f(x, y) - L|$ for <strong>all</strong> angles at once (usually with polar coordinates $x = r\cos\theta,\; y = r\sin\theta$ and letting $r \to 0^+$).</p>
+              <p><strong>Given:</strong> $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 y}{x^2 + y^2} = \lim_{r \to 0^+} \frac{r^3 \cos^2\theta \sin\theta}{r^2} = \lim_{r \to 0^+} r \cos^2\theta \sin\theta$. Since $|\cos^2\theta \sin\theta| \le 1$, squeezed to ${\color{#16a34a}0}$!</p>
             </div>
           </div>
         </section>
@@ -73,7 +98,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#23–25+)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004, #23–25+: Multivar Limits)</a>
             </div>
           </div>
         </section>
@@ -86,5 +111,22 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-paths');
+      const cx = 270, cy = 84;
+      svgEl(svg, 'circle', { cx, cy, r: 58, fill: 'var(--accent-soft)', stroke: 'var(--axis)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
+      // Straight lines
+      svgEl(svg, 'line', { x1: cx - 80, y1: cy, x2: cx + 80, y2: cy, stroke: 'var(--c1)', 'stroke-width': 2.2 });
+      svgEl(svg, 'line', { x1: cx - 60, y1: cy + 60, x2: cx + 60, y2: cy - 60, stroke: 'var(--c2)', 'stroke-width': 2.2 });
+      // Parabolic path y = x^2
+      let d = '';
+      for (let x = -70; x <= 70; x += 5) d += (d ? ' L ' : 'M ') + (cx + x) + ' ' + (cy - 0.012 * x * x).toFixed(1);
+      svgEl(svg, 'path', { d, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 2.2 });
+      svgEl(svg, 'circle', { cx, cy, r: 5, fill: 'var(--heading)' });
+    })();
+  </script>
 </body>
 </html>

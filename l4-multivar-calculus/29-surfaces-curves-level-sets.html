@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,9 @@
       <h2>29 · Surfaces &amp; Level Sets</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#curves">1. Parametric Curves</a></li>
-        <li><a href="#level">2. Level Sets (Contour Lines)</a></li>
-        <li><a href="#quadrics">3. Quadric Surfaces</a></li>
+        <li><a href="#curves">1. Parametric Curves &amp; Arc Length</a></li>
+        <li><a href="#level">2. Level Sets (Contour Maps)</a></li>
+        <li><a href="#quadrics">3. The Classic Quadric Surfaces</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,46 +45,53 @@
             <span class="badge badge-muted">Calc 2 #14–22</span>
           </div>
           <h1>Surfaces, Curves &amp; Level Sets</h1>
-          <p class="subtitle">Drawing hills and valleys on a flat map using constant-height contour slices.</p>
+          <p class="subtitle">Tracing paths through space with $r(t)$ and reading 3D mountains on a flat topographic map.</p>
         </header>
 
         <section class="topic" id="curves">
-          <h2 class="topic-title"><span class="num">01</span> Parametric Curves</h2>
+          <h2 class="topic-title"><span class="num">01</span> Parametric Curves &amp; Arc Length</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$r(t) = (x(t), y(t), z(t))$ traces a path in space as parameter $t$ varies.</p>
+              <p>$r(t) = \big(x(t),\; y(t),\; z(t)\big)$ &nbsp;<em>($t$ = time/parameter)</em></p>
               <ul>
-                <li>Velocity: $r'(t)$ (tangent vector to the curve).</li>
-                <li>Arc length: $\int_a^b \|r'(t)\|\,dt$.</li>
+                <li><strong>Velocity (tangent vector):</strong> $r'(t) = (x'(t), y'(t), z'(t))$ · <strong>Speed:</strong> $\|r'(t)\|$.</li>
+                <li><strong>Arc length:</strong> $L = \displaystyle\int_a^b \|r'(t)\|\,dt$ (add up speed $\times$ tiny time $dt$).</li>
+                <li><strong>Given (helix):</strong> $r(t) = (\cos t, \sin t, t)$ spirals upward with constant speed $\sqrt{(-\sin t)^2 + \cos^2 t + 1^2} = \sqrt{2}$.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="level">
-          <h2 class="topic-title"><span class="num">02</span> Level Sets (Contour Lines)</h2>
+          <h2 class="topic-title"><span class="num">02</span> Level Sets (Contour Maps)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>The set of all points where $f(x, y) = c$ (a horizontal slice at constant height $c$).</p>
+              <p>A <strong>level set</strong> of $f$ at height $c$ is all inputs where $f(x, y) = c$ (like constant-elevation loops on a hiking map).</p>
               <ul>
-                <li><strong>Example:</strong> for $f(x, y) = x^2 + y^2$, each level set $x^2 + y^2 = c$ is a circle of radius $\sqrt{c}$.</li>
+                <li>Closely packed contour lines = <strong>steep slope</strong>. Widely spaced lines = <strong>gentle slope</strong>.</li>
+                <li><strong>Given:</strong> $f(x, y) = x^2 + y^2$ → level sets $x^2 + y^2 = c$ are concentric circles of radius $\sqrt{c}$.</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-level" viewBox="0 0 540 180" aria-label="Concentric level curves of f(x,y) = x^2 + y^2"></svg>
+                <figcaption>Level curves of f(x, y) = x² + y² for c = 1, 4, 9, 16 (radii 1, 2, 3, 4 — getting closer = steeper bowl!).</figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
         <section class="topic" id="quadrics">
-          <h2 class="topic-title"><span class="num">03</span> Quadric Surfaces</h2>
+          <h2 class="topic-title"><span class="num">03</span> The Classic Quadric Surfaces</h2>
           <div class="block">
-            <div class="block-label">Examples</div>
+            <div class="block-label">Reference</div>
             <div class="block-body">
               <ul>
-                <li>Sphere: $x^2 + y^2 + z^2 = R^2$</li>
-                <li>Paraboloid (bowl): $z = x^2 + y^2$</li>
-                <li>Saddle (hyperbolic paraboloid): $z = x^2 - y^2$</li>
-                <li>Cone: $z^2 = x^2 + y^2$</li>
+                <li><strong>Ellipsoid / Sphere:</strong> $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ (closed oval/ball).</li>
+                <li><strong>Paraboloid (bowl):</strong> $z = x^2 + y^2$ (horizontal slices are circles).</li>
+                <li><strong>Hyperbolic paraboloid (saddle):</strong> $z = x^2 - y^2$ (up along $x$, down along $y$).</li>
+                <li><strong>Cone:</strong> $z^2 = x^2 + y^2$ (double ice-cream cone meeting at $(0, 0, 0)$).</li>
+                <li><strong>Cylinder:</strong> $x^2 + y^2 = R^2$ ($z$ is free — circle extruded straight up!).</li>
               </ul>
             </div>
           </div>
@@ -92,7 +102,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#14–22)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004, #14–22: Curves &amp; Surfaces)</a>
             </div>
           </div>
         </section>
@@ -105,5 +115,22 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 9.5, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'start' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-level');
+      const cx = 270, cy = 90;
+      [[18, 'c=1'], [36, 'c=4'], [54, 'c=9'], [72, 'c=16']].forEach(([r, lbl], i) => {
+        svgEl(svg, 'circle', { cx, cy, r, fill: 'none', stroke: i % 2 === 0 ? 'var(--c1)' : 'var(--c2)', 'stroke-width': 2 });
+        svgText(svg, cx + r + 5, cy - 2 - i * 8, lbl, { color: i % 2 === 0 ? 'var(--c1)' : 'var(--c2)' });
+      });
+      svgEl(svg, 'circle', { cx, cy, r: 3.5, fill: 'var(--heading)' });
+    })();
+  </script>
 </body>
 </html>

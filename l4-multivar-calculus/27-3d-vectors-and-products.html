@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,9 @@
       <h2>27 · 3D Vectors &amp; Products</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#dot">1. Dot Product</a></li>
-        <li><a href="#cross">2. Cross Product</a></li>
-        <li><a href="#triple">3. Scalar Triple Product</a></li>
+        <li><a href="#dot">1. Dot Product (Alignment)</a></li>
+        <li><a href="#cross">2. Cross Product (Perpendicular Area)</a></li>
+        <li><a href="#triple">3. Scalar Triple Product (Volume)</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,7 +45,7 @@
             <span class="badge badge-muted">Prep Ch. 9 · Calc 2 #02–07</span>
           </div>
           <h1>3D Vectors &amp; Products</h1>
-          <p class="subtitle">Three ways to multiply vectors in space: alignment (scalar), perpendicular area (vector), and signed volume.</p>
+          <p class="subtitle">Three distinct products in $\mathbb{R}^3$: alignment (scalar), perpendicular area (vector), and signed volume (scalar).</p>
         </header>
 
         <section class="topic" id="dot">
@@ -50,11 +53,20 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$u \cdot v = u_x v_x + u_y v_y + u_z v_z = \|u\|\,\|v\|\cos\theta$ &nbsp;<em>(returns a scalar)</em></p>
+              <p>$u \cdot v = u_x v_x + u_y v_y + u_z v_z = \|u\|\,\|v\|\cos\theta$ &nbsp;<em>(returns a <strong>scalar</strong>)</em></p>
               <ul>
-                <li>$u \cdot v = 0 \iff u \perp v$ (perpendicular).</li>
-                <li>Measures how much $u$ points in the same direction as $v$.</li>
+                <li><strong>Sign meaning:</strong> $&gt; 0$ acute angle (same general direction) · $= 0$ <strong>perpendicular</strong> · $&lt; 0$ obtuse angle (opposite).</li>
+                <li><strong>Length shortcut:</strong> $\|u\| = \sqrt{u \cdot u}$.</li>
+                <li><strong>Projection:</strong> $\text{proj}_v(u) = \dfrac{u \cdot v}{\|v\|^2}\,v$ (shadow of $u$ onto $v$).</li>
+                <li><strong>Given:</strong> $(1, 2, 0) \cdot (2, -1, 5) = 1(2) + 2(-1) + 0(5) = 0$ → perpendicular!</li>
               </ul>
+              <figure class="diagram">
+                <svg id="svg-dot" viewBox="0 0 540 165" aria-label="Dot product angle and projection"></svg>
+                <div class="controls">
+                  <label><strong>angle θ =</strong> <input type="range" id="dp-ang" min="0" max="180" step="5" value="45" /><span class="readout" id="dp-ang-val">45°</span></label>
+                  <span class="readout" id="dp-out">u·v = 0.71 (acute)</span>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -64,10 +76,12 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$u \times v$ returns a <strong>vector</strong> perpendicular to both $u$ and $v$ (right-hand rule).</p>
+              <p>$u \times v = \det\begin{pmatrix} \hat{\imath} & \hat{\jmath} & \hat{k} \\ u_x & u_y & u_z \\ v_x & v_y & v_z \end{pmatrix}$ &nbsp;<em>(returns a <strong>vector</strong> in $\mathbb{R}^3$ only)</em></p>
               <ul>
-                <li><strong>Length:</strong> $\|u \times v\| = \|u\|\,\|v\|\sin\theta$ = area of the parallelogram spanned by $u$ and $v$.</li>
-                <li>Anticommutative: $v \times u = -(u \times v)$.</li>
+                <li><strong>Direction:</strong> perpendicular to <em>both</em> $u$ and $v$ (right-hand rule: curl fingers $u \to v$, thumb points to $u \times v$).</li>
+                <li><strong>Length:</strong> $\|u \times v\| = \|u\|\,\|v\|\sin\theta$ = <strong>area</strong> of the parallelogram spanned by $u$ and $v$ (triangle area = $\frac{1}{2}\|u \times v\|$).</li>
+                <li><strong>Anticommutative:</strong> $v \times u = -(u \times v)$, and $u \times u = \mathbf{0}$.</li>
+                <li><strong>Given:</strong> $(1, 0, 0) \times (0, 1, 0) = (0, 0, 1)$ (i.e., $\hat{\imath} \times \hat{\jmath} = \hat{k}$).</li>
               </ul>
             </div>
           </div>
@@ -78,7 +92,11 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$u \cdot (v \times w) = \det\begin{pmatrix} u \\ v \\ w \end{pmatrix}$ = signed <strong>volume</strong> of the parallelepiped spanned by $u, v, w$.</p>
+              <p>$u \cdot (v \times w) = \det\begin{pmatrix} u_x & u_y & u_z \\ v_x & v_y & v_z \\ w_x & w_y & w_z \end{pmatrix}$ &nbsp;<em>(returns a <strong>scalar</strong>)</em></p>
+              <ul>
+                <li><strong>Geometry:</strong> $|u \cdot (v \times w)|$ = <strong>volume</strong> of the parallelepiped (slanted box) spanned by $u, v, w$.</li>
+                <li>Equals $0 \iff u, v, w$ lie in the same flat plane (<em>coplanar</em>).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -88,7 +106,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#02–07)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004, #02–07: 3D Vectors)</a>
             </div>
           </div>
         </section>
@@ -101,5 +119,35 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-dot');
+      const angIn = document.getElementById('dp-ang'), angV = document.getElementById('dp-ang-val'), out = document.getElementById('dp-out');
+      function render() {
+        const deg = +angIn.value, rad = (deg * Math.PI) / 180;
+        const c = Math.cos(rad), s = Math.sin(rad);
+        angV.textContent = `${deg}°`;
+        const mood = Math.abs(c) < 0.01 ? 'perpendicular!' : (c > 0 ? 'acute (+)' : 'obtuse (−)');
+        out.textContent = `u·v = ${c.toFixed(2)} (${mood})`;
+        svg.innerHTML = '';
+        const ox = 270, oy = 128, R = 95;
+        svgEl(svg, 'line', { x1: 80, y1: oy, x2: 460, y2: oy, stroke: 'var(--grid)', 'stroke-width': 1.2 });
+        // v fixed along +x
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: ox + R, y2: oy, stroke: 'var(--c1)', 'stroke-width': 3.2 });
+        // u at angle deg
+        const ux = ox + R * c, uy = oy - R * s;
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: ux, y2: uy, stroke: 'var(--c2)', 'stroke-width': 3.2 });
+        // Projection drop
+        svgEl(svg, 'line', { x1: ux, y1: uy, x2: ux, y2: oy, stroke: 'var(--c3)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+        svgEl(svg, 'line', { x1: ox, y1: oy, x2: ux, y2: oy, stroke: 'var(--c3)', 'stroke-width': 5, 'stroke-opacity': 0.5 });
+        svgEl(svg, 'circle', { cx: ux, cy: uy, r: 4.5, fill: 'var(--c2)' });
+        svgEl(svg, 'circle', { cx: ox + R, cy: oy, r: 4.5, fill: 'var(--c1)' });
+      }
+      angIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

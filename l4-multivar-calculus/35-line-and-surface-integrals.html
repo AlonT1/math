@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,11 @@
       <h2>35 · Line &amp; Surface Integrals</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#line">1. Line Integral (Work)</a></li>
-        <li><a href="#surface">2. Surface Integral (Flux)</a></li>
+        <li><a href="#fields">1. Vector Fields</a></li>
+        <li><a href="#scalar-line">2. Scalar Line Integral (Fence Area)</a></li>
+        <li><a href="#vector-line">3. Vector Line Integral (Work)</a></li>
+        <li><a href="#conservative">4. Conservative Fields &amp; Potential</a></li>
+        <li><a href="#surface">5. Surface Integral &amp; Flux</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -38,33 +44,121 @@
         <header class="hero">
           <div class="badge-row">
             <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
-            <span class="badge badge-muted">Calc 2</span>
+            <span class="badge badge-muted">Calc 2 (104004)</span>
           </div>
           <h1>Line &amp; Surface Integrals</h1>
-          <p class="subtitle">How much a vector field pushes you along a path (work) or flows through a surface (flux).</p>
+          <p class="subtitle">Adding up a field along a curved path (fence area &amp; work) or passing straight through a curved surface (flux).</p>
         </header>
 
-        <section class="topic" id="line">
-          <h2 class="topic-title"><span class="num">01</span> Line Integral (Work)</h2>
+        <!-- 1. Vector Fields -->
+        <section class="topic" id="fields">
+          <h2 class="topic-title"><span class="num">01</span> Vector Fields</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\int_C F \cdot dr = \int_a^b F(r(t)) \cdot r'(t)\,dt$</p>
+              <p>$F(x, y) = \big({\color{#2563eb}P(x, y)},\; {\color{#dc2626}Q(x, y)}\big)$ &nbsp;<em>(or $(P, Q, R)$ in 3D)</em></p>
               <ul>
-                <li>Measures how much vector field $F$ aligns with curve $C$ (total <strong>work</strong> done along $C$).</li>
+                <li><strong>Inputs:</strong> a point $(x, y)$ in space · <strong>Output:</strong> an <strong>arrow</strong> attached at that point (like wind velocity or river flow).</li>
+                <li><strong>Divergence (source/sink):</strong> $\nabla \cdot F = \dfrac{\partial P}{\partial x} + \dfrac{\partial Q}{\partial y} + \dfrac{\partial R}{\partial z}$ (scalar — measures outward spreading).</li>
+                <li><strong>Curl (local spin):</strong> $\nabla \times F = \det\begin{pmatrix} \hat{\imath} & \hat{\jmath} & \hat{k} \\ \partial_x & \partial_y & \partial_z \\ P & Q & R \end{pmatrix}$ (vector — measures tiny rotation axis &amp; strength).</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="surface">
-          <h2 class="topic-title"><span class="num">02</span> Surface Integral (Flux)</h2>
+        <!-- 2. Scalar Line Integral -->
+        <section class="topic" id="scalar-line">
+          <h2 class="topic-title"><span class="num">02</span> Scalar Line Integral (Curtain / Fence Area)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\displaystyle\iint_S F \cdot dS = \iint_S (F \cdot n)\,dS$</p>
+              <p>$\displaystyle\int_C f(x, y)\,{\color{#2563eb}ds} = \int_a^b f\big(r(t)\big)\,{\color{#2563eb}\|r'(t)\|\,dt}$</p>
               <ul>
-                <li>Measures how much of vector field $F$ passes straight <strong>through</strong> surface $S$ along its unit normal $n$.</li>
+                <li><strong>${\color{#2563eb}ds = \|r'(t)\|\,dt}$:</strong> a tiny step of <strong>arc length</strong> along curve $C$ (from <a href="29-surfaces-curves-level-sets.html#curves">29 · Curves</a>).</li>
+                <li><strong>Intuition:</strong> think of building a curtain/fence on top of curve $C$ whose height at each point is $f(x, y)$. The integral is the total <strong>area of that fence</strong>.</li>
+                <li><strong>Check:</strong> if $f = 1$, $\int_C 1\,ds$ equals the arc length of $C$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Vector Line Integral (Work) -->
+        <section class="topic" id="vector-line">
+          <h2 class="topic-title"><span class="num">03</span> Vector Line Integral (Work / Circulation)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\int_C {\color{#2563eb}F} \cdot {\color{#dc2626}dr} = \int_a^b {\color{#2563eb}F\big(r(t)\big)} \cdot {\color{#dc2626}r'(t)}\,dt = \int_C (P\,dx + Q\,dy + R\,dz)$</p>
+              <ul>
+                <li><strong>Inputs:</strong> vector field ${\color{#2563eb}F}$ and an <strong>oriented</strong> curve $C$ parameterized by $r(t)$ for $t \in [a, b]$ · <strong>Output:</strong> a single scalar (total <strong>work</strong>).</li>
+                <li><strong>Why the dot product?</strong> Only the component of wind ${\color{#2563eb}F}$ pointing <em>along</em> your velocity ${\color{#dc2626}r'(t)}$ pushes you forward ($+$) or slows you down ($-$). Crosswind ($90°$) does $0$ work!</li>
+                <li><strong>Orientation flips sign:</strong> walking backward along $-C$ gives $-\int_C F \cdot dr$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Worked Example &amp; Interactive</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> swirling field $F(x, y) = (-y,\; x)$ and the quarter/full circle $r(t) = (\cos t,\; \sin t)$ for $t \in [0, 2\pi]$.</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              r'(t) &= (-\sin t,\; \cos t) && \text{\small (tangent velocity)} \\
+              F(r(t)) &= (-\sin t,\; \cos t) && \text{\small (field aligns perfectly!)} \\
+              F(r(t)) \cdot r'(t) &= \sin^2 t + \cos^2 t = {\color{#16a34a}1} && \text{\small (constant push = 1 everywhere)} \\
+              \int_0^{2\pi} 1\,dt &= {\color{#16a34a}2\pi} && \text{\small (positive circulation!)}
+              \end{aligned}$$</div>
+              <figure class="diagram">
+                <svg id="svg-lineint" viewBox="0 0 540 205" aria-label="Swirling vector field F=(-y,x) pushing around the unit circle"></svg>
+                <div class="controls">
+                  <label><strong>angle t =</strong> <input type="range" id="li-t" min="0" max="360" step="10" value="40" /><span class="readout" id="li-t-val">40°</span></label>
+                  <span class="readout" id="li-out">F · r' = 1.00 (accumulated work = 0.70)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Conservative Fields -->
+        <section class="topic" id="conservative">
+          <h2 class="topic-title"><span class="num">04</span> Conservative Fields &amp; Path Independence</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$F$ is <strong>conservative</strong> if $F = \nabla \phi$ for some scalar potential function $\phi(x, y, z)$.</p>
+              <ul>
+                <li><strong>Fundamental Theorem of Line Integrals:</strong>
+                  $\displaystyle\int_C \nabla \phi \cdot dr = \phi\big(r(b)\big) - \phi\big(r(a)\big)$ — depends <strong>only</strong> on start and end points (path doesn't matter at all!).</li>
+                <li><strong>Closed loop = 0:</strong> for any closed loop $C$, $\oint_C \nabla \phi \cdot dr = 0$.</li>
+                <li><strong>Quick curl test (simply connected domain):</strong> $F$ is conservative $\iff \nabla \times F = \mathbf{0}$ (in 2D: $\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}$).</li>
+                <li><strong>Check our swirling example above:</strong> $F = (-y, x)$ has $Q_x = 1 \ne P_y = -1$ → <em>not</em> conservative (and indeed $\oint F \cdot dr = 2\pi \ne 0$!).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Surface Integral & Flux -->
+        <section class="topic" id="surface">
+          <h2 class="topic-title"><span class="num">05</span> Surface Integral &amp; Flux</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Parameterize a 3D surface patch by $S(u, v) = (x(u, v), y(u, v), z(u, v))$ over region $D$ in the $(u, v)$ plane.</p>
+              <ul>
+                <li><strong>Normal area vector:</strong> ${\color{#dc2626}d\mathbf{S} = (S_u \times S_v)\,du\,dv}$ — perpendicular to the patch, with length equal to its tiny parallelogram area (from <a href="27-3d-vectors-and-products.html#cross">27 · Cross Product</a>!).</li>
+                <li><strong>Scalar surface integral (e.g., area or mass):</strong> $\displaystyle\iint_S f\,dS = \iint_D f(S(u, v))\,{\color{#2563eb}\|S_u \times S_v\|}\,du\,dv$.</li>
+                <li><strong>Flux (flow straight through surface $S$):</strong>
+                  $\displaystyle\iint_S {\color{#2563eb}F} \cdot {\color{#dc2626}d\mathbf{S}} = \iint_S ({\color{#2563eb}F} \cdot \hat{n})\,dS = \iint_D {\color{#2563eb}F(S(u, v))} \cdot {\color{#dc2626}(S_u \times S_v)}\,du\,dv$.</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-flux" viewBox="0 0 540 165" aria-label="Flow vector F passing through a surface patch with normal n"></svg>
+                <div class="controls">
+                  <label><strong>flow angle θ =</strong> <input type="range" id="fl-ang" min="0" max="180" step="10" value="30" /><span class="readout" id="fl-ang-val">30°</span></label>
+                  <span class="readout" id="fl-out">F · n = +0.87 (outward flux)</span>
+                </div>
+              </figure>
+              <p style="margin-top:0.35rem;"><strong>Given (flat square patch):</strong> $S = [0, 2] \times [0, 2]$ in the $xy$-plane with upward normal $\hat{n} = (0, 0, 1)$ and constant flow $F = (3, 0, 5)$.</p>
+              <ul>
+                <li>Horizontal flow $(3, 0)$ slides <em>along</em> the patch → $0$ flux!</li>
+                <li>Only vertical component $F \cdot \hat{n} = 5$ passes through → Flux $= 5 \times (\text{area } 4) = {\color{#16a34a}20}$.</li>
               </ul>
             </div>
           </div>
@@ -75,7 +169,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (104004) — Line &amp; Surface Integrals</a>
             </div>
           </div>
         </section>
@@ -88,5 +182,88 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': 10, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    function arrow(svg, x1, y1, x2, y2, col, w) {
+      svgEl(svg, 'line', { x1, y1, x2, y2, stroke: col, 'stroke-width': w || 2, 'stroke-linecap': 'round' });
+      const ang = Math.atan2(y2 - y1, x2 - x1), L = 6;
+      if (Math.hypot(x2 - x1, y2 - y1) > 6) {
+        svgEl(svg, 'polygon', { points: `${x2},${y2} ${x2 - L * Math.cos(ang - 0.5)},${y2 - L * Math.sin(ang - 0.5)} ${x2 - L * Math.cos(ang + 0.5)},${y2 - L * Math.sin(ang + 0.5)}`, fill: col });
+      }
+    }
+
+    // 1. Swirling vector field F=(-y, x) pushing around unit circle
+    (function () {
+      const svg = document.getElementById('svg-lineint');
+      const tIn = document.getElementById('li-t'), tV = document.getElementById('li-t-val'), out = document.getElementById('li-out');
+      function render() {
+        const deg = +tIn.value, rad = (deg * Math.PI) / 180;
+        tV.textContent = `${deg}°`;
+        out.textContent = `F · r' = 1.00   (work from 0 → ${deg}° = ${rad.toFixed(2)})`;
+        svg.innerHTML = '';
+        const cx = 270, cy = 104, R = 64;
+        // Background swirl vectors F = (-y, x)
+        for (let gx = -2; gx <= 2; gx++) {
+          for (let gy = -2; gy <= 2; gy++) {
+            if (gx === 0 && gy === 0) continue;
+            const bx = cx + gx * 36, by = cy - gy * 36;
+            const fx = -gy, fy = gx;
+            const len = Math.hypot(fx, fy);
+            arrow(svg, bx, by, bx + (fx / len) * 16, by - (fy / len) * 16, 'var(--axis)', 1.2);
+          }
+        }
+        // Unit circle
+        svgEl(svg, 'circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--c1)', 'stroke-width': 2.2, 'stroke-opacity': 0.35 });
+        // Traveled arc
+        if (deg > 0 && deg < 360) {
+          const ex = cx + R * Math.cos(rad), ey = cy - R * Math.sin(rad);
+          const lg = deg > 180 ? 1 : 0;
+          svgEl(svg, 'path', { d: `M ${cx + R} ${cy} A ${R} ${R} 0 ${lg} 0 ${ex.toFixed(1)} ${ey.toFixed(1)}`, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 3.5 });
+        } else if (deg === 360) {
+          svgEl(svg, 'circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--c3)', 'stroke-width': 3.5 });
+        }
+        // Current point + tangent F = r'
+        const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+        const tx = -Math.sin(rad), ty = Math.cos(rad);
+        arrow(svg, px, py, px + tx * 34, py - ty * 34, 'var(--c2)', 2.8);
+        svgEl(svg, 'circle', { cx: px, cy: py, r: 5.5, fill: 'var(--c2)' });
+        svgText(svg, px + tx * 42, py - ty * 42, 'F = r′', { color: 'var(--c2)' });
+      }
+      tIn.addEventListener('input', render);
+      render();
+    })();
+
+    // 2. Flux angle interactive
+    (function () {
+      const svg = document.getElementById('svg-flux');
+      const aIn = document.getElementById('fl-ang'), aV = document.getElementById('fl-ang-val'), out = document.getElementById('fl-out');
+      function render() {
+        const deg = +aIn.value, rad = (deg * Math.PI) / 180;
+        const dot = Math.cos(rad);
+        aV.textContent = `${deg}°`;
+        const desc = Math.abs(dot) < 0.02 ? 'skims surface (0 flux)' : (dot > 0 ? 'outward flux (+)' : 'inward flux (−)');
+        out.textContent = `F · n = ${dot.toFixed(2)} (${desc})`;
+        svg.innerHTML = '';
+        // Tilted surface patch
+        svgEl(svg, 'polygon', { points: '130,118 220,86 410,86 320,118', fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+        const cx = 270, cy = 102;
+        // Normal n straight up
+        arrow(svg, cx, cy, cx, cy - 66, 'var(--c3)', 3);
+        svgText(svg, cx - 16, cy - 60, 'n', { color: 'var(--c3)' });
+        // Flow vector F at angle deg from vertical
+        const fx = cx + 66 * Math.sin(rad), fy = cy - 66 * Math.cos(rad);
+        arrow(svg, cx, cy, fx, fy, 'var(--c2)', 3);
+        svgText(svg, fx + (Math.sin(rad) >= 0 ? 12 : -12), fy + 2, 'F', { color: 'var(--c2)' });
+        svgEl(svg, 'circle', { cx, cy, r: 4, fill: 'var(--heading)' });
+      }
+      aIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>

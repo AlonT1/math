@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,9 +27,10 @@
       <h2>19 · Spectral &amp; PSD/PD</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#spectral">1. Spectral Theorem</a></li>
-        <li><a href="#psd">2. Positive Definite &amp; PSD</a></li>
-        <li><a href="#jordan">3. Jordan Normal Form</a></li>
+        <li><a href="#minimal">1. Minimal Polynomial &amp; Cayley–Hamilton</a></li>
+        <li><a href="#spectral">2. Spectral Theorem &amp; Normal Matrices</a></li>
+        <li><a href="#psd">3. Quadratic Forms, PD &amp; PSD</a></li>
+        <li><a href="#jordan">4. Jordan Normal Form</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -42,44 +46,67 @@
             <span class="badge badge-muted">Alg B #04–26</span>
           </div>
           <h1>Spectral Theorem &amp; PSD/PD</h1>
-          <p class="subtitle">Symmetric matrices always decompose into perpendicular axes with real eigenvalues.</p>
+          <p class="subtitle">Symmetric and normal matrices always decompose cleanly into perpendicular axes — turning curved bowls into pure diagonal scaling.</p>
         </header>
 
-        <section class="topic" id="spectral">
-          <h2 class="topic-title"><span class="num">01</span> Spectral Theorem</h2>
+        <section class="topic" id="minimal">
+          <h2 class="topic-title"><span class="num">01</span> Minimal Polynomial &amp; Cayley–Hamilton</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>If $A$ is <strong>real symmetric</strong> ($A = A^T$), then:</p>
               <ul>
-                <li>All eigenvalues $\lambda_i$ are <strong>real</strong>.</li>
-                <li>$A = Q D Q^T$, where $Q$ is orthogonal ($Q^T Q = I$) and $D$ is diagonal.</li>
-                <li>Over $\mathbb{C}$: holds for all <strong>normal</strong> matrices ($A^* A = A A^*$).</li>
+                <li><strong>Cayley–Hamilton Theorem:</strong> every square matrix $A$ satisfies its own characteristic polynomial: $p_A(A) = 0$.</li>
+                <li><strong>Minimal polynomial $m_A(x)$:</strong> the smallest-degree monic polynomial with $m_A(A) = 0$ (always divides $p_A(x)$ and shares the same roots).</li>
+                <li><strong>Diagonalizability test:</strong> $A$ is diagonalizable $\iff$ $m_A(x)$ splits into <strong>distinct</strong> linear factors (no repeated roots!).</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section class="topic" id="psd">
-          <h2 class="topic-title"><span class="num">02</span> Positive Definite &amp; PSD</h2>
+        <section class="topic" id="spectral">
+          <h2 class="topic-title"><span class="num">02</span> Spectral Theorem &amp; Normal Matrices</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>For a symmetric matrix $A$ and quadratic form $q(x) = x^T A x$:</p>
+              <p>If $A$ is <strong>real symmetric</strong> ($A = A^T$), then:</p>
               <ul>
-                <li><strong>Positive Definite (PD):</strong> $x^T A x &gt; 0$ for all $x \ne 0$ $\iff$ all eigenvalues $\lambda_i &gt; 0$ (bowl curving upward).</li>
-                <li><strong>Positive Semi-Definite (PSD):</strong> $x^T A x \ge 0$ for all $x$ $\iff$ all eigenvalues $\lambda_i \ge 0$.</li>
+                <li>Every eigenvalue $\lambda_i$ is <strong>real</strong>.</li>
+                <li>Eigenvectors for distinct eigenvalues are automatically <strong>orthogonal</strong> ($v_i \perp v_j$).</li>
+                <li>$A = Q D Q^T$, where $Q$ is orthogonal ($Q^T Q = I$, i.e., $Q^{-1} = Q^T$) and $D$ is real diagonal.</li>
+                <li><strong>Complex generalization (normal operators):</strong> $A$ is unitarily diagonalizable ($A = U D U^*$) $\iff A$ is <strong>normal</strong> ($A^* A = A A^*$, where $A^* = \overline{A}^T$). Includes Hermitian ($A^* = A$), skew-Hermitian, and unitary ($A^* A = I$).</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-spec" viewBox="0 0 540 120" aria-label="Spectral decomposition Q D Q^T as rotate, scale, rotate back"></svg>
+                <figcaption>A = Q · D · Qᵀ: rotate to principal axes, stretch along perpendicular axes by λᵢ, rotate back.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="psd">
+          <h2 class="topic-title"><span class="num">03</span> Quadratic Forms, PD &amp; PSD</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>For a real symmetric matrix $A$, the scalar function $q(x) = x^T A x$ is a <strong>quadratic form</strong> (example: $\begin{pmatrix} x & y \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = 2x^2 + 5y^2$).</p>
+              <ul>
+                <li><strong>Positive Definite (PD):</strong> $x^T A x &gt; 0$ for all $x \ne \mathbf{0}$ $\iff$ all eigenvalues $\lambda_i &gt; 0$ $\iff$ all leading principal minors $&gt; 0$ (<em>Sylvester's criterion</em>) — pure upward bowl.</li>
+                <li><strong>Positive Semi-Definite (PSD):</strong> $x^T A x \ge 0$ for all $x$ $\iff$ all $\lambda_i \ge 0$ — bowl that may be flat in one direction.</li>
+                <li><strong>Negative Definite (ND):</strong> all $\lambda_i &lt; 0$ — downward cap.</li>
+                <li><strong>Indefinite:</strong> mixed $+$ and $-$ eigenvalues — saddle shape (used in <a href="../l4-multivar-calculus/33-multivar-extrema.html">33 · Hessian Test</a>).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="jordan">
-          <h2 class="topic-title"><span class="num">03</span> Jordan Normal Form</h2>
+          <h2 class="topic-title"><span class="num">04</span> Jordan Normal Form</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>When a matrix is not diagonalizable (missing eigenvectors), over $\mathbb{C}$ it still reduces to <strong>Jordan blocks</strong>: eigenvalues on the diagonal and $1$s on the superdiagonal.</p>
+              <p>When a matrix lacks enough eigenvectors to diagonalize, over $\mathbb{C}$ it is always similar to a block-diagonal matrix of <strong>Jordan blocks</strong>:</p>
+              <p>$J_k(\lambda) = \begin{pmatrix} \lambda & {\color{#dc2626}1} & 0 \\ 0 & \lambda & {\color{#dc2626}1} \\ 0 & 0 & \lambda \end{pmatrix}$ &nbsp;<em>($\lambda$ on the diagonal, ${\color{#dc2626}1}$s directly above it)</em></p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Camille Jordan (1870) showed this is the closest-to-diagonal form every matrix over $\mathbb{C}$ can reach.</p>
             </div>
           </div>
         </section>
@@ -89,7 +116,7 @@
           <div class="block">
             <div class="block-label">Watch</div>
             <div class="block-body meta-links">
-              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Technion Linear Algebra B (#04–26)</a>
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Technion Linear Algebra B (#04–26: Minimal Poly, Spectral, Normal, Jordan)</a>
             </div>
           </div>
         </section>
@@ -102,5 +129,27 @@
     </main>
   </div>
   <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 11, 'font-weight': 700, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-spec');
+      const boxes = [
+        { x: 30, col: 'var(--c1)', bg: 'var(--accent-soft)', t: 'Qᵀ', sub: 'align axes' },
+        { x: 200, col: 'var(--c2)', bg: 'var(--danger-bg)', t: 'D (diag λᵢ)', sub: 'stretch axes' },
+        { x: 370, col: 'var(--c3)', bg: 'var(--ok-bg)', t: 'Q', sub: 'rotate back' }
+      ];
+      boxes.forEach((b, i) => {
+        svgEl(svg, 'rect', { x: b.x, y: 24, width: 140, height: 68, rx: 10, fill: b.bg, stroke: b.col, 'stroke-width': 2 });
+        svgText(svg, b.x + 70, 54, b.t, { color: b.col, size: 12.5 });
+        svgText(svg, b.x + 70, 74, b.sub, { color: 'var(--text-muted)', size: 10, weight: 500 });
+        if (i < 2) svgText(svg, b.x + 155, 62, '→', { color: 'var(--axis)', size: 18 });
+      });
+    })();
+  </script>
 </body>
 </html>

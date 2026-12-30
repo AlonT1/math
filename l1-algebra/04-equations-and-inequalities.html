@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -30,6 +33,7 @@
         <li><a href="#abs-eq">3. Absolute Value Equations</a></li>
         <li><a href="#compound">4. Compound Inequalities</a></li>
         <li><a href="#systems">5. 2×2 Linear Systems</a></li>
+        <li><a href="#rational">6. Rational &amp; Domain Traps</a></li>
         <li><a href="#sources">Sources &amp; Watch</a></li>
       </ul>
       <div class="sidebar-footer">
@@ -46,7 +50,7 @@
             <span class="badge badge-muted">Prep Ch. 3</span>
           </div>
           <h1>Equations &amp; Inequalities</h1>
-          <p class="subtitle">Solving for unknowns by keeping a scale balanced — and knowing when the inequality flips.</p>
+          <p class="subtitle">Solving for unknowns by keeping a scale balanced — and knowing why flipping the sign changes the direction of the number line.</p>
         </header>
 
         <!-- 1. Linear Equations -->
@@ -57,24 +61,30 @@
             <div class="block-body">
               <p>$a{\color{#2563eb}x} + b = c$ &nbsp;<em>($a \ne 0$)</em></p>
               <ul>
-                <li>${\color{#2563eb}x}$ (<em>unknown</em> / <em>variable</em>): the number we are solving for.</li>
-                <li>$a$ (<em>coefficient</em>): the number multiplying ${\color{#2563eb}x}$.</li>
-                <li><strong>Solution:</strong> ${\color{#2563eb}x} = \dfrac{c - b}{a}$.</li>
+                <li>${\color{#2563eb}x}$ (<em>unknown</em> / <em>variable</em>): the number we want to find.</li>
+                <li>$a$ (<em>coefficient</em>): the number scaling ${\color{#2563eb}x}$.</li>
+                <li>$b, c$ (<em>constants</em>): fixed known numbers.</li>
+                <li><strong>Inputs:</strong> $a, b, c$ · <strong>Output:</strong> ${\color{#16a34a}x} = \dfrac{c - b}{a}$ (the unique value that balances both sides).</li>
+                <li>Called <em>linear</em> because ${\color{#2563eb}x}$ appears only to power $1$ — graphing $y = ax + b$ gives a straight line.</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>An <a href="../l0-bedrock/00-operations-and-units.html#equality">equation</a> is a balanced scale. Whatever you do to one side, do to the other.</p>
+              <p>An <a href="../l0-bedrock/00-operations-and-units.html#equality">equation</a> is a balanced scale. To isolate ${\color{#2563eb}x}$, undo the operations in <strong>reverse order</strong> (undo $+$ before $\times$), doing the exact same move on both sides.</p>
               <p><strong>Given:</strong> $2{\color{#2563eb}x} + 3 = 11$.</p>
               <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
-              2{\color{#2563eb}x} + 3 &= 11 \\
-              2{\color{#2563eb}x} &= 11 - 3 = 8 && \text{\small (subtract 3 from both sides)} \\
-              {\color{#2563eb}x} &= \frac{8}{2} = {\color{#16a34a}4} && \text{\small (divide both sides by 2)}
+              2{\color{#2563eb}x} + 3 &= 11 && \text{\small (starting balance)} \\
+              2{\color{#2563eb}x} &= 11 - {\color{#dc2626}3} = 8 && \text{\small (subtract } {\color{#dc2626}3} \text{ from both sides)} \\
+              {\color{#2563eb}x} &= \frac{8}{{\color{#dc2626}2}} = {\color{#16a34a}4} && \text{\small (divide both sides by } {\color{#dc2626}2}\text{)}
               \end{aligned}$$</div>
+              <ul>
+                <li><strong>Check:</strong> $2({\color{#16a34a}4}) + 3 = 8 + 3 = 11$. Balanced.</li>
+                <li><strong>Why $a \ne 0$?</strong> If $a = 0$, the equation becomes $b = c$ (either <em>no solution</em> if $b \ne c$, like $3 = 11$, or <em>every $x$ works</em> if $b = c$, like $3 = 3$).</li>
+              </ul>
               <figure class="diagram">
-                <svg id="svg-balance" viewBox="0 0 540 135" aria-label="Balanced scale for 2x + 3 = 11"></svg>
+                <svg id="svg-balance" viewBox="0 0 540 140" aria-label="Balanced scale for 2x + 3 = 11"></svg>
                 <div class="controls">
                   <label><strong>a =</strong> <input type="range" id="eq-a" min="1" max="5" step="1" value="2" /><span class="readout" id="eq-a-val">2</span></label>
                   <label><strong>b =</strong> <input type="range" id="eq-b" min="0" max="8" step="1" value="3" /><span class="readout" id="eq-b-val">3</span></label>
@@ -82,6 +92,7 @@
                   <span class="readout" id="eq-out">x = 4</span>
                 </div>
               </figure>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.3rem;">Al-Khwarizmi (~820 CE) formalized balancing and moving terms across <code>=</code> in <em>al-jabr</em> — the word that became <em>algebra</em>.</p>
             </div>
           </div>
         </section>
@@ -94,21 +105,31 @@
             <div class="block-body">
               <p>$a{\color{#2563eb}x} + b &lt; c$ &nbsp;<em>(also $&gt;$, $\le$, $\ge$)</em></p>
               <ul>
-                <li>Same rules as equations — add, subtract, multiply, or divide both sides by a <strong>positive</strong> number.</li>
-                <li><strong>Flip rule:</strong> multiply or divide both sides by a <strong>negative</strong> number → <strong>flip the inequality sign</strong>.</li>
+                <li><strong>Open symbols ($&lt;, &gt;$):</strong> boundary is excluded (hollow circle $\circ$ on a number line).</li>
+                <li><strong>Closed symbols ($\le, \ge$):</strong> boundary is included (solid dot $\bullet$).</li>
+                <li><strong>Safe moves:</strong> add/subtract any number, or multiply/divide by a <strong>positive</strong> number — sign stays the same.</li>
+                <li><strong>Flip rule:</strong> multiply or divide both sides by a <strong>negative</strong> number → <strong>flip the sign</strong>.</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p><strong>Why it flips:</strong> on a number line, $2 &lt; 5$ ($2$ is left of $5$). Multiply by ${\color{#dc2626}-1}$ → ${\color{#dc2626}-2} &gt; {\color{#dc2626}-5}$ (mirroring across $0$ reverses left and right).</p>
-              <p><strong>Given:</strong> $-2{\color{#2563eb}x} + 1 &lt; 7$.</p>
+              <p><strong>Given:</strong> $2 &lt; 5$ on the number line ($2$ sits left of $5$). Multiply both sides by ${\color{#dc2626}-1}$:</p>
+              <ul>
+                <li>Every number mirrors across $0$ to the opposite side: $2 \to -2$ and $5 \to -5$.</li>
+                <li>Now $-5$ sits left of $-2$, so ${\color{#dc2626}-2 &gt; -5}$ — the order reversed.</li>
+              </ul>
+              <p style="margin-top:0.45rem;"><strong>Given:</strong> $-2{\color{#2563eb}x} + 1 &lt; 7$.</p>
               <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
               -2{\color{#2563eb}x} + 1 &< 7 \\
-              -2{\color{#2563eb}x} &< 6 && \text{\small (subtract 1)} \\
+              -2{\color{#2563eb}x} &< 6 && \text{\small (subtract 1 — sign unchanged)} \\
               {\color{#2563eb}x} &{\color{#dc2626}>} -3 && \text{\small (divide by } {\color{#dc2626}-2} \text{ — sign flips!)}
               \end{aligned}$$</div>
+              <ul>
+                <li><strong>Sanity check:</strong> test ${\color{#2563eb}x = 0}$ (which satisfies $0 &gt; -3$) in the original: $-2(0) + 1 = 1 &lt; 7$. True.</li>
+                <li><strong>Never multiply both sides by a variable $x$</strong> unless you know its sign (split into $x &gt; 0$ and $x &lt; 0$ cases).</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -119,21 +140,23 @@
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$|{\color{#2563eb}x} - c| = r$ &nbsp;<em>($r \ge 0$; $c$ = center, $r$ = radius — distance from $c$ equals $r$)</em></p>
+              <p>$|{\color{#2563eb}x} - c| = r$ &nbsp;<em>(from <a href="02-arithmetic-algebra.html#abs-intervals">02 · Absolute Value</a>: distance from center $c$ equals radius $r$)</em></p>
               <ul>
-                <li>Two solutions (for $r &gt; 0$): ${\color{#2563eb}x} = c + r$ and ${\color{#2563eb}x} = c - r$.</li>
-                <li>If $r &lt; 0$: no solution (distance is never negative).</li>
+                <li>$r &gt; 0$: <strong>2 solutions</strong> — ${\color{#2563eb}x} = c - r$ and ${\color{#2563eb}x} = c + r$.</li>
+                <li>$r = 0$: <strong>1 solution</strong> — ${\color{#2563eb}x} = c$.</li>
+                <li>$r &lt; 0$: <strong>0 solutions</strong> — distance is never negative.</li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| = 2$ (points on the number line at distance $2$ from $3$).</p>
+              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| = 2$ (stand at $c = 3$, walk distance $r = 2$ in either direction).</p>
               <ul>
-                <li>Step right by $2$: ${\color{#2563eb}x} = 3 + 2 = {\color{#16a34a}5}$.</li>
-                <li>Step left by $2$: ${\color{#2563eb}x} = 3 - 2 = {\color{#16a34a}1}$.</li>
+                <li>Walk right: ${\color{#2563eb}x} = 3 + 2 = {\color{#16a34a}5}$.</li>
+                <li>Walk left: ${\color{#2563eb}x} = 3 - 2 = {\color{#16a34a}1}$.</li>
               </ul>
+              <p style="margin-top:0.4rem;"><strong>Watch out for $|x + 3| = 2$:</strong> rewrite $x + 3$ as $x - ({\color{#dc2626}-3})$, so the center is $c = {\color{#dc2626}-3}$, giving $x = -5$ and $x = -1$.</p>
             </div>
           </div>
         </section>
@@ -145,17 +168,20 @@
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li>$|{\color{#2563eb}x} - c| &lt; r \;\iff\; c - r &lt; {\color{#2563eb}x} &lt; c + r$ &nbsp;<em>(inside the interval)</em></li>
-                <li>$|{\color{#2563eb}x} - c| &gt; r \;\iff\; {\color{#2563eb}x} &lt; c - r \;\text{ or }\; {\color{#2563eb}x} &gt; c + r$ &nbsp;<em>(outside the interval)</em></li>
+                <li>$|{\color{#2563eb}x} - c| &lt; r \;\iff\; c - r &lt; {\color{#2563eb}x} &lt; c + r$ &nbsp;<em>(closer than $r$ → <strong>inside</strong>, written $(c - r,\; c + r)$)</em></li>
+                <li>$|{\color{#2563eb}x} - c| &gt; r \;\iff\; {\color{#2563eb}x} &lt; c - r \;\text{ or }\; {\color{#2563eb}x} &gt; c + r$ &nbsp;<em>(farther than $r$ → <strong>outside</strong>)</em></li>
               </ul>
             </div>
           </div>
           <div class="block">
             <div class="block-label">Interactive</div>
             <div class="block-body">
-              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| &lt; 2 \;\to\; 1 &lt; {\color{#2563eb}x} &lt; 5$.</p>
+              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| &lt; 2$ (all points strictly closer than $2$ units to $3$).</p>
+              <ul>
+                <li>Left boundary: $3 - 2 = 1$ · Right boundary: $3 + 2 = 5$ → $1 &lt; {\color{#2563eb}x} &lt; 5$.</li>
+              </ul>
               <figure class="diagram">
-                <svg id="svg-ineq" viewBox="0 0 540 105" aria-label="Absolute value interval on a number line"></svg>
+                <svg id="svg-ineq" viewBox="0 0 540 112" aria-label="Absolute value interval on a number line"></svg>
                 <div class="controls">
                   <button class="toggle" id="iq-mode" type="button">Mode: &lt; (inside)</button>
                   <label><strong>c =</strong> <input type="range" id="iq-c" min="-2" max="5" step="1" value="3" /><span class="readout" id="iq-c-val">3</span></label>
@@ -171,15 +197,51 @@
         <section class="topic" id="systems">
           <h2 class="topic-title"><span class="num">05</span> 2×2 Linear Systems</h2>
           <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Two linear equations in two unknowns ${\color{#2563eb}x}, {\color{#dc2626}y}$ — find every pair $({\color{#2563eb}x}, {\color{#dc2626}y})$ that balances <strong>both</strong> equations at once.</p>
+              <ul>
+                <li>Each equation draws a straight line; a solution is a point where the two lines <strong>cross</strong>.</li>
+                <li><strong>3 possible outcomes:</strong> 1 crossing (unique solution), parallel lines (0 solutions), or the exact same line (infinitely many solutions).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
             <div class="block-label">Intuition</div>
             <div class="block-body">
-              <p>Each linear equation is a <strong>line</strong> in the plane. Solving a system means finding where the two lines <strong>cross</strong>.</p>
-              <p><strong>Given:</strong></p>
-              <div style="margin:0.35rem 0; overflow-x:auto;">$$\begin{cases} {\color{#2563eb}x} + {\color{#dc2626}y} = 5 \\ {\color{#2563eb}x} - {\color{#dc2626}y} = 1 \end{cases}$$</div>
+              <p><strong>Given:</strong> two lines $y = -x + 5$ (i.e., $x + y = 5$) and $y = x - 1$ (i.e., $x - y = 1$).</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              ({\color{#2563eb}x} + {\color{#dc2626}y}) + ({\color{#2563eb}x} - {\color{#dc2626}y}) &= 5 + 1 && \text{\small (add equations to cancel } {\color{#dc2626}y}\text{)} \\
+              2{\color{#2563eb}x} &= 6 \;\to\; {\color{#2563eb}x} = {\color{#16a34a}3} \\
+              {\color{#16a34a}3} + {\color{#dc2626}y} &= 5 \;\to\; {\color{#dc2626}y} = {\color{#16a34a}2} && \text{\small (plug back into equation 1)}
+              \end{aligned}$$</div>
+              <p><em>Check:</em> $3 - 2 = 1$ (equation 2 holds too). This elimination method generalizes to any $m \times n$ system in <a href="../l2-linear-algebra/11-linear-systems-row-reduction.html">11 · Row Reduction</a>.</p>
+              <figure class="diagram">
+                <svg id="svg-sys" viewBox="0 0 540 190" aria-label="Intersection of two lines x+y=5 and x-y=1"></svg>
+                <div class="controls">
+                  <label><strong>shift line 2 (b₂) =</strong> <input type="range" id="sy-b" min="-3" max="3" step="1" value="-1" /><span class="readout" id="sy-b-val">-1</span></label>
+                  <label><strong>slope 2 (m₂) =</strong> <input type="range" id="sy-m" min="-1" max="2" step="1" value="1" /><span class="readout" id="sy-m-val">1</span></label>
+                  <span class="readout" id="sy-out">crosses at (3, 2)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Rational & Domain Traps -->
+        <section class="topic" id="rational">
+          <h2 class="topic-title"><span class="num">06</span> Rational Equations &amp; Domain Traps</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Whenever an unknown appears in a denominator, record forbidden values <strong>first</strong> (from <a href="../l0-bedrock/00-operations-and-units.html#division">00 · Division by Zero</a>).</p>
+              <p><strong>Given:</strong> $\dfrac{x}{x - 2} = \dfrac{2}{x - 2} + 1$. Forbidden value: ${\color{#dc2626}x \ne 2}$.</p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{aligned}
+              x &= 2 + (x - 2) && \text{\small (multiply both sides by } x - 2\text{)} \\
+              x &= x && \text{\small (always true — looks like all } \mathbb{R}\text{!)}
+              \end{aligned}$$</div>
               <ul>
-                <li>Add the two equations: $2{\color{#2563eb}x} = 6 \;\to\; {\color{#2563eb}x} = {\color{#16a34a}3}$.</li>
-                <li>Plug back in: $3 + {\color{#dc2626}y} = 5 \;\to\; {\color{#dc2626}y} = {\color{#16a34a}2}$.</li>
-                <li>Three possible outcomes: <strong>1 crossing</strong> (unique solution), <strong>parallel</strong> (no solution), or <strong>same line</strong> (infinitely many solutions).</li>
+                <li>Because $x = 2$ makes the denominator $0$, the real solution set is $\mathbb{R} \setminus \{{\color{#dc2626}2}\}$ — always filter candidate solutions against the domain at the end.</li>
               </ul>
             </div>
           </div>
@@ -222,7 +284,7 @@
       return t;
     }
 
-    // Balanced scale widget
+    // 1. Balanced scale widget (defaults: 2x + 3 = 11 -> x = 4)
     (function () {
       const svg = document.getElementById('svg-balance');
       const aIn = document.getElementById('eq-a'), bIn = document.getElementById('eq-b'), cIn = document.getElementById('eq-c');
@@ -230,25 +292,37 @@
       function render() {
         const a = +aIn.value, b = +bIn.value, c = +cIn.value;
         const x = (c - b) / a;
+        const xStr = Number.isInteger(x) ? `${x}` : x.toFixed(2);
         aV.textContent = a; bV.textContent = b; cV.textContent = c;
-        out.textContent = `x = ${Number.isInteger(x) ? x : x.toFixed(2)}`;
+        out.textContent = `x = ${xStr}`;
         svg.innerHTML = '';
-        // Fulcrum & beam
-        svgEl(svg, 'polygon', { points: '270,84 252,118 288,118', fill: 'var(--axis)' });
-        svgEl(svg, 'line', { x1: 110, y1: 82, x2: 430, y2: 82, stroke: 'var(--heading)', 'stroke-width': 4, 'stroke-linecap': 'round' });
-        // Left pan
-        svgEl(svg, 'rect', { x: 110, y: 40, width: 120, height: 36, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
-        svgText(svg, 170, 62, b > 0 ? `${a}x + ${b}` : `${a}x`, { mono: true, weight: 700, color: 'var(--c1)', size: 13 });
+        svgEl(svg, 'polygon', { points: '270,92 250,126 290,126', fill: 'var(--axis)' });
+        svgEl(svg, 'line', { x1: 95, y1: 90, x2: 445, y2: 90, stroke: 'var(--heading)', 'stroke-width': 4, 'stroke-linecap': 'round' });
+        // Left pan boxes: a x-tiles + b unit weights
+        svgEl(svg, 'rect', { x: 95, y: 40, width: 145, height: 44, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+        const nLeft = a + (b > 0 ? 1 : 0);
+        const bw = Math.min(26, 125 / Math.max(nLeft, 1));
+        const sx = 167 - (nLeft * bw + (nLeft - 1) * 4) / 2;
+        for (let i = 0; i < a; i++) {
+          const rx = sx + i * (bw + 4);
+          svgEl(svg, 'rect', { x: rx, y: 49, width: bw, height: 26, rx: 4, fill: 'var(--c1)', 'fill-opacity': 0.25, stroke: 'var(--c1)', 'stroke-width': 1.4 });
+          svgText(svg, rx + bw / 2, 66, 'x', { mono: true, weight: 700, color: 'var(--c1)', size: 11 });
+        }
+        if (b > 0) {
+          const rx = sx + a * (bw + 4);
+          svgEl(svg, 'rect', { x: rx, y: 49, width: bw, height: 26, rx: 4, fill: 'var(--c2)', 'fill-opacity': 0.2, stroke: 'var(--c2)', 'stroke-width': 1.4 });
+          svgText(svg, rx + bw / 2, 66, `+${b}`, { mono: true, weight: 700, color: 'var(--c2)', size: 10 });
+        }
         // Right pan
-        svgEl(svg, 'rect', { x: 310, y: 40, width: 120, height: 36, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c2)', 'stroke-width': 2 });
-        svgText(svg, 370, 62, `${c}`, { mono: true, weight: 700, color: 'var(--c2)', size: 13 });
-        svgText(svg, 270, 26, `x = (${c} − ${b}) / ${a} = ${Number.isInteger(x) ? x : x.toFixed(2)}`, { mono: true, size: 11.5, color: 'var(--text-muted)' });
+        svgEl(svg, 'rect', { x: 300, y: 40, width: 145, height: 44, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c3)', 'stroke-width': 2 });
+        svgText(svg, 372, 67, `${c}`, { mono: true, weight: 700, color: 'var(--c3)', size: 15 });
+        svgText(svg, 270, 24, `${a}x${b > 0 ? ' + ' + b : ''} = ${c}   →   x = (${c} − ${b}) / ${a} = ${xStr}`, { mono: true, size: 11, color: 'var(--text-muted)' });
       }
       [aIn, bIn, cIn].forEach(el => el.addEventListener('input', render));
       render();
     })();
 
-    // Compound inequality number line
+    // 2. Compound inequality number line (defaults: |x - 3| < 2 -> 1 < x < 5)
     (function () {
       const svg = document.getElementById('svg-ineq');
       const modeBtn = document.getElementById('iq-mode');
@@ -262,7 +336,7 @@
         modeBtn.textContent = inside ? 'Mode: < (inside)' : 'Mode: > (outside)';
         out.textContent = inside ? `${lo} < x < ${hi}` : `x < ${lo} or x > ${hi}`;
         svg.innerHTML = '';
-        const x0 = 40, x1 = 500, y = 58, min = -7, max = 10;
+        const x0 = 40, x1 = 500, y = 66, min = -7, max = 10;
         const px = v => x0 + ((v - min) / (max - min)) * (x1 - x0);
         svgEl(svg, 'line', { x1: x0 - 10, y1: y, x2: x1 + 10, y2: y, stroke: 'var(--axis)', 'stroke-width': 2 });
         if (inside) {
@@ -271,18 +345,57 @@
           svgEl(svg, 'line', { x1: x0 - 8, y1: y, x2: px(lo), y2: y, stroke: 'var(--c2)', 'stroke-width': 7, 'stroke-linecap': 'round' });
           svgEl(svg, 'line', { x1: px(hi), y1: y, x2: x1 + 8, y2: y, stroke: 'var(--c2)', 'stroke-width': 7, 'stroke-linecap': 'round' });
         }
+        // Radius brackets above
+        svgEl(svg, 'line', { x1: px(lo), y1: y - 16, x2: px(c), y2: y - 16, stroke: 'var(--c3)', 'stroke-width': 1.6 });
+        svgEl(svg, 'line', { x1: px(c), y1: y - 16, x2: px(hi), y2: y - 16, stroke: 'var(--c3)', 'stroke-width': 1.6 });
+        svgText(svg, (px(lo) + px(c)) / 2, y - 22, `−r`, { mono: true, size: 9.5, color: 'var(--c3)', weight: 700 });
+        svgText(svg, (px(c) + px(hi)) / 2, y - 22, `+r`, { mono: true, size: 9.5, color: 'var(--c3)', weight: 700 });
         for (let i = min; i <= max; i++) {
           const x = px(i);
           svgEl(svg, 'line', { x1: x, y1: y - 4, x2: x, y2: y + 4, stroke: 'var(--axis)', 'stroke-width': 1.2 });
-          if (i % 2 === 0 || i === c || i === lo || i === hi) svgText(svg, x, y + 20, `${i}`, { mono: true, size: 9.5, color: 'var(--text-muted)' });
+          if (i % 2 === 0 || i === c || i === lo || i === hi) svgText(svg, x, y + 22, `${i}`, { mono: true, size: 9.5, color: 'var(--text-muted)' });
         }
         svgEl(svg, 'circle', { cx: px(lo), cy: y, r: 5, fill: 'var(--surface)', stroke: inside ? 'var(--c1)' : 'var(--c2)', 'stroke-width': 2.2 });
         svgEl(svg, 'circle', { cx: px(hi), cy: y, r: 5, fill: 'var(--surface)', stroke: inside ? 'var(--c1)' : 'var(--c2)', 'stroke-width': 2.2 });
         svgEl(svg, 'circle', { cx: px(c), cy: y, r: 4, fill: 'var(--heading)' });
-        svgText(svg, px(c), y - 16, `center c=${c}`, { mono: true, size: 10, color: 'var(--heading)' });
+        svgText(svg, px(c), y - 34, `center c=${c}`, { mono: true, size: 10, color: 'var(--heading)' });
       }
       modeBtn.addEventListener('click', () => { inside = !inside; render(); });
       [cIn, rIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+
+    // 3. 2x2 Linear system crossing lines (default: y = -x + 5, y = x - 1 -> (3, 2))
+    (function () {
+      const svg = document.getElementById('svg-sys');
+      const bIn = document.getElementById('sy-b'), mIn = document.getElementById('sy-m');
+      const bV = document.getElementById('sy-b-val'), mV = document.getElementById('sy-m-val'), out = document.getElementById('sy-out');
+      function render() {
+        const b2 = +bIn.value, m2 = +mIn.value;
+        bV.textContent = b2; mV.textContent = m2;
+        svg.innerHTML = '';
+        const x0 = 150, y0 = 140, sx = 34, sy = 22;
+        const px = x => x0 + x * sx, py = y => y0 - y * sy;
+        // Grid axes
+        svgEl(svg, 'line', { x1: 60, y1: y0, x2: 480, y2: y0, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        svgEl(svg, 'line', { x1: x0, y1: 14, x2: x0, y2: 176, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        // Line 1: y = -x + 5
+        svgEl(svg, 'line', { x1: px(-1), y1: py(6), x2: px(7), y2: py(-2), stroke: 'var(--c1)', 'stroke-width': 2.6 });
+        svgText(svg, px(0.5), py(5.2), 'y = −x + 5', { mono: true, size: 10, color: 'var(--c1)', anchor: 'start' });
+        // Line 2: y = m2*x + b2
+        svgEl(svg, 'line', { x1: px(-2), y1: py(m2 * -2 + b2), x2: px(7), y2: py(m2 * 7 + b2), stroke: 'var(--c2)', 'stroke-width': 2.6 });
+        if (m2 === -1) {
+          out.textContent = b2 === 5 ? 'same line (∞ solutions)' : 'parallel (0 solutions)';
+        } else {
+          const xi = (5 - b2) / (m2 + 1), yi = -xi + 5;
+          const xS = Number.isInteger(xi) ? `${xi}` : xi.toFixed(2);
+          const yS = Number.isInteger(yi) ? `${yi}` : yi.toFixed(2);
+          svgEl(svg, 'circle', { cx: px(xi), cy: py(yi), r: 6, fill: 'var(--c3)', stroke: 'var(--surface)', 'stroke-width': 1.6 });
+          svgText(svg, px(xi) + 12, py(yi) - 10, `(${xS}, ${yS})`, { mono: true, weight: 700, size: 11, color: 'var(--c3)', anchor: 'start' });
+          out.textContent = `crosses at (${xS}, ${yS})`;
+        }
+      }
+      [bIn, mIn].forEach(el => el.addEventListener('input', render));
       render();
     })();
   </script>

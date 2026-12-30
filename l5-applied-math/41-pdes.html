@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -24,8 +27,9 @@
       <h2>41 · PDEs</h2>
       <div class="toc-label">Topics</div>
       <ul class="toc" id="toc">
-        <li><a href="#classic">1. The Three Classic PDEs</a></li>
-        <li><a href="#fluids">2. Navier–Stokes (Fluids)</a></li>
+        <li><a href="#lap">1. The Laplacian (∇²u)</a></li>
+        <li><a href="#classic">2. The Three Classic PDEs</a></li>
+        <li><a href="#fluids">3. Navier–Stokes (Fluids)</a></li>
       </ul>
       <div class="sidebar-footer">
         <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
@@ -37,31 +41,47 @@
         <header class="hero">
           <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
           <h1>PDEs</h1>
-          <p class="subtitle">Equations linking rates of change across both space and time — heat, waves, fluids, and elastic solids.</p>
+          <p class="subtitle">Connecting rates of change in space and time — heat, waves, equilibrium, elasticity, and fluids.</p>
         </header>
 
+        <section class="topic" id="lap">
+          <h2 class="topic-title"><span class="num">01</span> The Laplacian ($\nabla^2 u = \Delta u$)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>$\nabla^2 u = \nabla \cdot (\nabla u) = \dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}$</p>
+              <ul>
+                <li><strong>Meaning:</strong> compares $u$ at a point to the <strong>average of its neighbors</strong>!</li>
+                <li>$\nabla^2 u &gt; 0$: lower than neighbors (a dip — wants to rise). $\nabla^2 u &lt; 0$: higher than neighbors (a peak — wants to drop).</li>
+                <li><strong>Discrete 2D stencil:</strong> $\nabla^2 u_{i,j} \approx \dfrac{u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{i,j}}{h^2}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section class="topic" id="classic">
-          <h2 class="topic-title"><span class="num">01</span> The Three Classic PDEs</h2>
+          <h2 class="topic-title"><span class="num">02</span> The Three Classic PDEs</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
               <ul>
-                <li><strong>Heat (diffusion):</strong> $\dfrac{\partial u}{\partial t} = \alpha \nabla^2 u$ (smooths peaks toward neighbors' average).</li>
-                <li><strong>Wave:</strong> $\dfrac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u$ (ripples propagate at speed $c$).</li>
-                <li><strong>Laplace / Poisson:</strong> $\nabla^2 u = 0$ / $\nabla^2 u = f$ (steady-state equilibrium).</li>
+                <li><strong>Heat / Diffusion (parabolic):</strong> $\dfrac{\partial u}{\partial t} = \alpha\,\nabla^2 u$ — smooths peaks toward neighbors' average over time.</li>
+                <li><strong>Wave (hyperbolic):</strong> $\dfrac{\partial^2 u}{\partial t^2} = c^2\,\nabla^2 u$ — ripples travel outward at speed $c$ without losing energy.</li>
+                <li><strong>Laplace / Poisson (elliptic):</strong> $\nabla^2 u = 0$ / $\nabla^2 u = f$ — steady-state equilibrium (every interior point equals the average of its neighbors).</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="topic" id="fluids">
-          <h2 class="topic-title"><span class="num">02</span> Navier–Stokes (Fluids)</h2>
+          <h2 class="topic-title"><span class="num">03</span> Navier–Stokes (Incompressible Fluids)</h2>
           <div class="block">
             <div class="block-label">Definition</div>
             <div class="block-body">
-              <p>$\rho\left(\dfrac{\partial u}{\partial t} + (u \cdot \nabla)u\right) = -\nabla p + \mu \nabla^2 u + f$ &nbsp;and&nbsp; $\nabla \cdot u = 0$</p>
+              <p>$\rho\left(\underbrace{\dfrac{\partial u}{\partial t} + (u \cdot \nabla)u}_{\text{acceleration}}\right) = \underbrace{-\nabla p}_{\text{pressure}} + \underbrace{\mu\,\nabla^2 u}_{\text{viscosity}} + \underbrace{f}_{\text{gravity/ext.}}$ &nbsp;and&nbsp; $\underbrace{\nabla \cdot u = 0}_{\text{incompressible}}$</p>
               <ul>
-                <li>Newton's $F = ma$ for a flowing, incompressible fluid ($\nabla \cdot u = 0$ keeps volume constant).</li>
+                <li>Literally Newton's $F = ma$ applied to every tiny packet of fluid.</li>
+                <li>Solving for pressure $p$ to enforce $\nabla \cdot u = 0$ yields a sparse Poisson equation $\nabla^2 p = \text{rhs}$ (solved using <a href="40-sparse-linear-solvers.html">40 · Sparse Linear Solvers</a>!).</li>
               </ul>
             </div>
           </div>
