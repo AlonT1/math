@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · Equations &amp; Inequalities — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">04 · Equations &amp; Inequalities</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>04 · Equations &amp; Inequalities</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#linear-eq">1. Linear Equations</a></li>
+        <li><a href="#linear-ineq">2. Linear Inequalities</a></li>
+        <li><a href="#abs-eq">3. Absolute Value Equations</a></li>
+        <li><a href="#compound">4. Compound Inequalities</a></li>
+        <li><a href="#systems">5. 2×2 Linear Systems</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 3</span>
+          </div>
+          <h1>Equations &amp; Inequalities</h1>
+          <p class="subtitle">Solving for unknowns by keeping a scale balanced — and knowing when the inequality flips.</p>
+        </header>
+
+        <!-- 1. Linear Equations -->
+        <section class="topic" id="linear-eq">
+          <h2 class="topic-title"><span class="num">01</span> Linear Equations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$a{\color{#2563eb}x} + b = c$ &nbsp;<em>($a \ne 0$)</em></p>
+              <ul>
+                <li>${\color{#2563eb}x}$ (<em>unknown</em> / <em>variable</em>): the number we are solving for.</li>
+                <li>$a$ (<em>coefficient</em>): the number multiplying ${\color{#2563eb}x}$.</li>
+                <li><strong>Solution:</strong> ${\color{#2563eb}x} = \dfrac{c - b}{a}$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>An <a href="../l0-bedrock/00-operations-and-units.html#equality">equation</a> is a balanced scale. Whatever you do to one side, do to the other.</p>
+              <p><strong>Given:</strong> $2{\color{#2563eb}x} + 3 = 11$.</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              2{\color{#2563eb}x} + 3 &= 11 \\
+              2{\color{#2563eb}x} &= 11 - 3 = 8 && \text{\small (subtract 3 from both sides)} \\
+              {\color{#2563eb}x} &= \frac{8}{2} = {\color{#16a34a}4} && \text{\small (divide both sides by 2)}
+              \end{aligned}$$</div>
+              <figure class="diagram">
+                <svg id="svg-balance" viewBox="0 0 540 135" aria-label="Balanced scale for 2x + 3 = 11"></svg>
+                <div class="controls">
+                  <label><strong>a =</strong> <input type="range" id="eq-a" min="1" max="5" step="1" value="2" /><span class="readout" id="eq-a-val">2</span></label>
+                  <label><strong>b =</strong> <input type="range" id="eq-b" min="0" max="8" step="1" value="3" /><span class="readout" id="eq-b-val">3</span></label>
+                  <label><strong>c =</strong> <input type="range" id="eq-c" min="1" max="20" step="1" value="11" /><span class="readout" id="eq-c-val">11</span></label>
+                  <span class="readout" id="eq-out">x = 4</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Linear Inequalities -->
+        <section class="topic" id="linear-ineq">
+          <h2 class="topic-title"><span class="num">02</span> Linear Inequalities</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$a{\color{#2563eb}x} + b &lt; c$ &nbsp;<em>(also $&gt;$, $\le$, $\ge$)</em></p>
+              <ul>
+                <li>Same rules as equations — add, subtract, multiply, or divide both sides by a <strong>positive</strong> number.</li>
+                <li><strong>Flip rule:</strong> multiply or divide both sides by a <strong>negative</strong> number → <strong>flip the inequality sign</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Why it flips:</strong> on a number line, $2 &lt; 5$ ($2$ is left of $5$). Multiply by ${\color{#dc2626}-1}$ → ${\color{#dc2626}-2} &gt; {\color{#dc2626}-5}$ (mirroring across $0$ reverses left and right).</p>
+              <p><strong>Given:</strong> $-2{\color{#2563eb}x} + 1 &lt; 7$.</p>
+              <div style="margin:0.45rem 0; overflow-x:auto;">$$\begin{aligned}
+              -2{\color{#2563eb}x} + 1 &< 7 \\
+              -2{\color{#2563eb}x} &< 6 && \text{\small (subtract 1)} \\
+              {\color{#2563eb}x} &{\color{#dc2626}>} -3 && \text{\small (divide by } {\color{#dc2626}-2} \text{ — sign flips!)}
+              \end{aligned}$$</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Absolute Value Equations -->
+        <section class="topic" id="abs-eq">
+          <h2 class="topic-title"><span class="num">03</span> Absolute Value Equations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$|{\color{#2563eb}x} - c| = r$ &nbsp;<em>($r \ge 0$; $c$ = center, $r$ = radius — distance from $c$ equals $r$)</em></p>
+              <ul>
+                <li>Two solutions (for $r &gt; 0$): ${\color{#2563eb}x} = c + r$ and ${\color{#2563eb}x} = c - r$.</li>
+                <li>If $r &lt; 0$: no solution (distance is never negative).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| = 2$ (points on the number line at distance $2$ from $3$).</p>
+              <ul>
+                <li>Step right by $2$: ${\color{#2563eb}x} = 3 + 2 = {\color{#16a34a}5}$.</li>
+                <li>Step left by $2$: ${\color{#2563eb}x} = 3 - 2 = {\color{#16a34a}1}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Compound Inequalities -->
+        <section class="topic" id="compound">
+          <h2 class="topic-title"><span class="num">04</span> Compound Inequalities</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>$|{\color{#2563eb}x} - c| &lt; r \;\iff\; c - r &lt; {\color{#2563eb}x} &lt; c + r$ &nbsp;<em>(inside the interval)</em></li>
+                <li>$|{\color{#2563eb}x} - c| &gt; r \;\iff\; {\color{#2563eb}x} &lt; c - r \;\text{ or }\; {\color{#2563eb}x} &gt; c + r$ &nbsp;<em>(outside the interval)</em></li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $|{\color{#2563eb}x} - 3| &lt; 2 \;\to\; 1 &lt; {\color{#2563eb}x} &lt; 5$.</p>
+              <figure class="diagram">
+                <svg id="svg-ineq" viewBox="0 0 540 105" aria-label="Absolute value interval on a number line"></svg>
+                <div class="controls">
+                  <button class="toggle" id="iq-mode" type="button">Mode: &lt; (inside)</button>
+                  <label><strong>c =</strong> <input type="range" id="iq-c" min="-2" max="5" step="1" value="3" /><span class="readout" id="iq-c-val">3</span></label>
+                  <label><strong>r =</strong> <input type="range" id="iq-r" min="1" max="4" step="1" value="2" /><span class="readout" id="iq-r-val">2</span></label>
+                  <span class="readout" id="iq-out">1 &lt; x &lt; 5</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 2x2 Linear Systems -->
+        <section class="topic" id="systems">
+          <h2 class="topic-title"><span class="num">05</span> 2×2 Linear Systems</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>Each linear equation is a <strong>line</strong> in the plane. Solving a system means finding where the two lines <strong>cross</strong>.</p>
+              <p><strong>Given:</strong></p>
+              <div style="margin:0.35rem 0; overflow-x:auto;">$$\begin{cases} {\color{#2563eb}x} + {\color{#dc2626}y} = 5 \\ {\color{#2563eb}x} - {\color{#dc2626}y} = 1 \end{cases}$$</div>
+              <ul>
+                <li>Add the two equations: $2{\color{#2563eb}x} = 6 \;\to\; {\color{#2563eb}x} = {\color{#16a34a}3}$.</li>
+                <li>Plug back in: $3 + {\color{#dc2626}y} = 5 \;\to\; {\color{#dc2626}y} = {\color{#16a34a}2}$.</li>
+                <li>Three possible outcomes: <strong>1 crossing</strong> (unique solution), <strong>parallel</strong> (no solution), or <strong>same line</strong> (infinitely many solutions).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 3: Equations &amp; Inequalities</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="03-sequences-and-induction.html">← 03 · Sequences &amp; Induction</a>
+          <a href="05-functions-and-graphs.html">Next: 05 · Functions &amp; Graphs →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(parent, tag, attrs = {}) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    }
+    function svgText(parent, x, y, text, opts = {}) {
+      const t = svgEl(parent, 'text', {
+        x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 11.5,
+        'font-weight': opts.weight || 500, 'font-family': opts.mono ? 'JetBrains Mono, monospace' : 'Inter, sans-serif',
+        'text-anchor': opts.anchor || 'middle'
+      });
+      t.textContent = text;
+      return t;
+    }
+
+    // Balanced scale widget
+    (function () {
+      const svg = document.getElementById('svg-balance');
+      const aIn = document.getElementById('eq-a'), bIn = document.getElementById('eq-b'), cIn = document.getElementById('eq-c');
+      const aV = document.getElementById('eq-a-val'), bV = document.getElementById('eq-b-val'), cV = document.getElementById('eq-c-val'), out = document.getElementById('eq-out');
+      function render() {
+        const a = +aIn.value, b = +bIn.value, c = +cIn.value;
+        const x = (c - b) / a;
+        aV.textContent = a; bV.textContent = b; cV.textContent = c;
+        out.textContent = `x = ${Number.isInteger(x) ? x : x.toFixed(2)}`;
+        svg.innerHTML = '';
+        // Fulcrum & beam
+        svgEl(svg, 'polygon', { points: '270,84 252,118 288,118', fill: 'var(--axis)' });
+        svgEl(svg, 'line', { x1: 110, y1: 82, x2: 430, y2: 82, stroke: 'var(--heading)', 'stroke-width': 4, 'stroke-linecap': 'round' });
+        // Left pan
+        svgEl(svg, 'rect', { x: 110, y: 40, width: 120, height: 36, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c1)', 'stroke-width': 2 });
+        svgText(svg, 170, 62, b > 0 ? `${a}x + ${b}` : `${a}x`, { mono: true, weight: 700, color: 'var(--c1)', size: 13 });
+        // Right pan
+        svgEl(svg, 'rect', { x: 310, y: 40, width: 120, height: 36, rx: 8, fill: 'var(--accent-soft)', stroke: 'var(--c2)', 'stroke-width': 2 });
+        svgText(svg, 370, 62, `${c}`, { mono: true, weight: 700, color: 'var(--c2)', size: 13 });
+        svgText(svg, 270, 26, `x = (${c} − ${b}) / ${a} = ${Number.isInteger(x) ? x : x.toFixed(2)}`, { mono: true, size: 11.5, color: 'var(--text-muted)' });
+      }
+      [aIn, bIn, cIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+
+    // Compound inequality number line
+    (function () {
+      const svg = document.getElementById('svg-ineq');
+      const modeBtn = document.getElementById('iq-mode');
+      const cIn = document.getElementById('iq-c'), rIn = document.getElementById('iq-r');
+      const cV = document.getElementById('iq-c-val'), rV = document.getElementById('iq-r-val'), out = document.getElementById('iq-out');
+      let inside = true;
+      function render() {
+        const c = +cIn.value, r = +rIn.value;
+        const lo = c - r, hi = c + r;
+        cV.textContent = c; rV.textContent = r;
+        modeBtn.textContent = inside ? 'Mode: < (inside)' : 'Mode: > (outside)';
+        out.textContent = inside ? `${lo} < x < ${hi}` : `x < ${lo} or x > ${hi}`;
+        svg.innerHTML = '';
+        const x0 = 40, x1 = 500, y = 58, min = -7, max = 10;
+        const px = v => x0 + ((v - min) / (max - min)) * (x1 - x0);
+        svgEl(svg, 'line', { x1: x0 - 10, y1: y, x2: x1 + 10, y2: y, stroke: 'var(--axis)', 'stroke-width': 2 });
+        if (inside) {
+          svgEl(svg, 'line', { x1: px(lo), y1: y, x2: px(hi), y2: y, stroke: 'var(--c1)', 'stroke-width': 7, 'stroke-linecap': 'round' });
+        } else {
+          svgEl(svg, 'line', { x1: x0 - 8, y1: y, x2: px(lo), y2: y, stroke: 'var(--c2)', 'stroke-width': 7, 'stroke-linecap': 'round' });
+          svgEl(svg, 'line', { x1: px(hi), y1: y, x2: x1 + 8, y2: y, stroke: 'var(--c2)', 'stroke-width': 7, 'stroke-linecap': 'round' });
+        }
+        for (let i = min; i <= max; i++) {
+          const x = px(i);
+          svgEl(svg, 'line', { x1: x, y1: y - 4, x2: x, y2: y + 4, stroke: 'var(--axis)', 'stroke-width': 1.2 });
+          if (i % 2 === 0 || i === c || i === lo || i === hi) svgText(svg, x, y + 20, `${i}`, { mono: true, size: 9.5, color: 'var(--text-muted)' });
+        }
+        svgEl(svg, 'circle', { cx: px(lo), cy: y, r: 5, fill: 'var(--surface)', stroke: inside ? 'var(--c1)' : 'var(--c2)', 'stroke-width': 2.2 });
+        svgEl(svg, 'circle', { cx: px(hi), cy: y, r: 5, fill: 'var(--surface)', stroke: inside ? 'var(--c1)' : 'var(--c2)', 'stroke-width': 2.2 });
+        svgEl(svg, 'circle', { cx: px(c), cy: y, r: 4, fill: 'var(--heading)' });
+        svgText(svg, px(c), y - 16, `center c=${c}`, { mono: true, size: 10, color: 'var(--heading)' });
+      }
+      modeBtn.addEventListener('click', () => { inside = !inside; render(); });
+      [cIn, rIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+  </script>
+</body>
+</html>

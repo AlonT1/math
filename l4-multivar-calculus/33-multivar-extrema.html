@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>33 · Multivar Extrema — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">33 · Multivar Extrema</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>33 · Multivar Extrema</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#hessian">1. Critical Points &amp; Hessian</a></li>
+        <li><a href="#lagrange">2. Lagrange Multipliers</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Calc 2</span>
+          </div>
+          <h1>Multivar Extrema</h1>
+          <p class="subtitle">Finding peaks, valleys, and saddles — with or without constraints.</p>
+        </header>
+
+        <section class="topic" id="hessian">
+          <h2 class="topic-title"><span class="num">01</span> Critical Points &amp; Hessian</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>At a critical point, $\nabla f = 0$ (flat in every direction). Classify it using the symmetric <strong>Hessian</strong> matrix $H_{ij} = \dfrac{\partial^2 f}{\partial x_i \partial x_j}$:</p>
+              <ul>
+                <li>All eigenvalues $&gt; 0$ (PD): local <strong>minimum</strong> (bowl).</li>
+                <li>All eigenvalues $&lt; 0$ (ND): local <strong>maximum</strong> (cap).</li>
+                <li>Mixed signs ($+$ and $-$): <strong>saddle point</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="lagrange">
+          <h2 class="topic-title"><span class="num">02</span> Lagrange Multipliers</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Optimize $f(x)$ subject to the constraint $g(x) = c$ by solving:</p>
+              <p>$\nabla f = \lambda \nabla g$ &nbsp;and&nbsp; $g(x) = c$.</p>
+              <ul>
+                <li><strong>Intuition:</strong> at the optimum, the level curve of $f$ is tangent to the constraint curve $g = c$, so their gradients point along the same line.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="32-chain-rule-and-jacobians.html">← 32 · Chain Rule &amp; Jacobians</a>
+          <a href="34-multiple-integrals.html">Next: 34 · Multiple Integrals →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

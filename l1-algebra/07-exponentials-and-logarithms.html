@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 · Exponentials &amp; Logarithms — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">07 · Exponentials &amp; Logarithms</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>07 · Exponentials &amp; Logs</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#exp">1. Exponential Rules</a></li>
+        <li><a href="#log">2. Logarithms</a></li>
+        <li><a href="#log-rules">3. Log Rules</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 7</span>
+          </div>
+          <h1>Exponentials &amp; Logarithms</h1>
+          <p class="subtitle">Repeated scaling and the question that undoes it: "how many times did we scale?"</p>
+        </header>
+
+        <section class="topic" id="exp">
+          <h2 class="topic-title"><span class="num">01</span> Exponential Rules</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$f(x) = {\color{#2563eb}a}^{\color{#dc2626}x}$ &nbsp;<em>(${\color{#2563eb}a} &gt; 0,\; {\color{#2563eb}a} \ne 1$)</em> — from <a href="../l0-bedrock/00-operations-and-units.html#exponents">00 · Exponents</a>, repeated scaling by ${\color{#2563eb}a}$.</p>
+              <ul>
+                <li>${\color{#2563eb}a}^x \cdot {\color{#2563eb}a}^y = {\color{#2563eb}a}^{x+y}$ &nbsp;<em>(example: $2^2 \cdot 2^3 = 2^5 = 32$)</em></li>
+                <li>$\dfrac{{\color{#2563eb}a}^x}{{\color{#2563eb}a}^y} = {\color{#2563eb}a}^{x-y}$ &nbsp;<em>(example: $2^5 / 2^2 = 2^3 = 8$)</em></li>
+                <li>$({\color{#2563eb}a}^x)^y = {\color{#2563eb}a}^{x \cdot y}$ &nbsp;<em>(example: $(2^3)^2 = 2^6 = 64$)</em></li>
+                <li>${\color{#2563eb}a}^{-x} = \dfrac{1}{{\color{#2563eb}a}^x}$ &nbsp;<em>(example: $2^{-3} = \frac{1}{8}$)</em></li>
+                <li>${\color{#2563eb}a}^{1/n} = \sqrt[n]{{\color{#2563eb}a}}$ &nbsp;<em>(example: $8^{1/3} = 2$)</em></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="log">
+          <h2 class="topic-title"><span class="num">02</span> Logarithms</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\log_{\color{#2563eb}a}({\color{#16a34a}y}) = {\color{#dc2626}x} \;\iff\; {\color{#2563eb}a}^{\color{#dc2626}x} = {\color{#16a34a}y}$ &nbsp;<em>(${\color{#2563eb}a} &gt; 0,\; {\color{#2563eb}a} \ne 1,\; {\color{#16a34a}y} &gt; 0$)</em></p>
+              <ul>
+                <li><strong>Intuition:</strong> a logarithm asks <em>"to what power ${\color{#dc2626}x}$ must I raise base ${\color{#2563eb}a}$ to get ${\color{#16a34a}y}$?"</em></li>
+                <li><strong>Given:</strong> $\log_{\color{#2563eb}2}({\color{#16a34a}8}) = {\color{#dc2626}3}$ because ${\color{#2563eb}2}^{\color{#dc2626}3} = {\color{#16a34a}8}$.</li>
+                <li>Natural log: $\ln(x) = \log_e(x)$, where $e \approx 2.718$.</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">John Napier (1614) introduced logarithms to turn huge multiplications into simple additions.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="log-rules">
+          <h2 class="topic-title"><span class="num">03</span> Log Rules</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>$\log_a(xy) = \log_a(x) + \log_a(y)$ &nbsp;<em>(multiplication → addition)</em></li>
+                <li>$\log_a(x/y) = \log_a(x) - \log_a(y)$ &nbsp;<em>(division → subtraction)</em></li>
+                <li>$\log_a(x^k) = k \cdot \log_a(x)$ &nbsp;<em>(powers drop out front)</em></li>
+                <li>Change of base: $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 7: Exponentials &amp; Logs</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="06-quadratics-and-polynomials.html">← 06 · Quadratics &amp; Polynomials</a>
+          <a href="08-trigonometry.html">Next: 08 · Trigonometry →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

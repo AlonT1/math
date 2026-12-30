@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17 · Linear Transformations — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">17 · Linear Transformations</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>17 · Linear Transformations</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#def">1. Linear Map Definition</a></li>
+        <li><a href="#matrix">2. Columns Are Where Basis Lands</a></li>
+        <li><a href="#ker-im">3. Kernel &amp; Image</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M</span>
+          </div>
+          <h1>Linear Transformations</h1>
+          <p class="subtitle">Matrices as functions that keep grid lines parallel, evenly spaced, and pinned at the origin.</p>
+        </header>
+
+        <section class="topic" id="def">
+          <h2 class="topic-title"><span class="num">01</span> Linear Map Definition</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$T: V \to W$ is <strong>linear</strong> if for all vectors $u, v$ and scalars $c$:</p>
+              <ul>
+                <li>$T(u + v) = T(u) + T(v)$ (preserves addition).</li>
+                <li>$T(cu) = c \cdot T(u)$ (preserves scaling).</li>
+              </ul>
+              <p>Always satisfies $T(0) = 0$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="matrix">
+          <h2 class="topic-title"><span class="num">02</span> Columns Are Where Basis Lands</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>A matrix $A$ is completely determined by where it sends the basis vectors $e_1, e_2, \dots$:</p>
+              <ul>
+                <li>Column 1 = $T(e_1)$ (where $(1, 0)$ lands).</li>
+                <li>Column 2 = $T(e_2)$ (where $(0, 1)$ lands).</li>
+                <li><strong>Change of basis:</strong> $A' = P^{-1} A P$ describes the exact same map in a new coordinate system.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="ker-im">
+          <h2 class="topic-title"><span class="num">03</span> Kernel &amp; Image</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Kernel $\ker(T)$:</strong> all inputs squashed to $0$ ($T(v) = 0$).</li>
+                <li><strong>Image $\text{Im}(T)$:</strong> all outputs $T$ can actually reach.</li>
+                <li>$\dim(\ker T) + \dim(\text{Im}\, T) = \dim(V)$ (Rank–Nullity Theorem).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="16-determinants-and-inverses.html">← 16 · Determinants &amp; Inverses</a>
+          <a href="18-eigenvalues-and-inner-products.html">Next: 18 · Eigenvalues &amp; Inner Products →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

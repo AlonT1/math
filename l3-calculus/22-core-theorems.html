@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22 · Core Theorems — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">22 · Core Theorems</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>22 · Core Theorems</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#ivt">1. Intermediate Value Theorem (IVT)</a></li>
+        <li><a href="#rolle-mvt">2. Rolle &amp; Mean Value Theorem</a></li>
+        <li><a href="#lhopital">3. L'Hôpital's Rule</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 3 · Calculus</span>
+            <span class="badge badge-muted">Calc 1</span>
+          </div>
+          <h1>Core Theorems</h1>
+          <p class="subtitle">Four guarantees about continuous and smooth curves: IVT, Rolle, MVT, and L'Hôpital.</p>
+        </header>
+
+        <section class="topic" id="ivt">
+          <h2 class="topic-title"><span class="num">01</span> Intermediate Value Theorem (IVT)</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>If $f$ is continuous on $[a, b]$, it must hit <strong>every</strong> height between $f(a)$ and $f(b)$ at least once — no teleporting across a line.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="rolle-mvt">
+          <h2 class="topic-title"><span class="num">02</span> Rolle &amp; Mean Value Theorem</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Rolle's Theorem:</strong> if $f(a) = f(b)$, there is a flat spot $c \in (a, b)$ where $f'(c) = 0$.</li>
+                <li><strong>Mean Value Theorem (MVT):</strong> there is some $c \in (a, b)$ where the tangent slope equals the average slope: $f'(c) = \dfrac{f(b) - f(a)}{b - a}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="lhopital">
+          <h2 class="topic-title"><span class="num">03</span> L'Hôpital's Rule</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>When $\lim \dfrac{f(x)}{g(x)}$ gives the indeterminate form $\frac{0}{0}$ or $\frac{\infty}{\infty}$:</p>
+              <p>$\displaystyle\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="21-derivatives-and-rules.html">← 21 · Derivatives &amp; Rules</a>
+          <a href="23-curve-analysis.html">Next: 23 · Curve Analysis →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

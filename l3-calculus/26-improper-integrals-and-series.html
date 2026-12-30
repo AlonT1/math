@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 · Improper Integrals &amp; Series — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">26 · Improper Integrals &amp; Series</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>26 · Improper Integrals &amp; Series</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#improper">1. Improper Integrals</a></li>
+        <li><a href="#series">2. Infinite Series Convergence</a></li>
+        <li><a href="#taylor">3. Taylor Series</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 3 · Calculus</span>
+            <span class="badge badge-muted">Calc 1</span>
+          </div>
+          <h1>Improper Integrals &amp; Series</h1>
+          <p class="subtitle">When an infinite region or infinite sum still adds up to a finite number — and approximating any smooth function with polynomials.</p>
+        </header>
+
+        <section class="topic" id="improper">
+          <h2 class="topic-title"><span class="num">01</span> Improper Integrals</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\int_a^\infty f(x)\,dx = \lim_{M \to \infty} \int_a^M f(x)\,dx$</p>
+              <ul>
+                <li><strong>Converges</strong> if the limit is a finite number; otherwise <strong>diverges</strong>.</li>
+                <li>$p$-integral rule: $\int_1^\infty \frac{1}{x^p}\,dx$ converges $\iff p &gt; 1$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="series">
+          <h2 class="topic-title"><span class="num">02</span> Infinite Series Convergence</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\sum_{n=1}^\infty a_n = \lim_{N \to \infty} S_N$ (limit of partial sums).</p>
+              <ul>
+                <li><strong>Necessary condition:</strong> if $\sum a_n$ converges, then $a_n \to 0$ (not sufficient — the harmonic series $\sum 1/n$ diverges!).</li>
+                <li>$p$-series rule: $\sum \frac{1}{n^p}$ converges $\iff p &gt; 1$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="taylor">
+          <h2 class="topic-title"><span class="num">03</span> Taylor Series</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$f(x) = \displaystyle\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x - a)^n$</p>
+              <ul>
+                <li>Matches the value, slope, curvature, and all higher derivatives of $f$ at $a$.</li>
+                <li>$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="25-definite-integrals-ftc.html">← 25 · Definite Integrals &amp; FTC</a>
+          <a href="../l4-multivar-calculus/27-3d-vectors-and-products.html">Next: 27 · 3D Vectors &amp; Products →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

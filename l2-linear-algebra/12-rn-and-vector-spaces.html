@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 · ℝⁿ &amp; Vector Spaces — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">12 · ℝⁿ &amp; Vector Spaces</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>12 · Vector Spaces</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#rn">1. Vectors in ℝⁿ</a></li>
+        <li><a href="#def">2. Vector Space Definition</a></li>
+        <li><a href="#examples">3. Key Examples</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M #20–21</span>
+          </div>
+          <h1>ℝⁿ &amp; Vector Spaces</h1>
+          <p class="subtitle">Any collection of objects you can add together and scale — arrows, polynomials, matrices, functions.</p>
+        </header>
+
+        <section class="topic" id="rn">
+          <h2 class="topic-title"><span class="num">01</span> Vectors in $\mathbb{R}^n$</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$v = (v_1, v_2, \dots, v_n) \in \mathbb{R}^n$ — an ordered list of $n$ real numbers.</p>
+              <ul>
+                <li><strong>Addition (tip-to-tail):</strong> $(1, 2) + (3, -1) = (4, 1)$.</li>
+                <li><strong>Scalar scaling:</strong> $3 \cdot (1, 2) = (3, 6)$ (stretches the arrow by $3\times$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="def">
+          <h2 class="topic-title"><span class="num">02</span> Vector Space Definition</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>A <strong>vector space</strong> $V$ over a <a href="../l0-bedrock/01-sets-and-fields.html#fields">field</a> $F$ is a set with <strong>addition</strong> and <strong>scalar multiplication</strong> that stays closed inside $V$:</p>
+              <ul>
+                <li>$u, v \in V \implies u + v \in V$ (and has a zero vector $0 \in V$ and negatives $-v$).</li>
+                <li>$c \in F,\; v \in V \implies c \cdot v \in V$.</li>
+                <li>Addition is commutative/associative; scaling distributes over both vector and scalar addition.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="examples">
+          <h2 class="topic-title"><span class="num">03</span> Key Examples</h2>
+          <div class="block">
+            <div class="block-label">Examples</div>
+            <div class="block-body">
+              <ul>
+                <li>$\mathbb{R}^n$: ordered $n$-tuples of real numbers (e.g., $(1, 2, 3)$).</li>
+                <li>$\mathbb{P}_n$: polynomials of degree $\le n$ (e.g., $2 + 3x - x^2$).</li>
+                <li>$M_{m \times n}$: all $m \times n$ matrices.</li>
+                <li>Continuous functions $C([a, b])$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#20–21)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="11-linear-systems-row-reduction.html">← 11 · Row Reduction</a>
+          <a href="13-subspaces-and-direct-sums.html">Next: 13 · Subspaces &amp; Direct Sums →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

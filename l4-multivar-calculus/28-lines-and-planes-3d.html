@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>28 · Lines &amp; Planes in 3D — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">28 · Lines &amp; Planes in 3D</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>28 · Lines &amp; Planes</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#line">1. Parametric Line</a></li>
+        <li><a href="#plane">2. Plane Equation</a></li>
+        <li><a href="#dist">3. Distances</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Prep Ch. 10 · Calc 2 #08–13</span>
+          </div>
+          <h1>Lines &amp; Planes in 3D</h1>
+          <p class="subtitle">A line is a point plus a direction; a plane is a point plus a perpendicular normal.</p>
+        </header>
+
+        <section class="topic" id="line">
+          <h2 class="topic-title"><span class="num">01</span> Parametric Line</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$p(t) = {\color{#2563eb}p_0} + t{\color{#dc2626}d}$ &nbsp;<em>($t \in \mathbb{R}$)</em></p>
+              <ul>
+                <li>${\color{#2563eb}p_0}$: starting point on the line.</li>
+                <li>${\color{#dc2626}d}$: direction vector along the line.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="plane">
+          <h2 class="topic-title"><span class="num">02</span> Plane Equation</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>${\color{#2563eb}n} \cdot (p - p_0) = 0 \;\iff\; ax + by + cz = d$</p>
+              <ul>
+                <li>${\color{#2563eb}n} = (a, b, c)$ (<em>normal vector</em>): perpendicular to the plane.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="dist">
+          <h2 class="topic-title"><span class="num">03</span> Distances</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>Point $q$ to plane $ax + by + cz + d = 0$: $\dfrac{|aq_x + bq_y + cq_z + d|}{\sqrt{a^2 + b^2 + c^2}}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#08–13)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="27-3d-vectors-and-products.html">← 27 · 3D Vectors &amp; Products</a>
+          <a href="29-surfaces-curves-level-sets.html">Next: 29 · Surfaces &amp; Level Sets →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

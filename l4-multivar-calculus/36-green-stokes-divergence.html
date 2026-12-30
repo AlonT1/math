@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>36 · Green, Stokes &amp; Divergence — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">36 · Green, Stokes &amp; Divergence</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>36 · Green, Stokes &amp; Divergence</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#green">1. Green's Theorem (2D)</a></li>
+        <li><a href="#stokes">2. Stokes' Theorem (3D Curl)</a></li>
+        <li><a href="#div">3. Divergence Theorem (3D Flux)</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Calc 2</span>
+          </div>
+          <h1>Green, Stokes &amp; Divergence</h1>
+          <p class="subtitle">One unifying idea: adding up local change inside a region equals what happens on its boundary.</p>
+        </header>
+
+        <section class="topic" id="green">
+          <h2 class="topic-title"><span class="num">01</span> Green's Theorem (2D)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA$</p>
+              <p>Total circulation around the boundary $\partial D$ equals the sum of all tiny spins inside $D$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="stokes">
+          <h2 class="topic-title"><span class="num">02</span> Stokes' Theorem (3D Curl)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\oint_{\partial S} F \cdot dr = \iint_S (\nabla \times F) \cdot dS$</p>
+              <p>Green's Theorem lifted onto any curved 3D surface $S$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="div">
+          <h2 class="topic-title"><span class="num">03</span> Divergence Theorem (3D Flux)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\iint_{\partial E} F \cdot dS = \iiint_E (\nabla \cdot F)\,dV$</p>
+              <p>Total flow leaving the closed surface $\partial E$ equals the sum of all sources/sinks inside volume $E$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="35-line-and-surface-integrals.html">← 35 · Line &amp; Surface Integrals</a>
+          <a href="../l5-applied-math/37-differential-geometry.html">Next: 37 · Differential Geometry →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

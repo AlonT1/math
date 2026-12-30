@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>41 · PDEs — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">41 · PDEs</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>41 · PDEs</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#classic">1. The Three Classic PDEs</a></li>
+        <li><a href="#fluids">2. Navier–Stokes (Fluids)</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
+          <h1>PDEs</h1>
+          <p class="subtitle">Equations linking rates of change across both space and time — heat, waves, fluids, and elastic solids.</p>
+        </header>
+
+        <section class="topic" id="classic">
+          <h2 class="topic-title"><span class="num">01</span> The Three Classic PDEs</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Heat (diffusion):</strong> $\dfrac{\partial u}{\partial t} = \alpha \nabla^2 u$ (smooths peaks toward neighbors' average).</li>
+                <li><strong>Wave:</strong> $\dfrac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u$ (ripples propagate at speed $c$).</li>
+                <li><strong>Laplace / Poisson:</strong> $\nabla^2 u = 0$ / $\nabla^2 u = f$ (steady-state equilibrium).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="fluids">
+          <h2 class="topic-title"><span class="num">02</span> Navier–Stokes (Fluids)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\rho\left(\dfrac{\partial u}{\partial t} + (u \cdot \nabla)u\right) = -\nabla p + \mu \nabla^2 u + f$ &nbsp;and&nbsp; $\nabla \cdot u = 0$</p>
+              <ul>
+                <li>Newton's $F = ma$ for a flowing, incompressible fluid ($\nabla \cdot u = 0$ keeps volume constant).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="40-sparse-linear-solvers.html">← 40 · Sparse Linear Solvers</a>
+          <a href="../index.html">Back to Math Pyramid →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

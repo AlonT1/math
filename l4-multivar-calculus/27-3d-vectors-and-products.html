@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>27 · 3D Vectors &amp; Products — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">27 · 3D Vectors &amp; Products</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>27 · 3D Vectors &amp; Products</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#dot">1. Dot Product</a></li>
+        <li><a href="#cross">2. Cross Product</a></li>
+        <li><a href="#triple">3. Scalar Triple Product</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Prep Ch. 9 · Calc 2 #02–07</span>
+          </div>
+          <h1>3D Vectors &amp; Products</h1>
+          <p class="subtitle">Three ways to multiply vectors in space: alignment (scalar), perpendicular area (vector), and signed volume.</p>
+        </header>
+
+        <section class="topic" id="dot">
+          <h2 class="topic-title"><span class="num">01</span> Dot Product ($u \cdot v$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$u \cdot v = u_x v_x + u_y v_y + u_z v_z = \|u\|\,\|v\|\cos\theta$ &nbsp;<em>(returns a scalar)</em></p>
+              <ul>
+                <li>$u \cdot v = 0 \iff u \perp v$ (perpendicular).</li>
+                <li>Measures how much $u$ points in the same direction as $v$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="cross">
+          <h2 class="topic-title"><span class="num">02</span> Cross Product ($u \times v$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$u \times v$ returns a <strong>vector</strong> perpendicular to both $u$ and $v$ (right-hand rule).</p>
+              <ul>
+                <li><strong>Length:</strong> $\|u \times v\| = \|u\|\,\|v\|\sin\theta$ = area of the parallelogram spanned by $u$ and $v$.</li>
+                <li>Anticommutative: $v \times u = -(u \times v)$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="triple">
+          <h2 class="topic-title"><span class="num">03</span> Scalar Triple Product</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$u \cdot (v \times w) = \det\begin{pmatrix} u \\ v \\ w \end{pmatrix}$ = signed <strong>volume</strong> of the parallelepiped spanned by $u, v, w$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#02–07)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../l3-calculus/26-improper-integrals-and-series.html">← 26 · Improper Integrals &amp; Series</a>
+          <a href="28-lines-and-planes-3d.html">Next: 28 · Lines &amp; Planes in 3D →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

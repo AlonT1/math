@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>18 · Eigenvalues &amp; Inner Products — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">18 · Eigenvalues &amp; Inner Products</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>18 · Eigenvalues &amp; Inner Products</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#eigen">1. Eigenvalues &amp; Eigenvectors</a></li>
+        <li><a href="#diag">2. Diagonalization</a></li>
+        <li><a href="#inner">3. Inner Products &amp; Orthogonality</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M · Alg B #01–03</span>
+          </div>
+          <h1>Eigenvalues &amp; Inner Products</h1>
+          <p class="subtitle">Directions that only stretch without rotating — and measuring lengths and angles in any space.</p>
+        </header>
+
+        <section class="topic" id="eigen">
+          <h2 class="topic-title"><span class="num">01</span> Eigenvalues &amp; Eigenvectors</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$A{\color{#2563eb}v} = {\color{#dc2626}\lambda} {\color{#2563eb}v}$ &nbsp;<em>(${\color{#2563eb}v} \ne 0$)</em></p>
+              <ul>
+                <li>${\color{#2563eb}v}$ (<em>eigenvector</em>): a direction that stays on its own line when $A$ acts on it.</li>
+                <li>${\color{#dc2626}\lambda}$ (<em>eigenvalue</em>): how much $A$ stretches ${\color{#2563eb}v}$.</li>
+                <li>Found by solving the characteristic equation: $\det(A - {\color{#dc2626}\lambda} I) = 0$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="diag">
+          <h2 class="topic-title"><span class="num">02</span> Diagonalization</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$A = P D P^{-1}$ where $D = \text{diag}(\lambda_1, \dots, \lambda_n)$ and columns of $P$ are eigenvectors.</p>
+              <ul>
+                <li>Power shortcut: $A^k = P D^k P^{-1}$ (just raise each diagonal $\lambda_i$ to power $k$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="inner">
+          <h2 class="topic-title"><span class="num">03</span> Inner Products &amp; Orthogonality</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\langle u, v \rangle$: generalizes the dot product ($u \cdot v = \sum u_i v_i$ in $\mathbb{R}^n$).</p>
+              <ul>
+                <li><strong>Length (norm):</strong> $\|v\| = \sqrt{\langle v, v \rangle}$.</li>
+                <li><strong>Orthogonal (perpendicular):</strong> $\langle u, v \rangle = 0$.</li>
+                <li><strong>Cauchy–Schwarz:</strong> $|\langle u, v \rangle| \le \|u\|\,\|v\|$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHKM87lLOKLyhyKhOFszHtDx" target="_blank" rel="noopener">Technion Linear Algebra B (#01–03)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="17-linear-transformations.html">← 17 · Linear Transformations</a>
+          <a href="19-spectral-theorem-psd.html">Next: 19 · Spectral Theorem &amp; PSD/PD →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

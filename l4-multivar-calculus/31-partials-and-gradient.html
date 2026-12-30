@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>31 · Partials &amp; Gradient — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">31 · Partials &amp; Gradient</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>31 · Partials &amp; Gradient</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#partial">1. Partial Derivatives</a></li>
+        <li><a href="#grad">2. The Gradient (∇f)</a></li>
+        <li><a href="#dir">3. Directional Derivative</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Calc 2</span>
+          </div>
+          <h1>Partials &amp; Gradient</h1>
+          <p class="subtitle">The arrow that always points straight uphill — perpendicular to every contour line.</p>
+        </header>
+
+        <section class="topic" id="partial">
+          <h2 class="topic-title"><span class="num">01</span> Partial Derivatives</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\dfrac{\partial f}{\partial x}$: differentiate with respect to $x$ while holding all other variables <strong>constant</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="grad">
+          <h2 class="topic-title"><span class="num">02</span> The Gradient ($\nabla f$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\nabla f = \left(\dfrac{\partial f}{\partial x},\; \dfrac{\partial f}{\partial y},\; \dfrac{\partial f}{\partial z}\right)$</p>
+              <ul>
+                <li>Points in the direction of <strong>steepest ascent</strong>.</li>
+                <li>Always perpendicular to the level set $f = c$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="dir">
+          <h2 class="topic-title"><span class="num">03</span> Directional Derivative</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$D_u f = \nabla f \cdot u$ &nbsp;<em>(for a unit direction vector $\|u\| = 1$)</em> — slope of the surface when walking in direction $u$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="30-multivariable-limits.html">← 30 · Multivar Limits</a>
+          <a href="32-chain-rule-and-jacobians.html">Next: 32 · Chain Rule &amp; Jacobians →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

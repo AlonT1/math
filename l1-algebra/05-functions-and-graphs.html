@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 · Functions &amp; Graphs — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">05 · Functions &amp; Graphs</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>05 · Functions &amp; Graphs</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#function">1. What Is a Function?</a></li>
+        <li><a href="#domain-range">2. Domain &amp; Range</a></li>
+        <li><a href="#transformations">3. Graph Transformations</a></li>
+        <li><a href="#composition">4. Composition</a></li>
+        <li><a href="#inverse">5. Inverse Functions</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 4</span>
+          </div>
+          <h1>Functions &amp; Graphs</h1>
+          <p class="subtitle">A machine that turns every allowed input into exactly one output — and how its picture moves.</p>
+        </header>
+
+        <section class="topic" id="function">
+          <h2 class="topic-title"><span class="num">01</span> What Is a Function?</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$f: {\color{#2563eb}A} \to {\color{#dc2626}B}$, written ${\color{#dc2626}y} = f({\color{#2563eb}x})$.</p>
+              <ul>
+                <li><strong>Inputs:</strong> ${\color{#2563eb}x}$ from set ${\color{#2563eb}A}$ (<em>domain</em>).</li>
+                <li><strong>Output:</strong> exactly <strong>one</strong> ${\color{#dc2626}y}$ in set ${\color{#dc2626}B}$ (<em>codomain</em>).</li>
+                <li><strong>Vertical line test:</strong> a graph is a function if every vertical line crosses it at most once.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $f({\color{#2563eb}x}) = {\color{#2563eb}x}^2$.</p>
+              <ul>
+                <li>Plug in ${\color{#2563eb}3}$ → $f({\color{#2563eb}3}) = {\color{#dc2626}9}$.</li>
+                <li>Plug in ${\color{#2563eb}-3}$ → $f({\color{#2563eb}-3}) = {\color{#dc2626}9}$ (two inputs may share an output — allowed!).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="domain-range">
+          <h2 class="topic-title"><span class="num">02</span> Domain &amp; Range</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Domain:</strong> all allowed inputs ${\color{#2563eb}x}$ (avoid dividing by $0$, taking $\sqrt{\text{negative}}$ in $\mathbb{R}$, or $\log(\le 0)$).</li>
+                <li><strong>Range (image):</strong> all outputs ${\color{#dc2626}y}$ the function actually produces.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $f({\color{#2563eb}x}) = \dfrac{1}{{\color{#2563eb}x} - 2}$.</p>
+              <ul>
+                <li>Denominator is $0$ when ${\color{#2563eb}x} = 2$ → domain is ${\color{#2563eb}x \ne 2}$.</li>
+                <li>Can never output $0$ → range is ${\color{#dc2626}y \ne 0}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="transformations">
+          <h2 class="topic-title"><span class="num">03</span> Graph Transformations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$g({\color{#2563eb}x}) = f({\color{#2563eb}x} - h) + k$</p>
+              <ul>
+                <li>$h$: shifts the graph <strong>right</strong> by $h$ (left if $h &lt; 0$).</li>
+                <li>$k$: shifts the graph <strong>up</strong> by $k$ (down if $k &lt; 0$).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="block">
+            <div class="block-label">Interactive</div>
+            <div class="block-body">
+              <p><strong>Given:</strong> $g(x) = (x - h)^2 + k$ compared to $f(x) = x^2$.</p>
+              <figure class="diagram">
+                <svg id="svg-shift" viewBox="0 0 540 190" aria-label="Shifting parabola (x - h)^2 + k"></svg>
+                <div class="controls">
+                  <label><strong>h =</strong> <input type="range" id="fn-h" min="-3" max="3" step="1" value="2" /><span class="readout" id="fn-h-val">2</span></label>
+                  <label><strong>k =</strong> <input type="range" id="fn-k" min="-3" max="3" step="1" value="1" /><span class="readout" id="fn-k-val">1</span></label>
+                  <span class="readout" id="fn-out">vertex (2, 1)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="composition">
+          <h2 class="topic-title"><span class="num">04</span> Composition</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$(g \circ f)({\color{#2563eb}x}) = g\big(f({\color{#2563eb}x})\big)$ — feed $f$'s output into $g$'s input.</p>
+              <p><strong>Given:</strong> $f(x) = x + 1$, $g(x) = x^2$.</p>
+              <ul>
+                <li>$(g \circ f)(3) = g(f(3)) = g(4) = {\color{#16a34a}16}$.</li>
+                <li>$(f \circ g)(3) = f(g(3)) = f(9) = {\color{#dc2626}10}$ — order matters!</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="inverse">
+          <h2 class="topic-title"><span class="num">05</span> Inverse Functions</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$f^{-1}$ undoes $f$: $f^{-1}(f({\color{#2563eb}x})) = {\color{#2563eb}x}$.</p>
+              <ul>
+                <li>Exists only when $f$ is <strong>one-to-one</strong> (each output comes from a unique input).</li>
+                <li>Graph of $f^{-1}$ is the mirror reflection of $f$ across the line $y = x$.</li>
+              </ul>
+              <p><strong>Given:</strong> $f(x) = 2x + 3 \;\to\; f^{-1}(y) = \dfrac{y - 3}{2}$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 4: Functions &amp; Graphs</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="04-equations-and-inequalities.html">← 04 · Equations &amp; Inequalities</a>
+          <a href="06-quadratics-and-polynomials.html">Next: 06 · Quadratics &amp; Polynomials →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    (function () {
+      const svg = document.getElementById('svg-shift');
+      const hIn = document.getElementById('fn-h'), kIn = document.getElementById('fn-k');
+      const hV = document.getElementById('fn-h-val'), kV = document.getElementById('fn-k-val'), out = document.getElementById('fn-out');
+      function render() {
+        const h = +hIn.value, k = +kIn.value;
+        hV.textContent = h; kV.textContent = k;
+        out.textContent = `vertex (${h}, ${k})`;
+        svg.innerHTML = '';
+        const cx = 270, cy = 132, s = 26;
+        svgEl(svg, 'line', { x1: 60, y1: cy, x2: 480, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        svgEl(svg, 'line', { x1: cx, y1: 16, x2: cx, y2: 174, stroke: 'var(--axis)', 'stroke-width': 1.5 });
+        function curve(dx, dy, color, dash) {
+          let d = '';
+          for (let x = -5; x <= 5; x += 0.15) {
+            const y = (x - dx) * (x - dx) + dy;
+            if (y > 4.6) continue;
+            const px = cx + x * s, py = cy - y * (s * 0.72);
+            d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+          }
+          svgEl(svg, 'path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-dasharray': dash || '' });
+        }
+        curve(0, 0, 'var(--text-muted)', '4 4');
+        curve(h, k, 'var(--c1)');
+        svgEl(svg, 'circle', { cx: cx + h * s, cy: cy - k * (s * 0.72), r: 5, fill: 'var(--c2)' });
+      }
+      [hIn, kIn].forEach(el => el.addEventListener('input', render));
+      render();
+    })();
+  </script>
+</body>
+</html>

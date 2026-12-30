@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 · Span &amp; Linear Independence — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">14 · Span &amp; Linear Independence</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>14 · Span &amp; Independence</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#span">1. Linear Combinations &amp; Span</a></li>
+        <li><a href="#indep">2. Linear Independence</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M #26–31</span>
+          </div>
+          <h1>Span &amp; Linear Independence</h1>
+          <p class="subtitle">Everywhere you can reach with a set of vectors — and whether any of them are redundant.</p>
+        </header>
+
+        <section class="topic" id="span">
+          <h2 class="topic-title"><span class="num">01</span> Linear Combinations &amp; Span</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\text{Span}\{v_1, \dots, v_k\} = \{c_1 v_1 + \dots + c_k v_k : c_i \in F\}$</p>
+              <ul>
+                <li><strong>Span:</strong> every vector you can build by scaling and adding $v_1, \dots, v_k$.</li>
+                <li>1 nonzero vector in $\mathbb{R}^2$ spans a <strong>line</strong>; 2 non-parallel vectors span the whole <strong>plane</strong> $\mathbb{R}^2$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="indep">
+          <h2 class="topic-title"><span class="num">02</span> Linear Independence</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$v_1, \dots, v_k$ are <strong>linearly independent</strong> if:</p>
+              <p>$c_1 v_1 + \dots + c_k v_k = 0 \;\implies\; c_1 = c_2 = \dots = c_k = 0$.</p>
+              <ul>
+                <li><strong>Intuition:</strong> no vector in the set is redundant — none can be built from the others.</li>
+                <li><strong>Dependent example:</strong> $(1, 2)$ and $(2, 4)$ — the second is just $2 \times$ the first.</li>
+                <li>Any set containing the zero vector $0$ is automatically <strong>dependent</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#26–31)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="13-subspaces-and-direct-sums.html">← 13 · Subspaces</a>
+          <a href="15-basis-and-dimension.html">Next: 15 · Basis &amp; Dimension →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

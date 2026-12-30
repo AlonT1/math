@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>40 · Sparse Linear Solvers — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">40 · Sparse Linear Solvers</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>40 · Sparse Solvers</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#gs">1. Jacobi &amp; Gauss–Seidel</a></li>
+        <li><a href="#cg">2. Conjugate Gradient (CG)</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
+          <h1>Sparse Linear Solvers</h1>
+          <p class="subtitle">Solving huge $Ax = b$ systems iteratively when most entries of $A$ are zero.</p>
+        </header>
+
+        <section class="topic" id="gs">
+          <h2 class="topic-title"><span class="num">01</span> Jacobi &amp; Gauss–Seidel</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Jacobi:</strong> solve row $i$ for $x_i$ using the <em>previous</em> iteration's values (easy to parallelize).</li>
+                <li><strong>Gauss–Seidel:</strong> same update, but immediately reuses each <em>newly computed</em> $x_i$ (converges faster).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="cg">
+          <h2 class="topic-title"><span class="num">02</span> Conjugate Gradient (CG)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>For symmetric positive definite (SPD) $A$, solving $Ax = b$ is the same as minimizing the bowl $f(x) = \frac{1}{2}x^T A x - b^T x$.</p>
+              <p>CG steps along $A$-orthogonal (<em>conjugate</em>) directions so it never undoes progress from earlier steps.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="39-constraints-pbd-xpbd.html">← 39 · PBD / XPBD</a>
+          <a href="41-pdes.html">Next: 41 · PDEs →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

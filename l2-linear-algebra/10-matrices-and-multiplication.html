@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 · Matrices &amp; Multiplication — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">10 · Matrices &amp; Multiplication</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>10 · Matrices</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#def">1. What Is a Matrix?</a></li>
+        <li><a href="#add-scale">2. Addition &amp; Scalar Multiplication</a></li>
+        <li><a href="#mul">3. Matrix Multiplication</a></li>
+        <li><a href="#transpose">4. Identity &amp; Transpose</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M #11–14</span>
+          </div>
+          <h1>Matrices &amp; Multiplication</h1>
+          <p class="subtitle">Rectangular tables of numbers — and how multiplying them combines linear operations.</p>
+        </header>
+
+        <section class="topic" id="def">
+          <h2 class="topic-title"><span class="num">01</span> What Is a Matrix?</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>An ${\color{#2563eb}m} \times {\color{#dc2626}n}$ matrix $A$ is a grid of numbers with ${\color{#2563eb}m}$ <strong>rows</strong> and ${\color{#dc2626}n}$ <strong>columns</strong>.</p>
+              <ul>
+                <li>Entry $a_{ij}$ sits in row $i$, column $j$ (row always comes first).</li>
+                <li>Square matrix: $m = n$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="add-scale">
+          <h2 class="topic-title"><span class="num">02</span> Addition &amp; Scalar Multiplication</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Addition:</strong> same-size matrices only — add matching entries: $(A + B)_{ij} = a_{ij} + b_{ij}$.</li>
+                <li><strong>Scalar multiplication:</strong> multiply every entry by $c$: $(cA)_{ij} = c \cdot a_{ij}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="mul">
+          <h2 class="topic-title"><span class="num">03</span> Matrix Multiplication</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$(A)_{m \times {\color{#2563eb}k}} \cdot (B)_{{\color{#2563eb}k} \times n} = (AB)_{m \times n}$ — inner dimensions must match.</p>
+              <ul>
+                <li>Entry $(AB)_{ij}$ = <strong>row $i$ of $A$</strong> paired entry-by-entry with <strong>column $j$ of $B$</strong>, then summed.</li>
+                <li><strong>Order matters:</strong> in general, $AB \ne BA$.</li>
+              </ul>
+              <p><strong>Given:</strong></p>
+              <div style="margin:0.4rem 0; overflow-x:auto;">$$\begin{pmatrix} {\color{#2563eb}1} & {\color{#2563eb}2} \\ 3 & 4 \end{pmatrix} \begin{pmatrix} {\color{#dc2626}5} \\ {\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} {\color{#2563eb}1}\cdot{\color{#dc2626}5} + {\color{#2563eb}2}\cdot{\color{#dc2626}6} \\ 3\cdot{\color{#dc2626}5} + 4\cdot{\color{#dc2626}6} \end{pmatrix} = \begin{pmatrix} 17 \\ 39 \end{pmatrix}$$</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="transpose">
+          <h2 class="topic-title"><span class="num">04</span> Identity &amp; Transpose</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Identity matrix $I$:</strong> $1$s on the diagonal, $0$s everywhere else ($AI = IA = A$).</li>
+                <li><strong>Transpose $A^T$:</strong> swap rows and columns ($(A^T)_{ij} = a_{ji}$).</li>
+                <li>Rule: $(AB)^T = B^T A^T$ (order reverses).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#11–14)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../l1-algebra/09-complex-numbers-polar.html">← 09 · Complex Numbers</a>
+          <a href="11-linear-systems-row-reduction.html">Next: 11 · Linear Systems &amp; Row Reduction →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

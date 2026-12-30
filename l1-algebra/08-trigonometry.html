@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 · Trigonometry — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">08 · Trigonometry</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>08 · Trigonometry</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#unit-circle">1. Unit Circle (cos &amp; sin)</a></li>
+        <li><a href="#radians">2. Radians</a></li>
+        <li><a href="#identities">3. Core Identities</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 8</span>
+          </div>
+          <h1>Trigonometry</h1>
+          <p class="subtitle">A point spinning around a circle of radius 1 — its x and y coordinates are cos and sin.</p>
+        </header>
+
+        <section class="topic" id="unit-circle">
+          <h2 class="topic-title"><span class="num">01</span> Unit Circle ($\cos$ &amp; $\sin$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>On a circle of radius $1$ centered at $(0, 0)$, at angle $\theta$ from the positive $x$-axis:</p>
+              <ul>
+                <li>${\color{#2563eb}\cos(\theta)}$: the <strong>$x$-coordinate</strong> (horizontal).</li>
+                <li>${\color{#dc2626}\sin(\theta)}$: the <strong>$y$-coordinate</strong> (vertical).</li>
+                <li>$\tan(\theta) = \dfrac{{\color{#dc2626}\sin(\theta)}}{{\color{#2563eb}\cos(\theta)}}$ (the slope).</li>
+              </ul>
+              <figure class="diagram">
+                <svg id="svg-trig" viewBox="0 0 540 210" aria-label="Interactive unit circle showing cos and sin"></svg>
+                <div class="controls">
+                  <label><strong>θ =</strong> <input type="range" id="tr-ang" min="0" max="360" step="5" value="45" /><span class="readout" id="tr-ang-val">45°</span></label>
+                  <span class="readout" id="tr-out">cos = 0.71, sin = 0.71</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="radians">
+          <h2 class="topic-title"><span class="num">02</span> Radians</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Angle in radians = <strong>arc length</strong> on the unit circle (full circle $= 2\pi$).</p>
+              <ul>
+                <li>$180° = \pi$ rad · $90° = \pi/2$ · $60° = \pi/3$ · $45° = \pi/4$ · $30° = \pi/6$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="identities">
+          <h2 class="topic-title"><span class="num">03</span> Core Identities</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Pythagorean:</strong> ${\color{#2563eb}\cos^2\theta} + {\color{#dc2626}\sin^2\theta} = 1$ &nbsp;<em>(Pythagoras on the unit circle)</em></li>
+                <li><strong>Angle sum:</strong> $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$</li>
+                <li><strong>Angle sum:</strong> $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$</li>
+                <li><strong>Double angle:</strong> $\sin(2\theta) = 2\sin\theta\cos\theta$ · $\cos(2\theta) = \cos^2\theta - \sin^2\theta$</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/@technion.israel/courses" target="_blank" rel="noopener">Technion Prep 320062 — Ch. 8: Trigonometry</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="07-exponentials-and-logarithms.html">← 07 · Exponentials &amp; Logs</a>
+          <a href="09-complex-numbers-polar.html">Next: 09 · Complex Numbers &amp; Polar →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function svgEl(p, t, a = {}) { const n = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) n.setAttribute(k, v); p.appendChild(n); return n; }
+    function svgText(p, x, y, text, opts = {}) {
+      const t = svgEl(p, 'text', { x, y, fill: opts.color || 'var(--heading)', 'font-size': opts.size || 11, 'font-weight': opts.weight || 600, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': opts.anchor || 'middle' });
+      t.textContent = text; return t;
+    }
+    (function () {
+      const svg = document.getElementById('svg-trig');
+      const angIn = document.getElementById('tr-ang'), angV = document.getElementById('tr-ang-val'), out = document.getElementById('tr-out');
+      function render() {
+        const deg = +angIn.value, rad = (deg * Math.PI) / 180;
+        const cx = 270, cy = 105, R = 76;
+        const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+        angV.textContent = `${deg}°`;
+        out.textContent = `cos = ${Math.cos(rad).toFixed(2)}, sin = ${Math.sin(rad).toFixed(2)}`;
+        svg.innerHTML = '';
+        svgEl(svg, 'line', { x1: cx - R - 26, y1: cy, x2: cx + R + 26, y2: cy, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        svgEl(svg, 'line', { x1: cx, y1: cy - R - 20, x2: cx, y2: cy + R + 20, stroke: 'var(--axis)', 'stroke-width': 1.4 });
+        svgEl(svg, 'circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.8 });
+        svgEl(svg, 'line', { x1: cx, y1: cy, x2: px, y2: cy, stroke: 'var(--c1)', 'stroke-width': 3 });
+        svgEl(svg, 'line', { x1: px, y1: cy, x2: px, y2: py, stroke: 'var(--c2)', 'stroke-width': 3 });
+        svgEl(svg, 'line', { x1: cx, y1: cy, x2: px, y2: py, stroke: 'var(--heading)', 'stroke-width': 2.2 });
+        svgEl(svg, 'circle', { cx: px, cy: py, r: 5, fill: 'var(--c2)' });
+        svgText(svg, (cx + px) / 2, cy + 16, 'cos', { color: 'var(--c1)' });
+        svgText(svg, px + (Math.cos(rad) >= 0 ? 18 : -18), (cy + py) / 2 + 4, 'sin', { color: 'var(--c2)' });
+      }
+      angIn.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

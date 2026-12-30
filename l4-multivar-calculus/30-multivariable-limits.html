@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 · Multivariable Limits — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">30 · Multivariable Limits</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>30 · Multivar Limits</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#paths">1. Approach From Every Path</a></li>
+        <li><a href="#cont">2. Continuity in ℝⁿ</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 4 · 3D &amp; Multivar Calc</span>
+            <span class="badge badge-muted">Calc 2 #23–25+</span>
+          </div>
+          <h1>Multivariable Limits</h1>
+          <p class="subtitle">In 2D or 3D, a limit only exists if every single direction and curved path agrees on the same value.</p>
+        </header>
+
+        <section class="topic" id="paths">
+          <h2 class="topic-title"><span class="num">01</span> Approach From Every Path</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>On a line (1D), you only approach $a$ from the left or right. In a plane (2D), you can approach $(0,0)$ along <strong>infinitely many paths</strong> (lines, parabolas, spirals).</p>
+              <ul>
+                <li>If <strong>two different paths</strong> give different limits → the limit <strong>does not exist</strong>.</li>
+                <li>Checking only straight lines is not enough — sometimes a curved path $y = x^2$ reveals a mismatch.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="cont">
+          <h2 class="topic-title"><span class="num">02</span> Continuity in $\mathbb{R}^n$</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\lim_{x \to a} f(x) = f(a)$ — same rule as 1D, using Euclidean distance $\|x - a\| &lt; \delta$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHLWNxKyfoBQSVBp-fhWrDr0" target="_blank" rel="noopener">Technion Calculus 2 (#23–25+)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="29-surfaces-curves-level-sets.html">← 29 · Surfaces &amp; Level Sets</a>
+          <a href="31-partials-and-gradient.html">Next: 31 · Partials &amp; Gradient →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

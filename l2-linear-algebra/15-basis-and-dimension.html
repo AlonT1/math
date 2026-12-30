@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 · Basis &amp; Dimension — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">15 · Basis &amp; Dimension</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>15 · Basis &amp; Dimension</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#basis">1. Basis</a></li>
+        <li><a href="#dim">2. Dimension</a></li>
+        <li><a href="#rank-null">3. Rank–Nullity Theorem</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M #32–35+</span>
+          </div>
+          <h1>Basis &amp; Dimension</h1>
+          <p class="subtitle">The smallest set of non-redundant building blocks for a space — and how many you need.</p>
+        </header>
+
+        <section class="topic" id="basis">
+          <h2 class="topic-title"><span class="num">01</span> Basis</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>A set $B = \{v_1, \dots, v_n\}$ is a <strong>basis</strong> of $V$ if it is both:</p>
+              <ul>
+                <li><strong>Spanning:</strong> $\text{Span}(B) = V$ (reaches every vector in $V$).</li>
+                <li><strong>Linearly independent:</strong> no vector is redundant.</li>
+              </ul>
+              <p><strong>Standard basis of $\mathbb{R}^2$:</strong> $e_1 = (1, 0)$, $e_2 = (0, 1)$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="dim">
+          <h2 class="topic-title"><span class="num">02</span> Dimension</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\dim(V)$ = the number of vectors in <strong>any</strong> basis of $V$ (every basis of $V$ has the exact same size).</p>
+              <ul>
+                <li>$\dim(\mathbb{R}^n) = n$ · $\dim(\mathbb{P}_n) = n + 1$ · $\dim(M_{m \times n}) = m \cdot n$.</li>
+                <li>For subspaces: $\dim(U + W) = \dim(U) + \dim(W) - \dim(U \cap W)$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="rank-null">
+          <h2 class="topic-title"><span class="num">03</span> Rank–Nullity Theorem</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>For an $m \times n$ matrix $A$:</p>
+              <p>${\color{#2563eb}\text{rank}(A)} + {\color{#dc2626}\text{nullity}(A)} = n$ &nbsp;<em>(number of columns)</em></p>
+              <ul>
+                <li>${\color{#2563eb}\text{rank}(A)}$: number of pivot columns (dimension of column space).</li>
+                <li>${\color{#dc2626}\text{nullity}(A)}$: number of free variables (dimension of null space $\ker A$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#32–35+)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="14-span-and-linear-independence.html">← 14 · Span &amp; Independence</a>
+          <a href="16-determinants-and-inverses.html">Next: 16 · Determinants &amp; Inverses →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

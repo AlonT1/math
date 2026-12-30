@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>39 · Constraints (PBD / XPBD) — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">39 · Constraints (PBD / XPBD)</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>39 · PBD / XPBD</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#pbd">1. Position-Based Dynamics (PBD)</a></li>
+        <li><a href="#xpbd">2. XPBD (Compliance)</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row"><span class="badge">Layer 5 · Applied Math</span></div>
+          <h1>Constraints (PBD / XPBD)</h1>
+          <p class="subtitle">Projecting positions directly onto $C(x) = 0$ for fast, unconditionally stable physics.</p>
+        </header>
+
+        <section class="topic" id="pbd">
+          <h2 class="topic-title"><span class="num">01</span> Position-Based Dynamics (PBD)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Instead of stiff forces, directly nudge positions $x$ to satisfy constraint $C(x) = 0$:</p>
+              <p>$\Delta x = -w \dfrac{C(x)}{\sum w_j \|\nabla C_j\|^2} \nabla C$ &nbsp;<em>($w = 1/m$, inverse mass)</em></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="xpbd">
+          <h2 class="topic-title"><span class="num">02</span> XPBD (Compliance)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>Adds physical compliance $\tilde{\alpha} = \alpha / \Delta t^2$ so stiffness no longer depends on iteration count or substep size:</p>
+              <p>$\Delta \lambda = \dfrac{-C - \tilde{\alpha}\lambda}{\sum w_j \|\nabla C_j\|^2 + \tilde{\alpha}}$</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="38-ode-integrators.html">← 38 · ODE Integrators</a>
+          <a href="40-sparse-linear-solvers.html">Next: 40 · Sparse Linear Solvers →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

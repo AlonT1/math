@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 · Linear Systems &amp; Row Reduction — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">11 · Linear Systems &amp; Row Reduction</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>11 · Row Reduction</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#ops">1. Three Elementary Row Operations</a></li>
+        <li><a href="#ref">2. Row Echelon Form (REF)</a></li>
+        <li><a href="#cases">3. Solution Counts</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 2 · Linear Algebra</span>
+            <span class="badge badge-muted">Alg 1M #15–19</span>
+          </div>
+          <h1>Linear Systems &amp; Row Reduction</h1>
+          <p class="subtitle">Solving $Ax = b$ by systematically clearing below each leading pivot.</p>
+        </header>
+
+        <section class="topic" id="ops">
+          <h2 class="topic-title"><span class="num">01</span> Three Elementary Row Operations</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>These 3 moves never change the solution set of $Ax = b$:</p>
+              <ul>
+                <li><strong>Swap</strong> two rows ($R_i \leftrightarrow R_j$).</li>
+                <li><strong>Scale</strong> a row by a nonzero number ($R_i \leftarrow c R_i$, $c \ne 0$).</li>
+                <li><strong>Add a multiple</strong> of one row to another ($R_i \leftarrow R_i + c R_j$).</li>
+              </ul>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Carl Friedrich Gauss popularized this elimination algorithm (known earlier in the Chinese <em>Nine Chapters</em>, ~200 BCE).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="ref">
+          <h2 class="topic-title"><span class="num">02</span> Row Echelon Form (REF)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>The first nonzero entry in each row is a <strong>pivot</strong> (leading entry).</li>
+                <li>Each pivot sits strictly to the right of the pivot above it (staircase shape).</li>
+                <li>All-zero rows sit at the bottom.</li>
+                <li><strong>Rank:</strong> the number of pivots = number of independent equations.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="cases">
+          <h2 class="topic-title"><span class="num">03</span> Solution Counts</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>0 solutions (inconsistent):</strong> row like $(0\;\;0\;\mid\;{\color{#dc2626}5})$ appears ($0 = 5$ is impossible).</li>
+                <li><strong>1 unique solution:</strong> no contradiction and <strong>every</strong> variable has a pivot (no free variables).</li>
+                <li><strong>Infinitely many solutions:</strong> no contradiction and at least one <strong>free variable</strong> (column without a pivot).</li>
+                <li><strong>Homogeneous ($Ax = 0$):</strong> always has at least the trivial solution $x = 0$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#15–19)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="10-matrices-and-multiplication.html">← 10 · Matrices</a>
+          <a href="12-rn-and-vector-spaces.html">Next: 12 · ℝⁿ &amp; Vector Spaces →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

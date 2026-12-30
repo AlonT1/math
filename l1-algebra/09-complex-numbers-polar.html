@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>09 · Complex Numbers &amp; Polar — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">09 · Complex Numbers &amp; Polar</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>09 · Complex Numbers</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#def">1. Definition (i² = −1)</a></li>
+        <li><a href="#conjugate">2. Conjugate &amp; Modulus</a></li>
+        <li><a href="#polar">3. Polar Form &amp; Multiplication</a></li>
+        <li><a href="#demoivre">4. De Moivre &amp; Roots</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 1 · Core Algebra</span>
+            <span class="badge badge-muted">Prep Ch. 11 · Alg 1M #05–08</span>
+          </div>
+          <h1>Complex Numbers &amp; Polar Form</h1>
+          <p class="subtitle">Extending the number line into a 2D plane where multiplication rotates and scales.</p>
+        </header>
+
+        <section class="topic" id="def">
+          <h2 class="topic-title"><span class="num">01</span> Definition ($i^2 = -1$)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$z = {\color{#2563eb}a} + {\color{#dc2626}b}i$, where $i^2 = -1$.</p>
+              <ul>
+                <li>${\color{#2563eb}a} = \text{Re}(z)$: real part (horizontal axis).</li>
+                <li>${\color{#dc2626}b} = \text{Im}(z)$: imaginary part (vertical axis).</li>
+                <li><strong>Given:</strong> $(2 + 3i) + (1 - i) = 3 + 2i$ (add real parts, add imaginary parts).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="conjugate">
+          <h2 class="topic-title"><span class="num">02</span> Conjugate &amp; Modulus</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Conjugate:</strong> $\bar{z} = {\color{#2563eb}a} - {\color{#dc2626}b}i$ (reflect across the real axis).</li>
+                <li><strong>Modulus (length):</strong> $|z| = \sqrt{{\color{#2563eb}a}^2 + {\color{#dc2626}b}^2}$ (distance from $(0,0)$).</li>
+                <li>$z \cdot \bar{z} = |z|^2 = a^2 + b^2$ (always real and $\ge 0$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="polar">
+          <h2 class="topic-title"><span class="num">03</span> Polar Form &amp; Multiplication</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$ &nbsp;<em>($r = |z|$, $\theta$ = angle)</em></p>
+              <ul>
+                <li><strong>Geometric meaning:</strong> multiplying $z_1 \cdot z_2$ <strong>multiplies the lengths</strong> ($r_1 r_2$) and <strong>adds the angles</strong> ($\theta_1 + \theta_2$).</li>
+                <li>Multiplying by $i$ rotates any point by $90°$ counterclockwise (so $i \cdot i$ rotates $180°$: $1 \to -1$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="demoivre">
+          <h2 class="topic-title"><span class="num">04</span> De Moivre &amp; Roots</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\big(r e^{i\theta}\big)^n = r^n e^{in\theta}$ — raise the length to $n$, multiply the angle by $n$.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Abraham de Moivre (1722) proved this link between powers and rotations.</p>
+              <p><strong>$n$-th roots:</strong> $z^n = w$ has exactly $n$ evenly spaced roots around a circle of radius $|w|^{1/n}$.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJNrf3JCgT0GG_rjFVz0-j9" target="_blank" rel="noopener">Technion Algebra 1M (#05–08)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="08-trigonometry.html">← 08 · Trigonometry</a>
+          <a href="../l2-linear-algebra/10-matrices-and-multiplication.html">Next: 10 · Matrices &amp; Multiplication →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

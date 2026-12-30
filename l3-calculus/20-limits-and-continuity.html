@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 · Limits &amp; Continuity — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">20 · Limits &amp; Continuity</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>20 · Limits &amp; Continuity</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#limit">1. Limit Intuition</a></li>
+        <li><a href="#eps-delta">2. ε–δ Definition</a></li>
+        <li><a href="#cont">3. Continuity</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 3 · Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 12 · Calc 1</span>
+          </div>
+          <h1>Limits &amp; Continuity</h1>
+          <p class="subtitle">What value a function approaches as you get arbitrarily close — even if there's a hole at that exact spot.</p>
+        </header>
+
+        <section class="topic" id="limit">
+          <h2 class="topic-title"><span class="num">01</span> Limit Intuition</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$\displaystyle\lim_{{\color{#2563eb}x} \to a} f({\color{#2563eb}x}) = {\color{#dc2626}L}$</p>
+              <ul>
+                <li>As ${\color{#2563eb}x}$ gets arbitrarily close to $a$ (from both left and right, without needing ${\color{#2563eb}x} = a$), $f({\color{#2563eb}x})$ gets arbitrarily close to ${\color{#dc2626}L}$.</li>
+                <li><strong>Given:</strong> $f(x) = \frac{x^2 - 1}{x - 1}$ is undefined at $x = 1$, yet as $x \to 1$, $f(x) \to {\color{#dc2626}2}$.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="eps-delta">
+          <h2 class="topic-title"><span class="num">02</span> $\varepsilon$–$\delta$ Definition</h2>
+          <div class="block">
+            <div class="block-label">Intuition</div>
+            <div class="block-body">
+              <p>For every tolerance ${\color{#dc2626}\varepsilon} &gt; 0$ around ${\color{#dc2626}L}$, there exists a window ${\color{#2563eb}\delta} &gt; 0$ around $a$ such that:</p>
+              <p>$0 &lt; |x - a| &lt; {\color{#2563eb}\delta} \;\implies\; |f(x) - L| &lt; {\color{#dc2626}\varepsilon}$.</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">Augustin-Louis Cauchy and Karl Weierstrass (1800s) turned "gets close to" into this exact game.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="cont">
+          <h2 class="topic-title"><span class="num">03</span> Continuity</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <p>$f$ is <strong>continuous</strong> at $a$ if: $\displaystyle\lim_{x \to a} f(x) = f(a)$.</p>
+              <ul>
+                <li>No hole, no jump, no vertical asymptote at $a$ — you can draw the graph through $a$ without lifting your pen.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="../l2-linear-algebra/19-spectral-theorem-psd.html">← 19 · Spectral &amp; PSD/PD</a>
+          <a href="21-derivatives-and-rules.html">Next: 21 · Derivatives &amp; Rules →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

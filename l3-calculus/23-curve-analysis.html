@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23 · Curve Analysis — Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <span class="topbar-title">23 · Curve Analysis</span>
+    <div style="display:flex; gap:0.35rem;">
+      <button class="icon-btn" id="menu-toggle" type="button">☰</button>
+      <button class="icon-btn" data-theme-toggle type="button">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">← Math</a>
+      <h2>23 · Curve Analysis</h2>
+      <div class="toc-label">Topics</div>
+      <ul class="toc" id="toc">
+        <li><a href="#first">1. First Derivative (Slope &amp; Extrema)</a></li>
+        <li><a href="#second">2. Second Derivative (Concavity)</a></li>
+        <li><a href="#sources">Sources &amp; Watch</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="icon-btn" data-theme-toggle type="button">◐ Theme</button>
+        <button class="icon-btn" onclick="window.print()" type="button">⎙ Print</button>
+      </div>
+    </aside>
+    <main>
+      <article>
+        <header class="hero">
+          <div class="badge-row">
+            <span class="badge">Layer 3 · Calculus</span>
+            <span class="badge badge-muted">Prep Ch. 13 · Calc 1</span>
+          </div>
+          <h1>Curve Analysis</h1>
+          <p class="subtitle">Using the first and second derivatives to locate peaks, valleys, and bending points.</p>
+        </header>
+
+        <section class="topic" id="first">
+          <h2 class="topic-title"><span class="num">01</span> First Derivative (Slope &amp; Extrema)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>$f'(x) &gt; 0$: curve is <strong>increasing</strong>.</li>
+                <li>$f'(x) &lt; 0$: curve is <strong>decreasing</strong>.</li>
+                <li>$f'(c) = 0$: <strong>critical point</strong> (candidate for local max/min — slope is flat).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="second">
+          <h2 class="topic-title"><span class="num">02</span> Second Derivative (Concavity)</h2>
+          <div class="block">
+            <div class="block-label">Definition</div>
+            <div class="block-body">
+              <ul>
+                <li>$f''(x) &gt; 0$: <strong>concave up</strong> (cup shape ∪ — a critical point is a local <strong>min</strong>).</li>
+                <li>$f''(x) &lt; 0$: <strong>concave down</strong> (cap shape ∩ — a critical point is a local <strong>max</strong>).</li>
+                <li><strong>Inflection point:</strong> where concavity changes sign ($f''$ flips between $+$ and $-$).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="topic" id="sources">
+          <h2 class="topic-title"><span class="num">↗</span> Sources &amp; Watch</h2>
+          <div class="block">
+            <div class="block-label">Watch</div>
+            <div class="block-body meta-links">
+              <a href="https://www.youtube.com/playlist?list=PLW3u28VuDAHJymExTBCNnaI6TymzRGsUV" target="_blank" rel="noopener">Technion Calculus 1 (104003)</a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <a href="22-core-theorems.html">← 22 · Core Theorems</a>
+          <a href="24-indefinite-integrals.html">Next: 24 · Indefinite Integrals →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
